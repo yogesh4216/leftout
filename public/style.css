@@ -1,0 +1,461 @@
+/* Painted like a government notice board: cobalt blue, white, and one red for "no". */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #0e1533);
+  --ink: light-dark(#131b3a, #eef1fc);
+  --muted: light-dark(#4b567a, #b2bbdd);
+  --board: light-dark(#1b419f, #1c3d95);
+  --paper: light-dark(#fff, #0a1028);
+  --line: light-dark(#c3cde8, #3a4984);
+  --tint: light-dark(#e8edfb, #1a2553);
+  --person: light-dark(#1b419f, #9fb6ff);
+  --waiting: light-dark(#b9c6e8, #36457f);
+  --wrong: light-dark(#cc2a11, #ff8068);
+  --plate-no: light-dark(#cc2a11, #bf3a22);
+  --sign: Khand, 'Arial Narrow', system-ui, sans-serif;
+  --read: Hind, 'Noto Sans', system-ui, sans-serif;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  min-width: 0;
+}
+html {
+  scroll-padding-top: 16px;
+}
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 17px/1.5 var(--read);
+}
+h1,
+h2,
+h3,
+p,
+ul,
+blockquote {
+  margin: 0;
+}
+h1 {
+  font: 700 clamp(46px, 7vw, 56px)/1 var(--sign);
+}
+h2 {
+  font: 700 clamp(32px, 5.6vw, 48px)/1.05 var(--sign);
+  text-wrap: balance;
+}
+h3 {
+  font: 600 26px/1.15 var(--sign);
+  text-wrap: balance;
+}
+button {
+  min-height: 44px;
+  padding: 8px 18px 6px;
+  border: 0;
+  border-radius: 4px;
+  background: var(--board);
+  color: #fff;
+  font: 600 20px/1.1 var(--sign);
+  cursor: pointer;
+}
+button.quiet {
+  padding-inline: 4px;
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+[hidden],
+body:not(.has-reader) .needs-reader {
+  display: none !important;
+}
+
+/* Bands: blue board, white middle, blue board */
+.band {
+  display: grid;
+  grid-template-columns: minmax(0, 1080px);
+  justify-content: center;
+  padding: clamp(22px, 4vw, 48px) max(5vw, 16px);
+}
+.board {
+  background: var(--board);
+  color: #fff;
+}
+.board a {
+  color: #fff;
+}
+.lead {
+  max-width: 62ch;
+  margin: 4px 0 18px;
+}
+.two {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 18px 20px;
+}
+
+/* The two texts */
+#tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+#tabs button {
+  padding-inline: 6px;
+  background: none;
+  box-shadow: inset 0 0 0 2px #ffffff90;
+}
+#tabs [aria-pressed='true'] {
+  background: #fff;
+  color: #1b419f;
+}
+header label {
+  display: block;
+  margin-bottom: 6px;
+  font: 600 22px/1.2 var(--sign);
+}
+header .two p {
+  margin-top: 8px;
+  font-size: 15px;
+  line-height: 1.4;
+}
+textarea {
+  display: block;
+  width: 100%;
+  height: clamp(150px, 27vh, 230px);
+  padding: 12px 14px;
+  border: 0;
+  border-radius: 3px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 16px/1.5 var(--read);
+  resize: vertical;
+  scrollbar-width: thin;
+  scrollbar-color: var(--waiting) transparent;
+}
+textarea:focus-visible {
+  outline-color: #fff;
+}
+#message {
+  border-radius: 18px 18px 18px 3px; /* a chat bubble */
+}
+.go {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 18px;
+  margin-top: 18px;
+}
+#check {
+  min-height: 54px;
+  padding: 10px 32px 6px;
+  background: #fff;
+  color: #1b419f;
+  font: 700 26px/1 var(--sign);
+}
+#status {
+  flex: 1 1 220px;
+  font-size: 16px;
+}
+
+/* The queue */
+#hint {
+  max-width: 62ch;
+  margin: 8px 0 6px;
+  color: var(--muted);
+}
+#queue {
+  display: grid;
+  grid-template-columns: repeat(var(--columns, 8), minmax(0, 84px));
+  align-items: end;
+}
+#queue > * {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-height: 0;
+  padding: 10px 0 28px;
+  border-radius: 0;
+  background: none;
+  color: var(--person);
+}
+#queue > *::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 28px;
+  border-bottom: 3px solid var(--line); /* the ground */
+}
+#queue svg {
+  position: relative;
+  width: 100%;
+  max-width: 46px;
+  height: 96px;
+  overflow: visible;
+}
+#queue .booth {
+  grid-column: span 2;
+}
+#queue .booth svg {
+  max-width: 104px;
+  height: 116px;
+}
+#queue .child svg {
+  transform: scale(0.86);
+  transform-origin: 50% 100%;
+}
+#queue .waiting {
+  color: var(--waiting);
+}
+#queue .wrong {
+  z-index: 1;
+  color: var(--wrong);
+}
+#queue .wrong svg {
+  transform: translateY(7px) scale(1.1); /* one step out of the line */
+  transform-origin: 50% 100%;
+}
+#queue .child.wrong svg {
+  transform: translateY(7px) scale(1);
+}
+#queue .unsure {
+  color: var(--muted);
+}
+#queue small {
+  position: absolute;
+  bottom: 0;
+  font: 600 16px/1 var(--sign);
+  white-space: nowrap;
+}
+#queue [aria-pressed='true']::after {
+  content: '';
+  position: absolute;
+  inset: auto 15% 20px;
+  border-bottom: 4px solid;
+}
+#who {
+  min-height: 48px;
+  margin-top: 8px;
+  padding: 10px 14px;
+  border-radius: 4px;
+  background: var(--tint);
+}
+#actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+#actions:empty {
+  display: none;
+}
+
+/* One card for each person who gets the wrong answer */
+#cards {
+  margin-top: 26px;
+}
+article {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  gap: 4px 18px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+}
+article > svg {
+  width: 56px;
+  color: var(--wrong);
+}
+article.unsure > svg {
+  color: var(--muted);
+}
+article button.quiet {
+  padding-inline: 0;
+  color: var(--muted);
+  font: 400 16px/1.2 var(--read);
+}
+.plates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 10px 0 12px;
+}
+.plates b {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 5px 12px 2px;
+  border-radius: 3px;
+  background: var(--board);
+  color: #fff;
+  font: 600 20px/1.1 var(--sign);
+}
+.plates .no {
+  background: var(--plate-no);
+}
+.plates .ask {
+  margin: 0;
+  background: var(--muted);
+  color: var(--bg);
+}
+blockquote {
+  max-width: 66ch;
+}
+.fix {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+  margin-top: 6px;
+  padding: 12px 16px;
+  border-radius: 4px;
+  background: var(--tint);
+}
+.fix p {
+  flex: 1 1 250px;
+}
+article.fixed {
+  align-items: center;
+  padding: 12px 0;
+}
+article.fixed > svg {
+  justify-self: center;
+  width: 28px;
+  color: var(--person);
+}
+article.fixed > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 16px;
+}
+article.fixed p {
+  flex: 1 1 260px;
+}
+
+/* The list of rules */
+#rules {
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+}
+#rules:empty {
+  display: none;
+}
+#rules ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+  gap: 8px 24px;
+  margin-top: 12px;
+  padding: 0;
+  list-style: none;
+}
+#rules li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 10px;
+  align-items: start;
+}
+#rules li > b {
+  text-align: center;
+}
+#rules svg {
+  width: 24px;
+  height: 24px;
+  color: var(--person);
+}
+#rules .missing,
+#rules .missing svg {
+  color: var(--wrong);
+}
+#rules details {
+  margin-top: 18px;
+}
+#rules summary {
+  min-height: 44px;
+  padding-top: 10px;
+  cursor: pointer;
+}
+#rules details ul {
+  display: block;
+}
+#rules details li {
+  display: block;
+  padding: 8px 0;
+  border-top: 1px solid var(--line);
+  font-size: 16px;
+}
+
+footer .two {
+  gap: 14px 32px;
+  margin-top: 14px;
+}
+footer .wide {
+  grid-column: 1 / -1;
+}
+footer b {
+  font-weight: 600;
+}
+
+@media (max-width: 600px) {
+  #official {
+    height: 134px;
+  }
+  #message {
+    height: 206px;
+  }
+  #check,
+  .fix button {
+    width: 100%;
+  }
+  article {
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 14px;
+  }
+  article > svg {
+    width: 44px;
+  }
+}
+
+/* People arrive one by one, then the ones with a wrong answer step out and turn red */
+@media (prefers-reduced-motion: no-preference) {
+  .arriving > * {
+    animation: arrive 0.3s calc(var(--i, 0) * 45ms) both;
+  }
+  .arriving .wrong {
+    animation:
+      arrive 0.3s calc(var(--i) * 45ms) both,
+      turn-red 0.35s calc(var(--count) * 45ms + 0.25s) both;
+  }
+  .arriving .wrong svg {
+    animation: step-out 0.35s calc(var(--count) * 45ms + 0.25s) both;
+  }
+  .arriving small {
+    animation: arrive 0.3s calc(var(--count) * 45ms + 0.4s) both;
+  }
+  @keyframes arrive {
+    from {
+      opacity: 0;
+    }
+  }
+  @keyframes turn-red {
+    from {
+      color: var(--person);
+    }
+  }
+  @keyframes step-out {
+    from {
+      transform: none;
+    }
+  }
+}

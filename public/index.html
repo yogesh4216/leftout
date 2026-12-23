@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>LeftOut message checker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="LeftOut checks a message about a scholarship, loan or public scheme against the official rules, and finds the people it would mislead."
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="fonts/fonts.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <defs>
+        <!-- girl -->
+        <symbol id="figure-0" viewBox="0 0 44 96">
+          <circle cx="22" cy="10" r="8.5" fill="currentColor" />
+          <path
+            fill="currentColor"
+            d="M29 6c4 4 5 10 3.5 17l-4-1c1-5 .5-8-2-11zM15.5 21.5h13c3 0 5.4 1.8 6.3 4.7l4.9 17c.5 1.8-.4 3.3-1.9 3.7s-3-.4-3.5-2.1l-3.9-13L36 64h-7v24.5c0 2.2-1.4 3.7-3.3 3.7s-3.2-1.5-3.2-3.7V64h-1v24.5c0 2.2-1.4 3.7-3.3 3.7S15 90.7 15 88.5V64H8l5.6-32.2-3.9 13c-.5 1.7-2 2.5-3.5 2.1s-2.4-1.9-1.9-3.7l4.9-17c.9-2.9 3.3-4.7 6.3-4.7z"
+          />
+        </symbol>
+        <!-- man -->
+        <symbol id="figure-1" viewBox="0 0 44 96">
+          <circle cx="22" cy="10" r="8.5" fill="currentColor" />
+          <path
+            fill="currentColor"
+            d="M13 21.5h18c4 0 7 3 7 7V49c0 1.9-1.3 3.2-3 3.2s-3-1.3-3-3.2V32h-1.6v56.5c0 2.2-1.6 3.7-3.7 3.7S23 90.7 23 88.5V57h-2v31.5c0 2.2-1.6 3.7-3.7 3.7s-3.7-1.5-3.7-3.7V32H12v17c0 1.9-1.3 3.2-3 3.2S6 50.9 6 49V28.5c0-4 3-7 7-7z"
+          />
+        </symbol>
+        <!-- older man -->
+        <symbol id="figure-2" viewBox="0 0 44 96">
+          <path
+            fill="currentColor"
+            d="M13.5 10a8.5 8.5 0 0 1 17 0 8.5 8.5 0 0 1-17 0zM12 5.5C13 1.5 17-1 22-1s9 2.5 10 6.5z"
+          />
+          <path
+            fill="currentColor"
+            d="M13 21.5h18c4 0 7 3 7 7V49c0 1.9-1.3 3.2-3 3.2s-3-1.3-3-3.2V32.5h-1L33 66h-4.2v22.5c0 2.2-1.5 3.7-3.6 3.7s-3.6-1.5-3.6-3.7V66h-.2v22.5c0 2.2-1.5 3.7-3.6 3.7s-3.6-1.5-3.6-3.7V66H11l2-33.5h-1V49c0 1.9-1.3 3.2-3 3.2S6 50.9 6 49V28.5c0-4 3-7 7-7z"
+          />
+        </symbol>
+        <!-- woman in a sari -->
+        <symbol id="figure-3" viewBox="0 0 44 96">
+          <circle cx="22" cy="10" r="8.5" fill="currentColor" />
+          <circle cx="31.5" cy="11.5" r="4" fill="currentColor" />
+          <path
+            fill="currentColor"
+            d="M14 21.5h16c4 0 7 3 7 7V46c0 1.9-1.3 3.2-3 3.2s-3-1.3-3-3.2V36l5.5 52c.2 2.4-1.2 4-3.4 4H10.9c-2.2 0-3.6-1.6-3.4-4L13 36v10c0 1.9-1.3 3.2-3 3.2S7 47.9 7 46V28.5c0-4 3-7 7-7z"
+          />
+          <path d="M13.5 22 33 62" stroke="var(--bg)" stroke-width="2.4" fill="none" />
+        </symbol>
+        <!-- the counter -->
+        <symbol id="booth" viewBox="0 0 92 104">
+          <path d="M9 26h74v78H9z" fill="var(--board)" />
+          <path d="M19 38h54v36H19z" fill="var(--bg)" />
+          <circle cx="46" cy="52" r="7" fill="var(--person)" />
+          <path d="M32 74c0-8 5-13 14-13s14 5 14 13z" fill="var(--person)" />
+          <path d="M13 74h66v6H13z" fill="var(--line)" />
+          <path d="M1 3h90v25H1z" fill="var(--board)" stroke="var(--bg)" stroke-width="1.5" />
+          <path d="M4.5 6.5h83v18h-83z" fill="none" stroke="#fff" />
+          <text x="46" y="21.5" text-anchor="middle" fill="#fff" style="font: 700 16px var(--sign)">
+            Apply here
+          </text>
+        </symbol>
+      </defs>
+    </svg>
+
+    <header class="band board">
+      <h1>LeftOut</h1>
+      <p class="lead">
+        Some messages tell people “you can apply” when the rules say no. LeftOut finds those people before you
+        press send.
+      </p>
+      <div id="tabs" role="group" aria-label="Choose what to check"></div>
+      <div class="two">
+        <div>
+          <label for="official">Official rules</label>
+          <textarea id="official" spellcheck="false"></textarea>
+          <p id="official-note"></p>
+        </div>
+        <div>
+          <label for="message">Message people will read</label>
+          <textarea id="message"></textarea>
+          <p id="message-note"></p>
+        </div>
+      </div>
+      <div class="go">
+        <button id="check" type="button">Check this message</button>
+        <button id="reset" class="quiet" type="button" hidden>Start over</button>
+        <p id="status" role="status"></p>
+      </div>
+    </header>
+
+    <main class="band">
+      <h2 id="headline" aria-live="polite"></h2>
+      <p id="hint"></p>
+      <div id="queue"></div>
+      <p id="who" aria-live="polite" hidden></p>
+      <div id="actions"></div>
+      <div id="cards"></div>
+      <section id="rules"></section>
+    </main>
+
+    <footer class="band board">
+      <h2>What is real here</h2>
+      <div class="two">
+        <p>
+          <b>The rules are real.</b> They come from myScheme, the Indian government’s scheme finder. This
+          saved copy may be out of date.
+        </p>
+        <p>
+          <b>The messages are real AI writing.</b> Gemini Flash-Lite wrote them from those rules in December
+          2026. Only emoji and bold marks were taken out.
+        </p>
+        <p>
+          <b>The people are made up.</b> The page builds each one from the rules and changes one thing at a
+          time.
+        </p>
+        <p>
+          <b>The three examples were prepared.</b> Their rules were turned into tests beforehand. The testing
+          itself runs on this page.
+        </p>
+        <p class="needs-reader">
+          <b>Your own text is read live by <span class="reader-name">an AI</span>.</b> Two separate readings
+          look for people the message would mislead, and a last check looks at everyone they found. It can
+          still miss a rule, so check what it finds.<span id="privacy"></span>
+        </p>
+        <p>
+          <b>It was tested on 21 other schemes.</b> One rule was taken out of each message. With Gemini 3.1
+          Flash-Lite, LeftOut found 18 of the 21 and got 2 people wrong. Simply asking the same AI found 16
+          and got 11 people wrong.
+        </p>
+        <p class="wide">
+          <b>This is a demo, not official advice.</b> Read the scheme’s own page before you apply or turn
+          anyone away.
+        </p>
+      </div>
+    </footer>
+
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

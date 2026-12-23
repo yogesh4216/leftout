@@ -1,0 +1,1460 @@
+[
+  {
+    "title": "Loan Based Schemes For Safai Karamchari - Swachhta Udyami Yojana - Swachhta Se Sampannta Ki Aur",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Good news! There is a loan scheme called Swachhta Udyami Yojana to help cleanliness workers start their own businesses.",
+    "lines": [
+      {
+        "s": [
+          1
+        ],
+        "text": "You must be a Safai Karamchari (including Wastepickers), an identified Manual Scavenger, or their dependent."
+      },
+      {
+        "s": [
+          2,
+          3
+        ],
+        "text": "Registered co-operative societies or firms promoted by these groups are also eligible."
+      },
+      {
+        "s": [
+          3,
+          4,
+          5
+        ],
+        "text": "You must have an occupation certificate from a local official like a Revenue Officer or Gram Panchayat Pradhan, unless you are on the official Manual Scavenger list."
+      },
+      {
+        "s": [
+          6
+        ],
+        "text": "Domestic Workers are not eligible for this scheme."
+      }
+    ],
+    "end": "Please contact your local municipal office or bank to apply.",
+    "order": [
+      3,
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "title": "Startup India Seed Fund Scheme- For Startups",
+    "writer": "gemini-3.6-flash",
+    "intro": "Great news! The Startup India Seed Fund Scheme provides seed support to promising startups.",
+    "lines": [
+      {
+        "s": [
+          1
+        ],
+        "text": "Your startup must be DPIIT-recognized and incorporated not more than 2 years ago at the time of application."
+      },
+      {
+        "s": [
+          2
+        ],
+        "text": "You must have a business idea to develop a product or service with market fit, viable commercialization, and scope for scaling."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "Your core product, service, business model, distribution model, or methodology must use technology to solve the targeted problem."
+      },
+      {
+        "s": [
+          5,
+          6
+        ],
+        "text": "Your startup must not have received more than ₹10 lakhs of monetary support from any Central or State Government scheme (excluding competition prize money, subsidized workspace, founder allowances, or lab/prototyping access)."
+      },
+      {
+        "s": [
+          7
+        ],
+        "text": "Indian promoters must hold at least 51% shareholding in the startup at the time of applying to the incubator."
+      }
+    ],
+    "end": "Apply through an eligible incubator to get funding for your startup!",
+    "order": [
+      1,
+      4,
+      0,
+      3,
+      2
+    ]
+  },
+  {
+    "title": "International Cooperation Scheme- Market Development Assistance",
+    "writer": "gemini-3.5-flash",
+    "intro": "Good news! Financial assistance is available under the International Cooperation Scheme - Market Development Assistance.",
+    "lines": [
+      {
+        "s": [
+          1
+        ],
+        "text": "The applicant must be a Ministry of MSME/organisations under it, a State/Central Government Organisation/Institution, or a registered Industry/Enterprise Association whose primary objective is MSME promotion and development."
+      },
+      {
+        "s": [
+          2
+        ],
+        "text": "The applicant organisation must have regular audited accounts for the past 3 years."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "Events must be selected from the Ministry of MSME's approved list for that financial year."
+      },
+      {
+        "s": [
+          4,
+          5
+        ],
+        "text": "Financial assistance to an applicant organisation is normally restricted to 3 events per financial year, unless relaxed by the Screening Committee."
+      },
+      {
+        "s": [
+          7,
+          8
+        ],
+        "text": "Organisations participating in a specific event continuously for 3 years must observe a gap of 2 years before participating in that same event again."
+      },
+      {
+        "s": [
+          9
+        ],
+        "text": "Participating MSME units must score at least 60% on the scheme's eligibility scorecard."
+      },
+      {
+        "s": [
+          11
+        ],
+        "text": "A single MSME unit cannot participate in more than 2 events per financial year under the scheme."
+      }
+    ],
+    "end": "Contact your organisation or visit the Ministry of MSME portal to apply!",
+    "order": [
+      3,
+      5,
+      6,
+      1,
+      0,
+      2,
+      4
+    ]
+  },
+  {
+    "title": "SERB - POWER Research Grants",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Good news! The SERB - POWER Research Grant is now open for applications.",
+    "lines": [
+      {
+        "s": [
+          1
+        ],
+        "text": "You and your Co-PIs must be Indian citizens."
+      },
+      {
+        "s": [
+          2
+        ],
+        "text": "You must hold a regular academic or research position in a recognized Indian institution or laboratory."
+      },
+      {
+        "s": [
+          5
+        ],
+        "text": "INSPIRE, Ramanujan, and Ramalingaswamy Fellows must have at least three and a half years of tenure remaining."
+      },
+      {
+        "s": [
+          6,
+          7
+        ],
+        "text": "You must have a female Co-PI from the same institute, and male Co-PIs are not allowed."
+      },
+      {
+        "s": [
+          8
+        ],
+        "text": "Your PhD guide cannot be a Co-PI, and you cannot apply if you have already received a POWER Grant."
+      },
+      {
+        "s": [
+          9
+        ],
+        "text": "JC Bose fellows and PIs who have already completed two CRGs are not allowed to apply."
+      },
+      {
+        "s": [
+          10
+        ],
+        "text": "You cannot have more than two Co-PIs per project."
+      },
+      {
+        "s": [
+          11
+        ],
+        "text": "You cannot hold a POWER Fellowship and a POWER Grant at the same time."
+      },
+      {
+        "s": [
+          13
+        ],
+        "text": "National Laboratories and Research Institutions must share 50% of the non-recurring costs."
+      },
+      {
+        "s": [
+          14
+        ],
+        "text": "For Tier II institutions, the equipment budget is limited to ₹14 lakhs with a ₹30 lakhs total limit."
+      }
+    ],
+    "end": "Apply through the SERB online portal.",
+    "order": [
+      4,
+      3,
+      9,
+      5,
+      6,
+      2,
+      8,
+      1,
+      7,
+      0
+    ]
+  },
+  {
+    "title": "National Startup Awards",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Exciting news! The National Startup Awards are now open for applications.",
+    "lines": [
+      {
+        "s": [
+          1,
+          2
+        ],
+        "text": "Your startup must be recognized by the DPIIT and provide its certificate of recognition."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "You must submit a Certificate of Incorporation or Registration and have a hardware or software product or solution already in the market."
+      },
+      {
+        "s": [
+          4
+        ],
+        "text": "The entity must have all applicable trade-specific registrations, such as GST, MSME, FSSAI, or CE."
+      },
+      {
+        "s": [
+          5
+        ],
+        "text": "There must be no defaults in the last three years (FY 2019-20, 20-21, 21-22) by the entity, its promoters, or group entities."
+      },
+      {
+        "s": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "text": "You must provide audited financials for the last three years (FY 2019-22); startups under 1 year are exempt, those under 3 years provide available ones, and provisional CA statements are okay for FY 21-22."
+      },
+      {
+        "s": [
+          10
+        ],
+        "text": "The entity must not be completing 10 years of incorporation on or before March 31st, 2024."
+      }
+    ],
+    "end": "Apply online through the official startup portal.",
+    "order": [
+      0,
+      1,
+      4,
+      5,
+      3,
+      2
+    ]
+  },
+  {
+    "title": "\"Ishan Uday\"Special Scholarship Scheme For North Eastern Region",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Good news! There is a yearly scholarship called Ishan Uday for students from the North Eastern Region.",
+    "lines": [
+      {
+        "s": [
+          1,
+          12
+        ],
+        "text": "Your family income must be up to ₹4,50,000 a year and you must have a domicile of the NER."
+      },
+      {
+        "s": [
+          2
+        ],
+        "text": "You must have passed XII in the preceding year (e.g. 2021 for 2021-22) and started your first year of a degree course."
+      },
+      {
+        "s": [
+          7
+        ],
+        "text": "There are 10,000 fresh scholarships for general, technical, professional, medical, and paramedical degree courses."
+      },
+      {
+        "s": [
+          8
+        ],
+        "text": "You are not eligible if you are pursuing a course through an Open University."
+      },
+      {
+        "s": [
+          9
+        ],
+        "text": "You cannot already be receiving an undergraduate scholarship under any other scheme."
+      },
+      {
+        "s": [
+          10
+        ],
+        "text": "You are not eligible if you were admitted through a management quota."
+      },
+      {
+        "s": [
+          11,
+          12
+        ],
+        "text": "You must be in a course that leads to a degree, not a diploma."
+      }
+    ],
+    "end": "Apply online through the National Scholarship Portal.",
+    "order": [
+      5,
+      4,
+      3,
+      1,
+      2,
+      0,
+      6
+    ]
+  },
+  {
+    "title": "National Award For Senior Citizens (vayoshreshtha Samman): Sports And Adventure",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Great news! The government is presenting the Vayoshreshtha Samman awards for senior citizens who have excelled in sports and adventure.",
+    "lines": [
+      {
+        "s": [
+          2
+        ],
+        "text": "You must be a senior citizen with international acclaim who continues to contribute to sports."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "There is one award available for a male sportsperson and one for a female sportsperson."
+      },
+      {
+        "s": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "text": "You must have exemplary contribution and recognition at State, National, or International levels, including promoting sports to the younger generation."
+      },
+      {
+        "s": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15
+        ],
+        "text": "You must be recommended in writing by an authorized agency, such as a Government department, a past recipient of Padma or National awards, or chambers like FICCI, CII, ASSOCHAM, NASSCOM, and PHD."
+      },
+      {
+        "s": [
+          14
+        ],
+        "text": "The awards are open to Indian individuals, institutions, and organizations."
+      },
+      {
+        "s": [
+          16
+        ],
+        "text": "Self-nominations will not be considered."
+      }
+    ],
+    "end": "Check the official ministry website for more details on the nomination process.",
+    "order": [
+      1,
+      4,
+      0,
+      2,
+      5,
+      3
+    ]
+  },
+  {
+    "title": "Prime Minister's Employment Generation Programme",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Good news! The Prime Minister's Employment Generation Programme provides financial assistance to help you start or upgrade a small business.",
+    "lines": [
+      {
+        "s": [
+          1
+        ],
+        "text": "You must be an individual above 18 years of age."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "For manufacturing projects costing over ₹10 lakh or business/service projects over ₹5,00,000, you must have passed at least 8th standard."
+      },
+      {
+        "s": [
+          4
+        ],
+        "text": "Assistance is only available for new projects sanctioned specifically under the PMEGP."
+      },
+      {
+        "s": [
+          5,
+          10
+        ],
+        "text": "Existing units or those that have already received government subsidy under any other central or state scheme are not eligible."
+      },
+      {
+        "s": [
+          6
+        ],
+        "text": "For upgrading units, the PMEGP subsidy must be successfully adjusted after the 3-year lock-in period."
+      },
+      {
+        "s": [
+          7
+        ],
+        "text": "The first loan under PMEGP, REGP, or MUDRA must have been successfully repaid within the stipulated time."
+      },
+      {
+        "s": [
+          8
+        ],
+        "text": "The unit must be profit-making with good turnover and potential for further growth."
+      },
+      {
+        "s": [
+          11,
+          12
+        ],
+        "text": "Only one person per family (including self and spouse) is eligible for assistance."
+      },
+      {
+        "s": [
+          14
+        ],
+        "text": "Businesses involving meat, intoxicants (beedi, pan, cigars, cigarettes), tobacco, liquor-serving outlets, or tapping of toddy are not allowed."
+      },
+      {
+        "s": [
+          15,
+          16,
+          17,
+          18
+        ],
+        "text": "Crop cultivation, plantations (like tea, coffee, rubber), sericulture, horticulture, floriculture, and animal husbandry are not allowed, except for value addition and farm-linked activities."
+      },
+      {
+        "s": [
+          19
+        ],
+        "text": "Activities prohibited by local government or authorities for environmental or socio-economic reasons are not allowed."
+      }
+    ],
+    "end": "Apply through the official PMEGP portal or contact your nearest bank for the form.",
+    "order": [
+      2,
+      4,
+      1,
+      3,
+      5,
+      6,
+      10,
+      9,
+      8,
+      7,
+      0
+    ]
+  },
+  {
+    "title": "Grant For Organizing Conference",
+    "writer": "gemini-3.5-flash",
+    "intro": "Here are the eligibility details for the Grant For Organizing Conference scheme.",
+    "lines": [
+      {
+        "s": [
+          1
+        ],
+        "text": "The institute must be AICTE-approved, at least 8 years old, and have a Coordinator and Co-coordinator meeting specified experience, role, and prior conference organization requirements."
+      },
+      {
+        "s": [
+          2
+        ],
+        "text": "Conferences must meet strict timelines, Pan-India participant limits (15% onsite / 25% online from other states), max 10% host institute papers, and academic alignment with the theme."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "Institutions are eligible to receive this grant only once every two years."
+      }
+    ],
+    "end": "Check the official AICTE guidelines for full proposal submission details.",
+    "order": [
+      0,
+      2,
+      1
+    ]
+  },
+  {
+    "title": "Atal Pension Yojana",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Good news! The Atal Pension Yojana is a government pension scheme for your retirement.",
+    "lines": [
+      {
+        "s": [
+          1
+        ],
+        "text": "You must be between 18 and 40 years old to join."
+      },
+      {
+        "s": [
+          2,
+          4
+        ],
+        "text": "You must contribute the prescribed amount until you reach 60 years of age, which is when the pension starts."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "You must have a savings bank account to allow automatic monthly, quarterly, or half-yearly contributions."
+      },
+      {
+        "s": [
+          5
+        ],
+        "text": "From 1st October, 2022, any citizen who is or has been an income tax payer is not eligible to join."
+      }
+    ],
+    "end": "Visit your bank to fill out the registration form.",
+    "order": [
+      1,
+      0,
+      2,
+      3
+    ]
+  },
+  {
+    "title": "Seva Bhoj Yojna",
+    "lines": [],
+    "order": []
+  },
+  {
+    "title": "Integrated Scheme on Agriculture Cooperation",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Good news! The Integrated Scheme on Agriculture Cooperation provides financial assistance to support cooperatives.",
+    "lines": [
+      {
+        "s": [
+          2,
+          5
+        ],
+        "text": "Your cooperative must work in agriculture or allied sectors like marketing, storage, dairy, fisheries, textiles, or for weaker sections including SC/ST and tribal groups."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "Societies must be at least 3 years old, have a positive net worth for the last 3 years, and have rich experience in the proposed project field."
+      },
+      {
+        "s": [
+          4
+        ],
+        "text": "You must be registered under the state Cooperative Societies Act, though the NCDC Managing Director may relax conditions for government-sponsored projects."
+      },
+      {
+        "s": [
+          6
+        ],
+        "text": "The organization must be financially viable and have a good track record."
+      },
+      {
+        "s": [
+          7
+        ],
+        "text": "You must be eligible for financial assistance from the NCDC."
+      }
+    ],
+    "end": "Contact the NCDC or your local registrar of cooperatives for more details.",
+    "order": [
+      2,
+      0,
+      1,
+      4,
+      3
+    ]
+  },
+  {
+    "title": "Internship Programme Of The Wildlife Crime Control Bureau (MoEFCC)",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Great news! The Wildlife Crime Control Bureau (MoEFCC) is offering an internship programme.",
+    "lines": [
+      {
+        "s": [
+          1
+        ],
+        "text": "You must be an Indian Citizen."
+      },
+      {
+        "s": [
+          2
+        ],
+        "text": "You must be a student pursuing graduation, post-graduation, or a diploma in Zoology, Botany, Law, or any subject related to Wildlife Management, Conservation, or Protection."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "You should not have a regular job in either the Public or Private Sector."
+      },
+      {
+        "s": [
+          4
+        ],
+        "text": "You must not be more than 30 years of age."
+      }
+    ],
+    "end": "Please check the official website for application details.",
+    "order": [
+      3,
+      2,
+      1,
+      0
+    ]
+  },
+  {
+    "title": "Kabir Puraskar Scheme",
+    "writer": "gemini-3.6-flash",
+    "intro": "The Kabir Puraskar Scheme is a national award to recognize acts of courage and humanity that promote harmony between different communities, castes, or ethnic groups.",
+    "lines": [
+      {
+        "s": [
+          2
+        ],
+        "text": "The act of courage must have been done to save the lives and properties of members of another community, caste, or ethnic group."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "The rescue act must have involved danger to your own (or your family's) life, body, or property."
+      },
+      {
+        "s": [
+          8
+        ],
+        "text": "You are ordinarily not eligible if you have already received another award or citation for the same act."
+      }
+    ],
+    "end": "The awards are announced annually on October 2nd based on nominations submitted by State or UT governments.",
+    "order": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "title": "Overseas Visiting Doctoral Fellowship",
+    "writer": "gemini-3.5-flash",
+    "intro": "Here are the details for the Overseas Visiting Doctoral Fellowship.",
+    "lines": [
+      {
+        "s": [
+          1
+        ],
+        "text": "You must be an Indian national."
+      },
+      {
+        "s": [
+          2
+        ],
+        "text": "You must be registered for a full-time Ph.D. in a recognized Indian institution in STEM disciplines (including Medicine, Pharma, Agriculture, and related S&T areas)."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "Part-time and sponsored students are not eligible."
+      },
+      {
+        "s": [
+          4
+        ],
+        "text": "You are not eligible if you have already submitted your Ph.D. thesis."
+      },
+      {
+        "s": [
+          5
+        ],
+        "text": "You cannot draw your regular research fellowship in India while taking up this overseas fellowship."
+      },
+      {
+        "s": [
+          6
+        ],
+        "text": "The supervisor exchange visit must take place during your Ph.D. tenure."
+      },
+      {
+        "s": [
+          7
+        ],
+        "text": "Both supervisors must ensure a residency period of 2 weeks to 30 days in the foreign institutes."
+      },
+      {
+        "s": [
+          8,
+          9
+        ],
+        "text": "Your Indian institution must provide necessary scientific facilities, research personnel, infrastructure, and administrative support for the visiting overseas scientists."
+      },
+      {
+        "s": [
+          10
+        ],
+        "text": "A Purdue faculty member can support only one application per call."
+      }
+    ],
+    "end": "Check the official SERB portal for details on how to apply.",
+    "order": [
+      4,
+      2,
+      3,
+      0,
+      6,
+      7,
+      5,
+      8,
+      1
+    ]
+  },
+  {
+    "title": "Bima Yojana - Direct Benefit to Artisan",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Good news! There is a financial assistance scheme for master craftspersons.",
+    "lines": [
+      {
+        "s": [
+          1
+        ],
+        "text": "You must be a recipient of a Shilp Guru Award, National Award, Merit Certificate, State Award, or a larger award."
+      },
+      {
+        "s": [
+          1
+        ],
+        "text": "Your annual income must not have exceeded ₹1,00,000 in the last financial year."
+      },
+      {
+        "s": [
+          2
+        ],
+        "text": "You must not be receiving similar financial assistance from any other source."
+      },
+      {
+        "s": [
+          3,
+          4
+        ],
+        "text": "You must be at least 60 years old, unless you have a disability and the appropriate certificate."
+      }
+    ],
+    "end": "Please prepare your income certificate and affidavit to apply.",
+    "order": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "title": "Single Point Registration Scheme",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Good news! There is a Single Point Registration Scheme for Micro and Small Enterprises.",
+    "lines": [
+      {
+        "s": [
+          1
+        ],
+        "text": "You must be a Micro or Small Enterprise with a Udyam Registration."
+      },
+      {
+        "s": [
+          2,
+          7
+        ],
+        "text": "You must have already started your commercial production, even if you have not yet completed one year of existence."
+      },
+      {
+        "s": [
+          4
+        ],
+        "text": "Your enterprise must be involved in manufacturing or services."
+      },
+      {
+        "s": [
+          5,
+          12
+        ],
+        "text": "Traders (wholesale, retail, or commission agents), manufacturers of medicine and drugs (except for Ayurvedic, Unani, Sidha, and Homeopathic medicines), and blacklisted units are not eligible."
+      },
+      {
+        "s": [
+          13
+        ],
+        "text": "The proprietor, partner, director, or Karta must not have been convicted of any criminal offense."
+      }
+    ],
+    "end": "Visit the NSIC website to apply for registration.",
+    "order": [
+      3,
+      4,
+      1,
+      0,
+      2
+    ]
+  },
+  {
+    "title": "Financial Assistance Under The National Fund For Persons With Disabilities",
+    "writer": "gemini-3-flash-preview",
+    "intro": "The National Fund for Persons with Disabilities is providing financial support for exhibitions, sports, arts, and high support needs.",
+    "lines": [
+      {
+        "s": [
+          3
+        ],
+        "text": "Organizations must be run by the Government or registered under the Societies, Companies, or Trust Acts."
+      },
+      {
+        "s": [
+          4
+        ],
+        "text": "Organizations must have been registered for at least 3 years."
+      },
+      {
+        "s": [
+          5
+        ],
+        "text": "Organizations must have at least 2 years of experience in organizing exhibitions or marketing products."
+      },
+      {
+        "s": [
+          7
+        ],
+        "text": "Individual applicants must be a Person with Disability."
+      },
+      {
+        "s": [
+          8
+        ],
+        "text": "The percentage of disability must be 40% or more."
+      },
+      {
+        "s": [
+          9
+        ],
+        "text": "Annual family income must be up to ₹3,00,000 for National Events and National IT Challenges, or up to ₹6,00,000 for International Events."
+      },
+      {
+        "s": [
+          10
+        ],
+        "text": "Applicants must have won medals or been graded as outstanding or promising artists in the last 3 years."
+      },
+      {
+        "s": [
+          11,
+          15
+        ],
+        "text": "You are not eligible if you have already participated in or received assistance for a similar event."
+      },
+      {
+        "s": [
+          13
+        ],
+        "text": "For high support needs, you must be recommended by a State Assessment Board after the State could not provide the assistance."
+      },
+      {
+        "s": [
+          14
+        ],
+        "text": "For high support needs, annual family income must not exceed ₹3,00,000 or the limit set by the Governing Body."
+      }
+    ],
+    "end": "Contact your State authorities or the Ministry for the application forms.",
+    "order": [
+      9,
+      1,
+      6,
+      8,
+      3,
+      0,
+      2,
+      5,
+      7,
+      4
+    ]
+  },
+  {
+    "title": "AICTE-Swanath Scholarship Scheme For Students",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Good news! The AICTE-Swanath Scholarship Scheme is available to support students.",
+    "lines": [
+      {
+        "s": [
+          1
+        ],
+        "text": "You must be an orphan, or have lost one or both parents to Covid-19, or be a ward of Armed Forces/Central Paramilitary Forces martyred in action (Shaheed)."
+      },
+      {
+        "s": [
+          2
+        ],
+        "text": "Your total family income must not be more than ₹8,00,000 per year."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "You must be a regular student in an AICTE-approved institution in a Degree or Diploma course (1st, 2nd, 3rd, or 4th year)."
+      },
+      {
+        "s": [
+          4,
+          5
+        ],
+        "text": "You must not be a recipient of any other Central Govt., State Govt., or AICTE sponsored scholarships."
+      }
+    ],
+    "end": "Please check the official portal for application details.",
+    "order": [
+      0,
+      3,
+      1,
+      2
+    ]
+  },
+  {
+    "title": "Pradhan Mantri Mudra Yojana",
+    "writer": "gemini-3.6-flash",
+    "intro": "Here are the eligibility details for the Pradhan Mantri Mudra Yojana scheme.",
+    "lines": [
+      {
+        "s": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "text": "The applicant must be an individual, proprietary concern, partnership firm, private or public limited company, or any other legal form."
+      },
+      {
+        "s": [
+          6
+        ],
+        "text": "You must not be a defaulter to any bank or financial institution and must have a satisfactory credit track record."
+      },
+      {
+        "s": [
+          7
+        ],
+        "text": "Individual borrowers may be required to have the necessary skills, experience, or knowledge for the proposed activity."
+      },
+      {
+        "s": [
+          8
+        ],
+        "text": "Educational qualifications may be required depending on the nature and needs of the proposed activity."
+      }
+    ],
+    "end": "Contact your nearest bank branch to apply for the loan.",
+    "order": [
+      3,
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "title": "Infrastructure and Technology Support",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Good news! There is a scheme providing Infrastructure and Technology Support for various organizations.",
+    "lines": [
+      {
+        "s": [
+          1
+        ],
+        "text": "You must be an eligible local statutory body, Apex Cooperative Society, National level Apex Society, or a Producer Company supported by O/O DC Handicrafts."
+      },
+      {
+        "s": [
+          2,
+          3
+        ],
+        "text": "Implementing agencies need a minimum audited annual turnover of Rs. 1.5 Cr in the last three consecutive years, except for Central or State government agencies."
+      }
+    ],
+    "end": "Contact your local authorities for more details on how to apply.",
+    "order": [
+      0,
+      1
+    ]
+  },
+  {
+    "title": "National Science Chair- Scientific Excellence",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Good news! The National Science Chair award for scientific excellence is now open for nominations.",
+    "lines": [
+      {
+        "s": [
+          1
+        ],
+        "text": "You must be an active resident Indian scientist or academician with an outstanding research track record in STEM or medicine, particularly during the last five years."
+      },
+      {
+        "s": [
+          2
+        ],
+        "text": "You must have received recognition from national or international scientific bodies, such as fellowships in prestigious academies or S&T awards."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "You must be affiliated with an academic institution or R&D lab, or have consent from a future host institution."
+      },
+      {
+        "s": [
+          4
+        ],
+        "text": "You cannot hold any administrative roles or receive any honorarium, fellowship, or salary from another institute when the award starts."
+      },
+      {
+        "s": [
+          5
+        ],
+        "text": "Selection is based on having an outstanding research track record and international standing in your field."
+      },
+      {
+        "s": [
+          6
+        ],
+        "text": "You must provide a high-quality and original proposed research plan."
+      },
+      {
+        "s": [
+          7
+        ],
+        "text": "You must show the ability to mentor young researchers and help advance S&T talent in India."
+      }
+    ],
+    "end": "Please visit the SERB website for more details on the nomination process.",
+    "order": [
+      3,
+      4,
+      5,
+      0,
+      6,
+      1,
+      2
+    ]
+  },
+  {
+    "title": "Scheme of Assistance for the Prevention of Alcoholism & Substance (Drugs) Abuse and for Social Defence Services: General Grant-in- Aid Programme for Financial Assistance in the Field of Social Defence",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Good news! There is a government grant available for organizations working on social defence and preventing substance abuse.",
+    "lines": [
+      {
+        "s": [
+          1
+        ],
+        "text": "You must be a registered society, non-profit company, public trust, welfare organization, university, school, or a statutory body like a Panchayat or Municipality."
+      },
+      {
+        "s": [
+          2
+        ],
+        "text": "Your organization must have at least two years of experience in a related field or demonstrate the competence to run the scheme."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "The organization must not be operated for the profit of any individual or group."
+      },
+      {
+        "s": [
+          4
+        ],
+        "text": "You must have a properly constituted Managing Body with its powers and duties defined in a written constitution."
+      }
+    ],
+    "end": "Check the official government portal for the application forms.",
+    "order": [
+      3,
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "title": "National Sports Talent Search",
+    "writer": "gemini-3.5-flash",
+    "intro": "Good news! The National Sports Talent Search scheme is now open.",
+    "lines": [
+      {
+        "s": [
+          1
+        ],
+        "text": "You must be a citizen of India."
+      },
+      {
+        "s": [
+          2
+        ],
+        "text": "You must be between 8 and 12 years old."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "You must complete the physical efficiency and sports aptitude tests."
+      }
+    ],
+    "end": "Reach out to your coach or school to apply!",
+    "order": [
+      2,
+      0,
+      1
+    ]
+  },
+  {
+    "title": "Scheme For Award Of Senior/Junior Fellowships To Outstanding Persons In The Fields Of Culture",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Good news! The Ministry of Culture is awarding Senior and Junior Fellowships to outstanding persons in cultural fields.",
+    "lines": [
+      {
+        "s": [
+          1,
+          2,
+          7
+        ],
+        "text": "Applicants must be 25-40 years old for Junior Fellowships or above 40 for Senior Fellowships as of 1st April."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "You must have at least a Graduation degree in the specified cultural fields."
+      },
+      {
+        "s": [
+          4
+        ],
+        "text": "Senior Fellowship applicants cannot be receiving a pension from the Ministry of Culture's scheme for artists in indigent circumstances."
+      },
+      {
+        "s": [
+          5,
+          6
+        ],
+        "text": "You cannot have received the same fellowship before, though Junior Fellows can apply for a Senior Fellowship 5 years after their project closed."
+      },
+      {
+        "s": [
+          8,
+          9
+        ],
+        "text": "You must submit progress reports every six months or your fellowship payments may be withheld."
+      },
+      {
+        "s": [
+          10,
+          14
+        ],
+        "text": "The project must be academic or application-oriented research and not for training, workshops, seminars, memoirs, autobiographies, or fiction."
+      },
+      {
+        "s": [
+          11,
+          12
+        ],
+        "text": "You must complete the project within 2 years and submit it to the Ministry, with a maximum 3-month extension allowed without extra funding."
+      },
+      {
+        "s": [
+          13
+        ],
+        "text": "Continuance of the fellowship depends on a performance review after the first year."
+      }
+    ],
+    "end": "Check the official Ministry of Culture website for more details on how to apply.",
+    "order": [
+      1,
+      6,
+      4,
+      7,
+      0,
+      5,
+      2,
+      3
+    ]
+  },
+  {
+    "title": "Development Support for Coffee in Traditional Areas: Replantation",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Good news! There is a subsidy scheme available for replanting coffee trees in traditional areas.",
+    "lines": [
+      {
+        "s": [
+          1
+        ],
+        "text": "You must be a small grower with coffee holdings of up to 10 hectares."
+      },
+      {
+        "s": [
+          2
+        ],
+        "text": "Your plantation must be old or low-productive: at least 25 years for Arabica, 40 years for Robusta, or 15 years for Arabica dwarfs."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "If inter-planting Arabica in Robusta using clean replanting, the subsidy is only provided for the Robusta crop."
+      },
+      {
+        "s": [
+          4,
+          5
+        ],
+        "text": "If you interline in old blocks, the old plants must be removed within two harvests."
+      },
+      {
+        "s": [
+          6,
+          12
+        ],
+        "text": "In areas above 1000 metres elevation, you must replant with disease-tolerant Arabica varieties; replacing Arabica with Robusta is not eligible."
+      },
+      {
+        "s": [
+          8
+        ],
+        "text": "In Tamil Nadu, if growing intercrops like pepper or orange, the subsidy is limited to the actual replanted area or the land document extent, whichever is less."
+      },
+      {
+        "s": [
+          11
+        ],
+        "text": "You cannot apply if you have already received a subsidy for this activity during the MTF period until new beneficiaries are covered."
+      }
+    ],
+    "end": "Contact the Coffee Board or your local extension office to apply.",
+    "order": [
+      3,
+      5,
+      4,
+      6,
+      1,
+      2,
+      0
+    ]
+  },
+  {
+    "title": "Research Grant For In-Service Faculty Members",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Good news! There is a research grant available for in-service faculty members.",
+    "lines": [
+      {
+        "s": [
+          1
+        ],
+        "text": "You must be a regular faculty member at a NAAC-accredited university (under Section 2f or 3 of the UGC Act 1956), a government-funded degree-awarding institution, or an Institution of National Importance."
+      },
+      {
+        "s": [
+          1,
+          2
+        ],
+        "text": "You must be 50 years old or younger."
+      },
+      {
+        "s": [
+          2
+        ],
+        "text": "You must have at least 10 years of service remaining at the university from the date of your application."
+      },
+      {
+        "s": [
+          2
+        ],
+        "text": "You must have successfully supervised the Ph.D. dissertations of 5 full-time candidates."
+      },
+      {
+        "s": [
+          2
+        ],
+        "text": "You must have completed at least 2 sponsored research projects funded by national, international, or private agencies."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "The grant will be terminated for misconduct, plagiarism, unethical practices, or providing false or misleading information."
+      }
+    ],
+    "end": "Check the official website for the application form.",
+    "order": [
+      4,
+      1,
+      0,
+      5,
+      3,
+      2
+    ]
+  },
+  {
+    "title": "WISE Fellowship for Ph. D.",
+    "writer": "gemini-3-flash-preview",
+    "intro": "Good news! There is a WISE Fellowship available for women who want to pursue a Ph.D.",
+    "lines": [
+      {
+        "s": [
+          1,
+          7
+        ],
+        "text": "You must be a woman and currently unemployed or not in regular employment."
+      },
+      {
+        "s": [
+          2
+        ],
+        "text": "If you are already registered for a Ph.D., you must not be receiving a fellowship from any other source."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "You must not have completed 2 years of your Ph.D. as of the date you apply."
+      },
+      {
+        "s": [
+          4
+        ],
+        "text": "You must have an M.Sc., M.Tech., or equivalent degree like B.Tech., M.Phil., or M.Pharm. in basic and applied sciences."
+      },
+      {
+        "s": [
+          5,
+          6
+        ],
+        "text": "You must be between 27 and 45 years old on the date you apply (SC/ST/PH candidates get a 3-year relaxation)."
+      }
+    ],
+    "end": "Please check the official portal to apply.",
+    "order": [
+      0,
+      1,
+      3,
+      4,
+      2
+    ]
+  },
+  {
+    "title": "Post Matric Scholarship Students With Disabilities",
+    "writer": "gemini-3.5-flash",
+    "intro": "There is a Post Matric Scholarship available for students with disabilities pursuing higher education.",
+    "lines": [
+      {
+        "s": [
+          1,
+          2
+        ],
+        "text": "You must be a student pursuing Class 11, Class 12, a diploma, polytechnic, Bachelor's, or Master's degree in India."
+      },
+      {
+        "s": [
+          3
+        ],
+        "text": "You must have a disability of 40% or above."
+      },
+      {
+        "s": [
+          4
+        ],
+        "text": "Your family's total annual income must not exceed ₹2.50 Lakh."
+      },
+      {
+        "s": [
+          5,
+          6,
+          7
+        ],
+        "text": "Only up to two students per family can receive this scholarship, unless the second child is a twin, and you cannot be the third sibling to receive it."
+      },
+      {
+        "s": [
+          5,
+          8
+        ],
+        "text": "You cannot hold any other government scholarship or stipend."
+      },
+      {
+        "s": [
+          12
+        ],
+        "text": "You will not get the scholarship for repeating a class year."
+      }
+    ],
+    "end": "Contact your school or institute to apply!",
+    "order": [
+      4,
+      0,
+      1,
+      5,
+      2,
+      3
+    ]
+  },
+  {
+    "title": "Raman-Charpak Fellowship",
+    "lines": [],
+    "order": []
+  }
+]

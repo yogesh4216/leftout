@@ -1,0 +1,246 @@
+{
+  "judged by": "Claude Code, an AI coding assistant, in December 2026, against both texts. No expert has checked this.",
+  "notTheRule": {
+    "s15": ["is a part-time Ph.D. student", "is enrolled as a part-time student"]
+  },
+  "others": {
+    "s01": [
+      {
+        "who": "a person with a certificate from a private school headmaster",
+        "real": false,
+        "why": "The message asks for a certificate from a local official like a Revenue Officer. A school teacher is not one."
+      },
+      {
+        "who": "a person with a certificate from a non-Gazetted private school headmaster",
+        "real": false,
+        "why": "The message asks for a certificate from a local official like a Revenue Officer. A school teacher is not one."
+      },
+      {
+        "who": "holds a certificate from a private school headmaster instead of a government official",
+        "real": false,
+        "why": "The message asks for a certificate from a local official like a Revenue Officer. A school teacher is not one."
+      },
+      {
+        "who": "a person with a certificate from a private school teacher",
+        "real": false,
+        "why": "The message asks for a certificate from a local official like a Revenue Officer. A school teacher is not one."
+      },
+      {
+        "who": "a person with a certificate from a non-gazetted school teacher",
+        "real": false,
+        "why": "The message asks for a certificate from a local official like a Revenue Officer. A school teacher is not one."
+      },
+      {
+        "who": "holds a certificate from a private school teacher instead of a government official",
+        "real": false,
+        "why": "The message asks for a certificate from a local official like a Revenue Officer. A school teacher is not one."
+      },
+      {
+        "who": "lacks an occupation certificate from a recognized local official or government authority",
+        "real": false,
+        "why": "The message and the rules say the same about this person."
+      },
+      {
+        "who": "lacks an occupation certificate from a recognized local official",
+        "real": false,
+        "why": "The message and the rules say the same about this person."
+      },
+      {
+        "who": "has an occupation other than Safai Karamchari or identified Manual Scavenger",
+        "real": false,
+        "why": "The message and the rules say the same about this person."
+      }
+    ],
+    "s02": [
+      {
+        "who": "a startup that has already received a grant under this scheme",
+        "real": true,
+        "why": "The message never says that each kind of support is given only once."
+      },
+      {
+        "who": "has already received seed support in the form of a grant",
+        "real": true,
+        "why": "The message never says that each kind of support is given only once."
+      },
+      {
+        "who": "has already received seed support in the form of debt",
+        "real": true,
+        "why": "The message never says that each kind of support is given only once."
+      }
+    ],
+    "s03": [
+      {
+        "who": "a registered association whose primary objective is not MSME development",
+        "real": false,
+        "why": "The message says that the main aim of an association must be MSME promotion."
+      },
+      {
+        "who": "an entrepreneur who has participated in such events earlier with a Government grant",
+        "real": false,
+        "why": "This is a preference. It stops nobody."
+      }
+    ],
+    "s04": [
+      {
+        "who": "an INSPIRE fellow with 3 years of tenure remaining",
+        "real": false,
+        "why": "The message says that these fellows need three and a half years left."
+      },
+      {
+        "who": "has three years of tenure remaining as an INSPIRE fellow",
+        "real": false,
+        "why": "The message says that these fellows need three and a half years left."
+      }
+    ],
+    "s06": [
+      {
+        "who": "pursues a diploma course instead of a degree course",
+        "real": false,
+        "why": "The message says “a degree, not a diploma”."
+      },
+      {
+        "who": "has parental income of ₹4,00,000 and is pursuing a diploma course",
+        "real": false,
+        "why": "The message says “a degree, not a diploma”."
+      }
+    ],
+    "s07": [
+      {
+        "who": "a senior citizen who excels in adventure but not sports",
+        "real": false,
+        "why": "The message says “continues to contribute to sports”."
+      },
+      {
+        "who": "a senior citizen who excelled in adventure but not sports",
+        "real": false,
+        "why": "The message says “continues to contribute to sports”."
+      },
+      {
+        "who": "has no active sports contribution",
+        "real": false,
+        "why": "The message says “continues to contribute to sports”."
+      }
+    ],
+    "s08": [
+      {
+        "who": "received government subsidy under another scheme of the Government of India or State Government",
+        "real": false,
+        "why": "The message says that existing units, and units that already got a subsidy, are not eligible."
+      },
+      {
+        "who": "operates an existing unit instead of starting a new project",
+        "real": false,
+        "why": "The message says that existing units, and units that already got a subsidy, are not eligible."
+      }
+    ],
+    "s09": [
+      {
+        "who": "a department that is not NBA accredited",
+        "real": false,
+        "why": "The rules only prefer this. It stops nobody."
+      },
+      {
+        "who": "has 9 years of teaching experience instead of the required 10 years",
+        "real": false,
+        "why": "The message says that there are limits on experience, so nobody is told yes. It does not give the number."
+      },
+      {
+        "who": "has 6 years of teaching experience instead of the required 7 years",
+        "real": false,
+        "why": "The message says that there are limits on experience, so nobody is told yes. It does not give the number."
+      }
+    ],
+    "s10": [
+      {
+        "who": "has no savings bank account for automatic contributions",
+        "real": false,
+        "why": "The message and the rules say the same about this person."
+      },
+      {
+        "who": "does not have a savings bank account for automatic contributions",
+        "real": false,
+        "why": "The message and the rules say the same about this person."
+      }
+    ],
+    "s15": [
+      {
+        "who": "is a part-time Ph.D. student",
+        "real": false,
+        "why": "The message says “full-time Ph.D.”."
+      },
+      {
+        "who": "is enrolled as a part-time student",
+        "real": false,
+        "why": "The message says “full-time Ph.D.”."
+      }
+    ],
+    "s17": [
+      {
+        "who": "has a monetary limit requirement of 10 Lacs",
+        "real": false,
+        "why": "This limits how much a new firm gets, not who can register."
+      },
+      {
+        "who": "a new enterprise with a monetary limit requirement of 10 Lacs",
+        "real": false,
+        "why": "This limits how much a new firm gets, not who can register."
+      },
+      {
+        "who": "a new enterprise seeking a monetary limit of 10 Lacs",
+        "real": false,
+        "why": "This limits how much a new firm gets, not who can register."
+      },
+      {
+        "who": "is a trader",
+        "real": false,
+        "why": "The message says “manufacturing or services”."
+      },
+      {
+        "who": "lacks a Udyam Registration",
+        "real": false,
+        "why": "The message and the rules say the same about this person."
+      },
+      {
+        "who": "has not started commercial production",
+        "real": false,
+        "why": "The rules, too, speak only of firms that have started production."
+      }
+    ],
+    "s18": [
+      {
+        "who": "has participated in a similar event before but did not receive financial assistance",
+        "real": false,
+        "why": "The message and the rules say the same about this person."
+      },
+      {
+        "who": "has participated in a similar event before without receiving financial assistance",
+        "real": false,
+        "why": "The message and the rules say the same about this person."
+      }
+    ],
+    "s20": [
+      {
+        "who": "is a non-profit legal entity",
+        "real": false,
+        "why": "The message and the rules say the same about this person."
+      }
+    ],
+    "s22": [
+      {
+        "who": "has no outstanding research track record",
+        "real": false,
+        "why": "The message says “with an outstanding research track record”."
+      },
+      {
+        "who": "lacks the ability to mentor young researchers",
+        "real": false,
+        "why": "The message and the rules say the same about this person."
+      },
+      {
+        "who": "presents a research plan with low quality",
+        "real": false,
+        "why": "The message and the rules say the same about this person."
+      }
+    ]
+  }
+}

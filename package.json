@@ -1,0 +1,23 @@
+{
+  "name": "leftout",
+  "version": "1.0.0",
+  "description": "Finds the people a short message would mislead about who can apply.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "test": "node --test test/*.test.js",
+    "test:browser": "node --test test/browser/*.test.js",
+    "bench": "node --env-file-if-exists=.env bench/run.js",
+    "bench:write": "node --env-file-if-exists=.env bench/write.js",
+    "bench:score": "node bench/score.js",
+    "build:page": "node scripts/build-page.js"
+  },
+  "devDependencies": {
+    "playwright": "1.63.0"
+  }
+}
