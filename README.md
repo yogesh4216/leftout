@@ -22,7 +22,15 @@ npm start
 
 Open http://localhost:3000. The three saved examples work right away.
 
-To check **your own text**, the page needs an AI. Get a [free Gemini key](https://aistudio.google.com/apikey), copy `.env.example` to `.env`, put the key in it, and start again.
+To check **your own message**, the page needs an AI. Get a [free Gemini key](https://aistudio.google.com/apikey), copy `.env.example` to `.env`, put the key in it, and start again. Then:
+
+1. Type the name of the scheme and pick it from the list. LeftOut fills in the official rules.
+2. Paste the message you plan to send.
+3. Press **Check this message**.
+
+![Typing “kishan” finds four schemes, although the names are spelled “Kisan”](docs/images/5-find-a-scheme.png)
+
+The rules of 523 Indian central government schemes are saved in LeftOut. You can type a name the way you hear it: “pradhanmantri kishan yojna”, “PMKISAN” and “pm kisan” all find Pradhan Mantri Kisan Samman Nidhi. For any other scheme, such as one of a state, paste the rules yourself.
 
 ## How it works
 
@@ -76,8 +84,8 @@ To repeat the test with your own key: `npm run bench`, then `npm run bench:score
 
 - It can miss a rule or misread one. It helps the person who writes the message. It does not decide who gets anything.
 - It was only tested on Indian public schemes, in English. Other languages are untested.
-- It reads pasted text, not PDFs or pictures.
-- If the official text you paste is old or incomplete, so is the answer.
+- It reads text, not PDFs or pictures.
+- If the official text is old or incomplete, so is the answer. The saved rules are from about 2024. The page says so and links to the official page of each scheme.
 
 Your text is sent to Google’s Gemini and is not stored or logged by LeftOut. On a free Gemini key, Google may use it to improve its products, so leave out anyone’s private details.
 
@@ -99,19 +107,21 @@ No framework and no dependencies to run it.
 | `public/reader.js` | The three questions to the AI, and how the answers are checked and combined |
 | `public/report.js`, `fixes.js`, `text.js` | Cards, lines to add, cutting text into sentences |
 | `public/app.js`, `index.html`, `style.css` | The page |
+| `public/search.js`, `finder.js` | “Find a scheme”: the search and its list |
+| `public/schemes.json` | The saved rules of 523 schemes. `scripts/build-schemes.js` makes it |
 | `public/examples.js` | The three saved examples |
 | `api/read.js`, `server/` | Sends the three questions to Gemini, with a limit per visitor |
 | `bench/` | The accuracy test: schemes, messages, results and every judgement |
 
 ```bash
-npm test                                         # 64 tests, no AI needed
+npm test                                         # 80 tests, no AI needed
 npm install && npx playwright install chromium   # only for the next one
-npm run test:browser                             # 15 tests that click through the page
+npm run test:browser                             # 20 tests that click through the page
 ```
 
 ## Sources
 
-- Scheme rules come from [myScheme](https://www.myscheme.gov.in), the Indian government’s scheme finder, through [this open dataset](https://github.com/Aryan-Pardeshi/gov-myscheme-dataset) (Apache 2.0). The copy may be out of date.
+- Scheme rules come from [myScheme](https://www.myscheme.gov.in), the Indian government’s scheme finder, through [this open dataset](https://github.com/Aryan-Pardeshi/gov-myscheme-dataset) (Apache 2.0). The copy is from about 2024. It had numbers cut in half and words stuck together. We mended the numbers and most of the words, without changing a letter or a digit. [Details and licence](public/schemes-license.txt).
 - The short messages were written by Gemini models. The people are made up.
 - Fonts: [Khand](https://fonts.google.com/specimen/Khand) and [Hind](https://fonts.google.com/specimen/Hind), SIL Open Font License.
 - The code was written with [Claude Code](https://claude.com/claude-code), an AI coding assistant.

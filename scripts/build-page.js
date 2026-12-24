@@ -1,8 +1,8 @@
 /**
- * Packs the page into one file, dist/leftout.html, for places that take a
- * single file, such as an artifact inside Claude. The website does not need this.
+ * Packs the page into dist/: one HTML file, with the list of schemes beside it.
+ * This is for an artifact inside Claude. The website does not need it.
  */
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 
 const PUBLIC = new URL('../public/', import.meta.url);
 const DIST = new URL('../dist/', import.meta.url);
@@ -28,7 +28,7 @@ async function pack(name, packed = new Map()) {
 }
 
 const SEARCH =
-  'A checker for messages about who can apply for a scheme, scholarship or service. A person puts the official rules beside the message people will read, presses Check, and sees which made-up people get the wrong answer, the exact rule the message dropped, and a line to add. Comes with three Indian government scheme examples and a box for any other text. Looks like a painted blue notice board with a queue of small figures. Also known as an eligibility message checker or notice checker.';
+  'A checker for messages about who can apply for a scheme, scholarship or service. A person puts the official rules beside the message people will read, presses Check, and sees which made-up people get the wrong answer, the exact rule the message dropped, and a line to add. A search over more than 500 Indian central government schemes fills in the rules. Comes with three examples. Looks like a painted blue notice board with a queue of small figures. Also known as an eligibility message checker or notice checker.';
 
 // One file cannot carry the font files, so this version loads the same fonts from Google.
 const GOOGLE_FONTS = `    <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -54,5 +54,7 @@ for (const left of ['style.css"', 'fonts.css"', 'src="app.js"', 'icon.svg']) {
   if (finished.includes(left)) throw new Error(`${left} was not packed`);
 }
 await mkdir(DIST, { recursive: true });
-await writeFile(new URL('leftout.html', DIST), finished);
-console.log(`dist/leftout.html, ${Math.round(finished.length / 1024)} KB`);
+await writeFile(new URL('index.html', DIST), finished);
+for (const file of ['schemes.json', 'schemes-license.txt'])
+  await copyFile(new URL(file, PUBLIC), new URL(file, DIST));
+console.log(`dist/index.html, ${Math.round(finished.length / 1024)} KB`);

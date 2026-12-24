@@ -348,10 +348,10 @@ If you already finished a PG degree, are part-time, older than 30, or in your se
   },
 ];
 
-/** What "Your own text" starts with. It leaves out three rules on purpose. */
+/** What "Your own message" starts with. It leaves out three rules on purpose. */
 export const SAMPLE = {
   id: 'own',
-  tab: 'Your own text',
+  tab: 'Your own message',
   official:
     'Free bus pass for students. Students aged 10 to 25 who live in the city can apply. The school or college must be at least 3 km from home. Students who live in a hostel are not eligible. A student whose pass was cancelled for misuse in the last 12 months is not eligible. Apply at any bus depot with a school ID.',
   message:

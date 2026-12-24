@@ -75,15 +75,43 @@
         press send.
       </p>
       <div id="tabs" role="group" aria-label="Choose what to check"></div>
+      <div id="find" class="two" hidden>
+        <div>
+          <label for="scheme">Find a scheme</label>
+          <input
+            id="scheme"
+            type="text"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="schemes"
+            aria-describedby="scheme-note"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="go"
+            placeholder="Type its name, such as PM Kisan"
+          />
+          <ul id="schemes" role="listbox" aria-label="Schemes" hidden></ul>
+        </div>
+        <p id="scheme-note" aria-live="polite">
+          The rules of over 500 central government schemes are saved here. For a state scheme, paste the rules
+          below.
+        </p>
+      </div>
       <div class="two">
         <div>
           <label for="official">Official rules</label>
-          <textarea id="official" spellcheck="false"></textarea>
+          <textarea
+            id="official"
+            spellcheck="false"
+            placeholder="Find a scheme, or paste its rules here"
+          ></textarea>
           <p id="official-note"></p>
         </div>
         <div>
-          <label for="message">Message people will read</label>
-          <textarea id="message"></textarea>
+          <label for="message">Message to check</label>
+          <textarea id="message" placeholder="Paste the message you plan to send"></textarea>
           <p id="message-note"></p>
         </div>
       </div>
@@ -108,8 +136,8 @@
       <h2>What is real here</h2>
       <div class="two">
         <p>
-          <b>The rules are real.</b> They come from myScheme, the Indian government’s scheme finder. This
-          saved copy may be out of date.
+          <b>The rules are real.</b> They come from myScheme, the Indian government’s scheme finder. The copy
+          is from about 2024, so some rules may have changed.
         </p>
         <p>
           <b>The messages are real AI writing.</b> Gemini Flash-Lite wrote them from those rules in December
@@ -124,9 +152,9 @@
           itself runs on this page.
         </p>
         <p class="needs-reader">
-          <b>Your own text is read live by <span class="reader-name">an AI</span>.</b> Two separate readings
-          look for people the message would mislead, and a last check looks at everyone they found. It can
-          still miss a rule, so check what it finds.<span id="privacy"></span>
+          <b>Your own message is read live by <span class="reader-name">an AI</span>.</b> Two separate
+          readings look for people the message would mislead, and a last check looks at everyone they found.
+          It can still miss a rule, so check what it finds.<span id="privacy"></span>
         </p>
         <p>
           <b>It was tested on 21 other schemes.</b> One rule was taken out of each message. With Gemini 3.1

@@ -20,7 +20,7 @@ Rules for scholarships, loans and public schemes are long, so people share short
 
 ### What it does
 
-Paste the official rules and the message you plan to send. LeftOut makes up people from the rules, sends each one to an “Apply here” counter, and compares two answers: what the message tells them, and what the rules say.
+Type the name of a scheme, and LeftOut fills in the official rules. Then paste the message you plan to send. LeftOut makes up people from the rules, sends each one to an “Apply here” counter, and compares two answers: what the message tells them, and what the rules say.
 
 For everyone who gets a wrong answer, you see:
 
@@ -30,12 +30,15 @@ For everyone who gets a wrong answer, you see:
 
 It also finds the opposite mistake: people who are told no when the rules say yes. If the AI is not sure, the page says “Check this one yourself” and shows why.
 
+The rules of 523 Indian central government schemes are saved in it. For any other scheme you paste the rules yourself.
+
 ### How we built it
 
 - **Two separate AI readings.** One turns both texts into small tests. The other is simply asked who would be misled.
 - **Plain code in between.** It makes up people, changes one thing at a time, and tests them on both texts. There is no AI in this step.
 - **A last AI check** looks at everyone they found, without knowing who found them. If it does not agree, the page does not call the answer wrong.
 - **No invented quotes.** The AI can only point at sentence numbers. The page takes the quote from the official text itself.
+- **A search that forgives spelling.** People type names the way they hear them. “pradhanmantri kishan yojna” still finds Pradhan Mantri Kisan Samman Nidhi.
 
 The page is plain HTML, CSS and JavaScript with no framework. A small Node function sends the questions to Google’s Gemini. The code was written with Claude Code, an AI coding assistant.
 
@@ -43,12 +46,14 @@ The page is plain HTML, CSS and JavaScript with no framework. A small Node funct
 
 Our first version did worse than simply asking the AI. In a practice test it found 27 of 39 missing rules, and a direct question found 34. The reason: a rule that the first reading wrongly marked as “already in the message” never got a second look. So the direct question became a second reading of its own, and a last check now looks at what both of them found.
 
+The open copy of the scheme rules was damaged, too. “₹ 3,00,000” had become “₹ 3,00,0” and “00” on the next line, and words were stuck together. A wrong amount gives a wrong answer. So our script mends only spaces, line breaks, list marks and broken characters, and it stops if a letter or a number would change.
+
 ### Accomplishments that we’re proud of
 
 - We took one rule out of the messages for 21 new schemes. LeftOut found 18 of the 21 missing rules. The same AI, simply asked, found 16.
 - LeftOut raised 2 false alarms. Simply asking raised 11.
 - We also show what it costs: LeftOut said “check this one yourself” 24 times when nothing was wrong. The test is small, and Claude judged the false alarms, not an expert. Every judgement is in the repository with its reason.
-- The page runs on plain code with nothing to install, and 79 automatic tests check it.
+- The page runs on plain code with nothing to install, and 100 automatic tests check it.
 
 ### What we learned
 
@@ -59,6 +64,7 @@ Our first version did worse than simply asking the AI. In a practice test it fou
 ### What’s next for LeftOut
 
 - Test it with people who really send these messages, such as teachers and community workers
+- Get the rules straight from the official pages, because the saved copy is from about 2024
 - Test other languages, starting with Hindi
 - Read PDFs and photos of notices
 
@@ -77,6 +83,7 @@ In `docs/images/`, already in the shape Devpost likes (3:2):
 3. `2-wrongly-told-no.png`
 4. `3-check-this-one-yourself.png`
 5. `4-how-it-works.png`
+6. `5-find-a-scheme.png`
 
 ## Links to add
 

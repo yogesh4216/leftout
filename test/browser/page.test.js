@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 import { after, before, beforeEach, describe, test } from 'node:test';
 import { fileURLToPath } from 'node:url';
+import { SAMPLE } from '../../public/examples.js';
 import { server } from '../../server/index.js';
 import { BUS } from '../helpers.js';
 
@@ -123,11 +124,11 @@ describe('the saved examples', () => {
   });
 });
 
-describe('your own text', () => {
+describe('your own message', () => {
   test('is read, and shows what is certain and what is not', async () => {
     answers.check.people[2].hint = 2;
     const page = await open(site);
-    await page.press('Your own text');
+    await page.press('Your own message');
     assert.equal(await page.headline(), 'Press Check to test this message');
     await page.press('Check this message');
     await page.waitForFunction(() => /people get/.test(document.querySelector('#headline').textContent));
@@ -143,7 +144,7 @@ describe('your own text', () => {
   test('says when the AI is busy, and can be stopped', async () => {
     answers.rules = 429;
     const page = await open(site);
-    await page.press('Your own text');
+    await page.press('Your own message');
     await page.press('Check this message');
     await page.waitForFunction(() => /busy/.test(document.querySelector('#status').textContent));
     answers.rules = () => new Promise(() => {});
@@ -168,7 +169,7 @@ describe('your own text', () => {
     check.people[0].fix = trap;
     check.people.length = 2;
     const page = await open(site);
-    await page.press('Your own text');
+    await page.press('Your own message');
     assert.match(await page.textContent('#message-note'), /^Made-up sample/);
     await page.fill('#message', `${await page.inputValue('#message')} ${trap}`);
     assert.equal(await page.textContent('#message-note'), '', 'a changed text is no longer the sample');
@@ -182,7 +183,7 @@ describe('your own text', () => {
     process.env.GEMINI_API_KEY = '';
     const page = await open(site);
     process.env.GEMINI_API_KEY = 'test';
-    assert.equal(await page.getByRole('button', { name: 'Your own text' }).isVisible(), false);
+    assert.equal(await page.getByRole('button', { name: 'Your own message' }).isVisible(), false);
     await page.locator('#message').press('End');
     await page.locator('#message').pressSequentially(' x');
     assert.equal(await page.headline(), 'You changed the text');
@@ -190,13 +191,120 @@ describe('your own text', () => {
   });
 });
 
-describe('the one-file page', () => {
-  const packed = `file://${root}dist/leftout.html`;
+describe('find a scheme', () => {
+  const type = (page, text) => page.locator('#scheme').pressSequentially(text);
+  const rows = (page) => page.locator('#schemes li:visible').count();
+  const note = (page) => page.textContent('#scheme-note');
+  const focused = (page) => page.evaluate(() => document.activeElement.id);
+  async function openSearch({ wait = 0, ...options } = {}) {
+    const page = await open(site, options);
+    await page.route('**/schemes.json', (route) => setTimeout(() => route.continue(), wait));
+    assert.equal(await page.locator('#scheme').isVisible(), false, 'the examples do not need it');
+    await page.press('Your own message');
+    return page;
+  }
+
+  test('with the keyboard: type a name, press Enter, paste the message', async () => {
+    const page = await openSearch();
+    await type(page, 'kishan yojna');
+    await page.waitForSelector('#schemes li');
+    assert.equal(await rows(page), 4);
+    assert.equal(await page.getAttribute('#scheme', 'aria-expanded'), 'true');
+    for (const key of ['ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowUp']) await page.keyboard.press(key);
+    assert.equal(await page.getAttribute('#scheme', 'aria-activedescendant'), 'scheme-2');
+    assert.match(
+      await page.textContent('#schemes [aria-selected=true]'),
+      /^Pradhan Mantri Kisan Samman Nidhi/,
+    );
+    await page.keyboard.press('Enter');
+    assert.equal(await rows(page), 0);
+    assert.equal(await page.inputValue('#scheme'), 'Pradhan Mantri Kisan Samman Nidhi');
+    assert.match(await page.inputValue('#official'), /^All landholding farmers' families/);
+    assert.equal(await page.inputValue('#message'), '', 'the sample message is not about this scheme');
+    assert.equal(await focused(page), 'message');
+    assert.equal(await page.headline(), 'Now paste your message');
+    assert.match(await page.textContent('#official-note'), /from about 2024/);
+    assert.equal(
+      await page.getAttribute('#official-note a', 'href'),
+      'https://www.myscheme.gov.in/schemes/pm-kisan',
+    );
+    assert.deepEqual(page.problems, []);
+  });
+
+  test('with a finger: a slow list still comes when the phone keyboard is gone', async () => {
+    const page = await openSearch({ width: 390, wait: 700 });
+    await page.fill('#message', 'My own message');
+    await type(page, 'atal');
+    assert.equal(await note(page), 'Loading the list of schemes…');
+    await page.evaluate(() => document.activeElement.blur());
+    await page.waitForSelector('#schemes li');
+    assert.equal(await rows(page), 4);
+    await page.locator('#schemes li', { hasText: 'Atal Pension Yojana' }).click();
+    assert.equal(await page.inputValue('#message'), 'My own message');
+    assert.equal(await focused(page), 'check');
+    assert.equal(await page.status(), 'The rules are filled in. Press Check.');
+    await type(page, 'x');
+    await page.locator('h1').click();
+    assert.equal(await page.inputValue('#scheme'), 'Atal Pension Yojana', 'nothing else was picked');
+  });
+
+  test('the note follows the rules in the box', async () => {
+    const page = await openSearch();
+    await type(page, 'APY');
+    await page.waitForSelector('#schemes li');
+    await page.keyboard.press('Enter');
+    await page.locator('#official').press('Control+End');
+    await page.locator('#official').pressSequentially(' More.');
+    assert.match(await page.textContent('#official-note'), /^You changed these rules/);
+    await page.press('Artisan loans');
+    await page.press('Your own message');
+    assert.equal(await page.inputValue('#scheme'), 'Atal Pension Yojana', 'the tab keeps its scheme');
+    await page.fill('#official', 'Rules of something else.');
+    assert.equal(await page.textContent('#official-note'), '');
+    assert.equal(await page.inputValue('#scheme'), '');
+    await page.press('Start over');
+    assert.equal(await page.inputValue('#official'), SAMPLE.official);
+    assert.equal(await page.inputValue('#message'), SAMPLE.message);
+  });
+
+  test('the picked rules are the ones that are read', async () => {
+    const list = [{ id: 'bus', title: 'City bus pass', ministry: 'Test', words: '', rules: SAMPLE.official }];
+    const page = await open(site);
+    await page.route('**/schemes.json', (route) => route.fulfill({ json: list }));
+    await page.press('Your own message');
+    await type(page, 'bus');
+    await page.waitForSelector('#schemes li');
+    await page.keyboard.press('Enter');
+    await page.fill('#message', SAMPLE.message);
+    await page.press('Check this message');
+    await page.waitForFunction(() => /people get/.test(document.querySelector('#headline').textContent));
+    assert.match(await page.headline(), /^3 of \d+ people get the wrong answer$/);
+  });
+
+  test('says what to do when there is no such scheme, or no list', async () => {
+    const page = await open(site);
+    await page.route('**/schemes.json', (route) => route.abort(), { times: 1 });
+    await page.press('Your own message');
+    await page.waitForFunction(() => /could not be/.test(document.querySelector('#scheme-note').textContent));
+    await type(page, 'ladli behna'); // it tries again
+    await page.waitForFunction(() => /^Not in/.test(document.querySelector('#scheme-note').textContent));
+    assert.equal(await rows(page), 0);
+    await page.fill('#scheme', 'किसान');
+    assert.equal(await note(page), 'Please type the name in English letters.');
+    await page.fill('#scheme', 'scholarship');
+    assert.match(await note(page), /^\d\d schemes fit\. Type more of the name\.$/);
+    await page.keyboard.press('Escape');
+    assert.equal(await rows(page), 0);
+  });
+});
+
+describe('the packed page', () => {
+  const packed = `file://${root}dist/index.html`;
 
   test('works without a server', async () => {
     const page = await open(packed);
     assert.equal(await page.headline(), '3 of 14 people get the wrong answer');
-    assert.equal(await page.getByRole('button', { name: 'Your own text' }).isVisible(), false);
+    assert.equal(await page.getByRole('button', { name: 'Your own message' }).isVisible(), false);
     assert.deepEqual(page.problems, []);
   });
 
@@ -208,7 +316,7 @@ describe('the one-file page', () => {
       window.steps.push(step + ' answered');
       return ${JSON.stringify(BUS)}[step]; } }) };`;
     const page = await open(packed, { setup });
-    await page.press('Your own text');
+    await page.press('Your own message');
     assert.match(await page.textContent('#hint'), /^Claude reads both texts.*It will ask you first\.$/);
     await page.press('Check this message');
     await page.waitForFunction(() => /people get/.test(document.querySelector('#headline').textContent));
@@ -223,20 +331,31 @@ describe('the one-file page', () => {
   });
 
   test('keeps what someone typed when the page is updated', async () => {
+    const claude = (saved) =>
+      `window.claude = { use: async () => null, hot: { snapshot(f) { window.snapshot = f; }, ready(f) { f(${JSON.stringify(saved)}); } } };`;
     const saved = { tab: 'artisans', texts: { artisans: { official: 'one', message: 'two' } }, read: [] };
-    const setup = `window.claude = { use: async () => null, hot: { snapshot(f) { window.snapshot = f; }, ready(f) { f(${JSON.stringify(saved)}); } } };`;
-    const page = await open(packed, { setup });
+    const page = await open(packed, { setup: claude(saved) });
     assert.equal(await page.inputValue('#official'), 'one');
     assert.equal(await page.inputValue('#message'), 'two');
     assert.match(JSON.stringify(await page.evaluate(() => window.snapshot())), /"one"/);
+
+    const own = { official: 'All farmers can get it.', message: 'two' };
+    const scheme = { title: 'Farm help', url: 'https://example.org/', rules: own.official };
+    const next = await open(packed, { setup: claude({ tab: 'own', texts: { own }, scheme, read: [] }) });
+    assert.equal(await next.inputValue('#scheme'), 'Farm help');
+    assert.match(await next.textContent('#official-note'), /^There is very little here.*official page/);
   });
 });
 
 for (const width of [360, 390, 720, 1280]) {
   test(`fits a screen ${width} pixels wide`, async () => {
     const page = await open(site, { width });
-    for (const name of ['Artisan loans', 'School scholarship']) {
+    for (const name of ['Artisan loans', 'School scholarship', 'Your own message']) {
       await page.press(name);
+      if (name === 'Your own message') {
+        await page.fill('#scheme', 'national award');
+        await page.waitForSelector('#schemes li');
+      }
       const found = await page.evaluate(() => {
         const visible = [...document.querySelectorAll('button')].filter(
           (b) => b.offsetParent && !b.closest('#queue'),

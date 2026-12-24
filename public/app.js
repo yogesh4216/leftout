@@ -1,15 +1,21 @@
 /** The page. It draws what report() says and never decides anything itself. */
+import { el } from './dom.js';
 import { EXAMPLES, SAMPLE } from './examples.js';
+import { makeFinder } from './finder.js';
 import { match, putIn, takeOut } from './fixes.js';
 import { PROMPTS, read } from './reader.js';
 import { report } from './report.js';
+import { sentences } from './text.js';
 
 const $ = (selector) => document.querySelector(selector);
 const official = $('#official');
 const message = $('#message');
 
-/** Everything that must survive a reload of the page. "read" holds the last texts the AI has read. */
-const state = { tab: EXAMPLES[0].id, texts: {}, read: [] };
+/**
+ * Everything that must survive a reload of the page. "scheme" is the one that was
+ * picked in the search, and "read" holds the last texts the AI has read.
+ */
+const state = { tab: EXAMPLES[0].id, texts: {}, scheme: null, read: [] };
 let reader = null; // who reads new text, or null when only the saved examples work
 let running = null; // the AbortController of the reading in progress
 let askedBefore = false;
@@ -20,17 +26,6 @@ const texts = () => state.texts[state.tab];
 const known = () => match([...EXAMPLES, ...state.read], texts().official, texts().message);
 
 // ---------------------------------------------------------------- drawing
-
-/** Make an element. Text always goes in as text, never as HTML. */
-function el(tag, props = {}, ...children) {
-  const element = document.createElement(tag);
-  for (const [name, value] of Object.entries(props)) {
-    if (name in element) element[name] = value;
-    else element.setAttribute(name, value);
-  }
-  element.append(...children);
-  return element;
-}
 
 /** For the fixed drawings in this file only. */
 function drawing(svg) {
@@ -325,26 +320,43 @@ function render({ animate = false } = {}) {
       'New text needs an AI to read it, which is not available here. Press Start over to go back.',
     );
   }
-  const untouched = state.tab === SAMPLE.id && !askedBefore;
   showWaiting(
-    untouched ? 'Press Check to test this message' : 'You changed the text',
+    nextStep(),
     `${reader.name} reads both texts, then plain code tests the people. ${reader.note(askedBefore)}`,
   );
 }
+
+function nextStep() {
+  if (state.tab !== SAMPLE.id) return 'You changed the text';
+  if (!texts().official.trim()) return 'Find a scheme, or paste its rules';
+  if (!texts().message.trim()) return 'Now paste your message';
+  return askedBefore && !state.scheme ? 'You changed the text' : 'Press Check to test this message';
+}
+
+const link = (url, text) => el('a', { href: url, target: '_blank', rel: 'noopener', textContent: text });
 
 /** The small line under each box: where the text comes from. */
 function showNotes(tab) {
   const isSample = (box) => tab === SAMPLE && box.value === SAMPLE[box.id];
   $('#official-note').replaceChildren(
-    tab.url
-      ? el('a', { href: tab.url, target: '_blank', rel: 'noopener', textContent: `${tab.title} on myScheme` })
-      : isSample(official)
-        ? 'Made-up sample. Paste the real rules over it.'
-        : '',
+    ...(tab.url
+      ? [link(tab.url, `${tab.title} on myScheme`)]
+      : state.scheme
+        ? schemeNote(state.scheme)
+        : isSample(official)
+          ? ['Made-up sample. Find your scheme above, or paste its rules here.']
+          : []),
   );
   $('#message-note').textContent = isSample(message)
     ? 'Made-up sample. Paste the message you plan to send.'
     : tab.note || '';
+}
+
+function schemeNote({ url, rules }) {
+  const page = link(url, 'official page');
+  if (official.value !== rules) return ['You changed these rules. Compare them with the ', page, '.'];
+  const short = rules.length < 150 ? 'There is very little here. ' : '';
+  return [`${short}This copy is from about 2024. Check the `, page, ' for changes.'];
 }
 
 function openTab(id, options) {
@@ -356,8 +368,45 @@ function openTab(id, options) {
   message.value = texts().message;
   official.scrollTop = message.scrollTop = 0;
   $('#status').textContent = '';
+  $('#find').hidden = tab !== SAMPLE;
+  if (tab === SAMPLE) {
+    finder.show(state.scheme);
+    finder.load();
+  }
   showNotes(tab);
   render(options);
+}
+
+const finder = makeFinder({
+  box: $('#find'),
+  input: $('#scheme'),
+  list: $('#schemes'),
+  note: $('#scheme-note'),
+  onPick: useScheme,
+});
+
+/** A scheme was picked in the search: its rules go into the box, and the message is next. */
+function useScheme({ id, title, rules }) {
+  stopReading();
+  state.scheme = { title, rules, url: `https://www.myscheme.gov.in/schemes/${id}` };
+  if (message.value === SAMPLE.message) message.value = '';
+  state.texts[state.tab] = { official: rules, message: message.value };
+  official.value = rules;
+  official.scrollTop = 0;
+  showNotes(SAMPLE);
+  render();
+  const next = message.value.trim() ? $('#check') : message;
+  next.focus();
+  $('#status').textContent =
+    `The rules are filled in. ${next === message ? 'Now paste your message.' : 'Press Check.'}`;
+}
+
+/** Someone who pastes other rules over a scheme is not looking at that scheme any more. */
+function forgetScheme() {
+  const kept = (sentence) => sentence.length > 20 && official.value.includes(sentence);
+  if (!state.scheme || sentences(state.scheme.rules).some(kept)) return;
+  state.scheme = null;
+  finder.show(null);
 }
 
 function setMessage(text) {
@@ -496,12 +545,14 @@ $('#check').onclick = () => {
 };
 $('#reset').onclick = () => {
   delete state.texts[state.tab];
+  if (state.tab === SAMPLE.id) state.scheme = null;
   openTab(state.tab);
 };
 for (const box of [official, message]) {
   box.oninput = () => {
     texts()[box.id] = box.value;
     $('#status').textContent = '';
+    if (box === official) forgetScheme();
     showNotes(tabOf(state.tab));
     render();
   };
