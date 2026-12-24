@@ -181,8 +181,16 @@ const sentencesFor = (doc, x) => {
   return rules.map((rule) => rule.s);
 };
 
-const wordsOf = (text) => new Set(text.toLowerCase().match(/\p{N}+|[\p{L}\p{M}]{4,}/gu));
-const alike = (a, b) => [...wordsOf(a)].filter((word) => wordsOf(b).has(word)).length;
+/** Numbers, longer words, and short ones in capitals such as NRI. */
+const wordsOf = (text) =>
+  new Set((text.match(/\p{N}+|\p{Lu}{2,}|[\p{L}\p{M}]{4,}/gu) || []).map((word) => word.toLowerCase()));
+
+/** How many words two texts share. "admitted" and "admission" count as the same word. */
+const alike = (a, b) => {
+  const starts = (text) => new Set([...wordsOf(text)].map((word) => word.slice(0, 5)));
+  const mine = starts(b);
+  return [...starts(a)].filter((start) => mine.has(start)).length;
+};
 
 /**
  * The people from the second reading that the engine does not have yet. Where
@@ -203,7 +211,7 @@ export function newPeople(doc, wrong, answer) {
     const mine = describe(doc, x);
     for (const s of new Set(sentencesFor(doc, x))) {
       const [same] = found
-        .filter((m) => m.s === s && m.kind === x.kind)
+        .filter((m) => m.s === s && m.kind === x.kind && alike(m.who, mine))
         .sort((a, b) => alike(b.who, mine) - alike(a.who, mine));
       found = found.filter((m) => m !== same);
     }
@@ -230,6 +238,11 @@ function fixFor(doc, id, text, wrongLine) {
 
 /** Add what the last check said about each person. people is a list of { id, text }. */
 export function addCheck(doc, people, answer) {
+  // "girl students" are girls, but "parents of girls" may be men.
+  const [readers] = String(answer?.message_for || '').split(/\b(?:of|with|for)\b/i);
+  doc.forWomen =
+    /\b(girls?|females?|wom[ae]n|widows?|mothers?|daughters?)\b/i.test(readers) &&
+    !/\b(boys?|males?|m[ae]n)\b/i.test(readers);
   if (answer?.same !== undefined && yesNo(answer.same) === 'no') {
     doc.elsewhere = { rules: tidy(answer.rules_for, 60), message: tidy(answer.message_for, 60) };
   }

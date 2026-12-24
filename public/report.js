@@ -3,21 +3,17 @@ import { check, judge, keyOf } from './engine.js';
 import { fixesOf, plain, withFixes } from './fixes.js';
 import { describe, sentences } from './text.js';
 
-/** In the order of the four drawn figures: girl, man, older man, woman in a sari. */
-const NAMES = [
-  'Asha',
-  'Imran',
-  'Joseph',
-  'Meera',
-  'Noor',
-  'Dev',
-  'Ravi',
-  'Lakshmi',
-  'Sara',
-  'Kabir',
-  'Tenzin',
-  'Priya',
-];
+/** Names for the four drawn figures, over and over: girl, man, older man, woman in a sari. */
+const NAMES =
+  'Asha Imran Joseph Meera Noor Dev Ravi Lakshmi Sara Kabir Tenzin Priya Zoya Arjun Thomas Kavita Anjali Rahul Bashir Sunita Divya Vikram Gurpreet Fatima'.split(
+    ' ',
+  );
+
+/** Name and figure of the i-th person. If a message is only for women, so are the people. */
+function looks(doc, i) {
+  const face = doc.forWomen ? Math.floor(i / 2) * 4 + (i % 2) * 3 : i;
+  return { name: NAMES[face % NAMES.length], face };
+}
 
 const capital = (text) => text[0].toUpperCase() + text.slice(1);
 
@@ -104,8 +100,8 @@ function testedCard(doc, x, i, fixes) {
   return {
     id,
     person: keyOf(x),
-    name: cause.name || NAMES[i % NAMES.length],
-    face: cause.face ?? i,
+    ...looks(doc, i),
+    ...(cause.name && { name: cause.name, face: cause.face ?? i }),
     who: doc.live
       ? note?.who || `(${describe(doc, x)})`
       : cause.who.replace(/\{(\w+)\}/g, (_, fact) => x.person[fact]),
@@ -119,8 +115,7 @@ function testedCard(doc, x, i, fixes) {
 const foundCard = (doc, { id, s, who, kind }, i, fixes) => ({
   id,
   person: id,
-  name: NAMES[i % NAMES.length],
-  face: i,
+  ...looks(doc, i),
   who: doc.notes[id]?.who || who,
   quote: proofOf(doc, kind, doc.notes[id]) || sentenceAt(doc.official, s),
   rules: [],
@@ -153,7 +148,7 @@ export function report(doc, added = []) {
   }
 
   const statusOf = (card) => (!card || card.fixed ? 'ok' : card.sure ? 'wrong' : 'unsure');
-  const people = now.people.map((x) => {
+  const people = now.people.map((x, i) => {
     const isThis = (card) => card.person === keyOf(x);
     const card = cards.find(isThis);
     // About someone it cleared, the last check has the last word.
@@ -162,12 +157,13 @@ export function report(doc, added = []) {
       rulesSay: x.rules.length ? 'no' : 'yes',
     };
     const status = x.kind.startsWith('wrong') ? statusOf(card) : 'ok';
-    return { status, card, what: describe(doc, x), messageSays, rulesSay };
+    const { face } = card || looks(doc, i);
+    return { status, card, face, what: describe(doc, x), messageSays, rulesSay };
   });
   for (const x of found) {
     const card = cards.find((other) => other === x);
-    const { messageSays, rulesSay } = x;
-    people.push({ status: statusOf(card), card, what: capital(x.who), messageSays, rulesSay });
+    const { face, messageSays, rulesSay } = x;
+    people.push({ status: statusOf(card), card, face, what: capital(x.who), messageSays, rulesSay });
   }
 
   const rules = doc.rules.map((rule) => {
@@ -179,10 +175,9 @@ export function report(doc, added = []) {
     return { text: rule.short, state };
   });
   for (const card of cards.filter((c) => !c.rules.length && c.rulesSay === 'no')) {
-    rules.push({
-      text: card.fix?.line || card.fix?.to || card.quote,
-      state: card.different ? 'different' : card.sure ? 'missing' : 'unsure',
-    });
+    const text = card.fix?.line || card.fix?.to || card.quote;
+    if (rules.some((rule) => rule.text === text)) continue; // two people can miss the same rule
+    rules.push({ text, state: card.different ? 'different' : card.sure ? 'missing' : 'unsure' });
   }
 
   const open = cards.filter((card) => !card.fixed);

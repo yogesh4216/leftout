@@ -135,6 +135,15 @@ describe('the AI model', () => {
     delete process.env.AI_URL;
   });
 
+  test('answers without thinking when a model does not know that setting', async () => {
+    fakeModel(400, '{"ok":true}');
+    assert.deepEqual(await askModel('hi', { models: ['one'], think: true }), { ok: true });
+    assert.deepEqual(
+      sent.map((request) => request.reasoning_effort),
+      ['medium', undefined],
+    );
+  });
+
   test('the next model takes over when one is busy', async () => {
     fakeModel(429, '```json\n{"ok":true}\n```');
     assert.deepEqual(await askModel('hi', { models: ['one', 'two'] }), { ok: true });
@@ -150,7 +159,7 @@ describe('the AI model', () => {
     fakeModel('sorry, no');
     await assert.rejects(askModel('hi', { models: ['one'] }), { code: 'invalid_json' });
     fakeModel(400);
-    await assert.rejects(askModel('hi', { models: ['one'] }), { code: 'model_failed' });
+    await assert.rejects(askModel('hi', { models: ['one'] }), { code: 'not_understood' });
     assert.equal(sent.length, 1);
   });
 

@@ -200,11 +200,15 @@ describe('your own message', () => {
     const page = await openAndCheck();
     assert.equal(await page.headline(), 'Are these the right rules?');
     assert.match(await page.textContent('#hint'), /for bus companies\. The message is for school students\./);
-    assert.equal(await page.locator('#actions button').count(), 0);
     assert.equal(await page.locator('article').first().isVisible(), false);
     await page.locator('#queue .unsure').first().click();
     assert.equal(await page.locator('article').first().isVisible(), true);
-    assert.deepEqual(page.problems, []);
+    await page.press('Yes, the rules are right');
+    assert.match(await page.headline(), /^3 of \d+ people get the wrong answer$/);
+    await page.press('Fix all 3');
+    await page.press('Check this message');
+    await page.waitForFunction(() => /people get/.test(document.querySelector('#headline').textContent));
+    assert.deepEqual(page.problems, [], 'and it does not ask the same thing again');
   });
 
   test('says when the AI is busy, and can be stopped', async () => {

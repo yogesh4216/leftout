@@ -13,9 +13,10 @@ const message = $('#message');
 
 /**
  * Everything that must survive a reload of the page. "scheme" is the one that was
- * picked in the search, and "read" holds the last texts the AI has read.
+ * picked in the search, "read" holds the last texts the AI has read, and "rightRules"
+ * the rules that someone called right when the AI doubted it.
  */
-const state = { tab: EXAMPLES[0].id, texts: {}, scheme: null, read: [] };
+const state = { tab: EXAMPLES[0].id, texts: {}, scheme: null, read: [], rightRules: null };
 let reader = null; // who reads new text, or null when only the saved examples work
 let running = null; // the AbortController of the reading in progress
 let askedBefore = false;
@@ -82,7 +83,7 @@ function drawQueue(people, { child, animate } = {}) {
   queue.style.setProperty('--count', people.length);
   queue.replaceChildren(booth());
   people.forEach((person, i) => {
-    const place = person ? personButton(person, i, child) : el('div', { className: 'waiting' }, figure(i));
+    const place = person ? personButton(person, child) : el('div', { className: 'waiting' }, figure(i));
     place.style.setProperty('--i', i);
     queue.append(place);
   });
@@ -93,7 +94,7 @@ function drawQueue(people, { child, animate } = {}) {
   }
 }
 
-function personButton(person, i, child) {
+function personButton(person, child) {
   const button = el(
     'button',
     {
@@ -102,7 +103,7 @@ function personButton(person, i, child) {
       'aria-pressed': 'false',
       'aria-label': describePerson(person),
     },
-    figure(person.card?.face ?? i, child),
+    figure(person.face, child),
   );
   if (child) button.classList.add('child');
   if (person.card) {
@@ -140,7 +141,7 @@ function hint(result, added) {
       rules && readers
         ? `These rules seem to be for ${rules}. The message is for ${readers}.`
         : 'These rules do not seem to be for the people who read this message.';
-    return `${who} Look for the rules that its readers have to meet.`;
+    return `${who} If that is wrong, say so below. If not, look for the rules that its readers have to meet.`;
   }
   if (result.live && added.length && !wrong.length && !unsure.length) {
     return 'The AI will read the new message from the start.';
@@ -152,8 +153,10 @@ function hint(result, added) {
   return `${more}Each person here has one thing different. Tap anyone to see it.`;
 }
 
-function showResult(doc, added, animate) {
-  const result = { ...report(doc, added), live: doc.live };
+function showResult(found, added, animate) {
+  // A person knows better than the AI whom the rules are for.
+  const doc = found.official === state.rightRules ? { ...found, elsewhere: undefined } : found;
+  const result = { ...report(doc, added), live: doc.live, official: doc.official };
   $('#headline').textContent = headline(result, added);
   $('#hint').textContent = hint(result, added);
   drawQueue(result.people, { child: doc.children, animate });
@@ -167,7 +170,7 @@ function showResult(doc, added, animate) {
 
   $('#actions').replaceChildren(...actions(result, added));
   const cards = result.cards.map((card) => (card.fixed ? fixedCard(card, doc) : openCard(card, doc)));
-  const ifRight = `With these rules, LeftOut found ${count(cards.length)}. Look here if the rules are right after all.`;
+  const ifRight = `With these rules, LeftOut found ${count(cards.length)}.`;
   $('#cards').replaceChildren(...(result.elsewhere ? [folded(ifRight, cards)] : cards));
   $('#rules').replaceChildren(...ruleList(result));
 }
@@ -181,7 +184,14 @@ function actions(result, added) {
     const onclick = () => setMessage(fixable.reduce((text, card) => putIn(text, card.fix), message.value));
     return [el('button', { type: 'button', textContent, onclick })];
   }
-  if (result.wrong.length || result.elsewhere) return [];
+  if (result.elsewhere) {
+    const onclick = () => {
+      state.rightRules = result.official;
+      render({ animate: true });
+    };
+    return [el('button', { type: 'button', textContent: 'Yes, the rules are right', onclick })];
+  }
+  if (result.wrong.length) return [];
 
   const copy = el('button', {
     type: 'button',

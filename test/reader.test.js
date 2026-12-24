@@ -47,6 +47,11 @@ describe('two readings and a last check', () => {
     assert.deepEqual(who(doc.found), ['had a pass cancelled for misuse', 'changed school last week']);
   });
 
+  test('someone else at the same sentence is not lost', async () => {
+    const { doc } = await reading(({ people }) => (people.misled[0].who = 'has no photo'));
+    assert.deepEqual(who(doc.found), ['has no photo', 'had a pass cancelled for misuse']);
+  });
+
   test('each reading covers for the other one', async () => {
     const onlyTested = await reading(({ people }) => (people.misled = []));
     assert.equal(onlyTested.result.cards.length, 2);
@@ -165,6 +170,25 @@ describe('when the last check does not agree', () => {
     assert.deepEqual(result.elsewhere, { rules: 'bus companies', message: 'school students' });
     assert.deepEqual([result.wrong.length, result.unsure.length], [0, 3]);
     assert.ok(result.cards.every((card) => !card.fix));
+  });
+
+  test('a message for women is about women', async () => {
+    const names = async (message_for) =>
+      (await reading(({ check }) => Object.assign(check, { message_for }))).result.cards.map((c) => c.name);
+    assert.deepEqual(await names('girl students'), ['Asha', 'Meera', 'Noor']);
+    for (const readers of ['students', 'parents of girls', 'men and women', undefined]) {
+      assert.deepEqual(await names(readers), ['Asha', 'Imran', 'Joseph'], readers);
+    }
+  });
+
+  test('a rule that two people miss is listed once', async () => {
+    const { result } = await reading(({ people, check }) => {
+      people.misled.push({ s: 5, who: 'sold a bus pass', told: 'yes', truth: 'no' });
+      check.people.push({ ...check.people[2], person: 'P4', who: 'sold a bus pass' });
+    });
+    const texts = result.rules.map((rule) => rule.text);
+    assert.equal(result.wrong.length, 4);
+    assert.equal(new Set(texts).size, texts.length);
   });
 
   test('nobody is silently cleared when the last answer is missing', async () => {

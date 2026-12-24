@@ -96,7 +96,8 @@ async function askOne({ url, headers, body, textOf }, model, signal) {
   if (reply.status === 429) throw new ModelError('rate_limited', model);
   const aboutTheKey =
     [401, 403].includes(reply.status) || (reply.status === 400 && /\bkey\b/i.test(await reply.text()));
-  throw new ModelError(aboutTheKey ? 'key_refused' : 'model_failed', `${model} answered ${reply.status}`);
+  const code = aboutTheKey ? 'key_refused' : reply.status === 400 ? 'not_understood' : 'model_failed';
+  throw new ModelError(code, `${model} answered ${reply.status}`);
 }
 
 /** Try each model in turn until one gives a usable answer. think lets it reason first, which takes a few seconds. */
@@ -107,9 +108,14 @@ export async function askModel(prompt, { models, timeout = 25000, think = false,
   const ways = chosen.url.startsWith(GOOGLE) ? [commonWay, googleWay] : [commonWay];
   for (const model of models || chosen.models) {
     for (const way of ways) {
+      const attempt = (thinking) =>
+        askOne(way(chosen, model, prompt, { think: thinking, options }), model, AbortSignal.timeout(timeout));
       try {
-        const question = way(chosen, model, prompt, { think, options });
-        return await askOne(question, model, AbortSignal.timeout(timeout));
+        return await attempt(think).catch((error) => {
+          // This model may not know the setting for thinking. An answer without it is better than none.
+          if (think && error.code === 'not_understood') return attempt(false);
+          throw error;
+        });
       } catch (error) {
         last =
           error instanceof ModelError ? error : new ModelError('model_failed', `${model}: ${error.name}`);
