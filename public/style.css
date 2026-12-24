@@ -313,8 +313,13 @@ textarea:focus-visible,
 #actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  align-items: center;
+  gap: 10px 14px;
   margin-top: 16px;
+}
+#actions p {
+  margin: 0;
+  color: var(--muted);
 }
 #actions:empty {
   display: none;

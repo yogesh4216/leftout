@@ -21,6 +21,7 @@ To check a message of your own, press **Your own message**. Then:
 1. Type the name of the scheme and pick it from the list. LeftOut fills in the official rules.
 2. Paste the message you plan to send.
 3. Press **Check this message**.
+4. Add the lines it suggests, copy the fixed message, and send it as you always do, for example on WhatsApp. LeftOut never sends anything itself.
 
 ![Typing “kishan” finds four schemes, although the names are spelled “Kisan”](docs/images/5-find-a-scheme.png)
 

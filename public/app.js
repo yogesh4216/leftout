@@ -160,28 +160,30 @@ function showResult(doc, added, animate) {
   $('#rules').replaceChildren(...ruleList(result));
 }
 
+/** The next step: fix everyone at once or, when no clear mistake is left, take the message along. */
 function actions(result, added) {
-  const buttons = [];
   const fixable = result.wrong.filter((card) => card.fix);
   if (fixable.length > 1) {
     const fixAll = () => setMessage(fixable.reduce((text, card) => putIn(text, card.fix), message.value));
-    buttons.push(el('button', { type: 'button', textContent: `Fix all ${fixable.length}`, onclick: fixAll }));
+    return [el('button', { type: 'button', textContent: `Fix all ${fixable.length}`, onclick: fixAll })];
   }
-  if (added.length && !result.wrong.length && !result.unsure.length) {
-    const copy = el('button', { type: 'button', textContent: 'Copy the fixed message' });
-    copy.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(message.value);
-        copy.textContent = 'Copied';
-      } catch {
-        message.focus();
-        message.select();
-        copy.textContent = 'Selected. Now copy it.';
-      }
-    };
-    buttons.push(copy);
-  }
-  return buttons;
+  if (result.wrong.length) return [];
+
+  const copy = el('button', {
+    type: 'button',
+    textContent: `Copy the ${added.length ? 'fixed ' : ''}message`,
+  });
+  copy.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(message.value);
+      copy.textContent = 'Copied';
+    } catch {
+      message.focus();
+      message.select();
+      copy.textContent = 'Selected. Now copy it.';
+    }
+  };
+  return [copy, el('p', { textContent: 'Then paste it where you send it, such as WhatsApp or e-mail.' })];
 }
 
 const plate = (text, answer) =>

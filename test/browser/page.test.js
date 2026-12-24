@@ -85,9 +85,11 @@ describe('the saved examples', () => {
 
   test('fix all, copy, and start over', async () => {
     const page = await open(site);
+    assert.equal(await page.locator('#actions p').count(), 0);
     await page.press('Fix all 3');
     assert.equal(await page.headline(), 'All 14 people now get the right answer');
     assert.equal(await page.wrong(), 0);
+    assert.match(await page.textContent('#actions p'), /^Then paste it where you send it/);
     await page.press('Copy the fixed message');
     await page.waitForFunction(() =>
       /^(Copied|Selected)/.test(document.querySelector('#actions button').textContent),
@@ -105,6 +107,7 @@ describe('the saved examples', () => {
     assert.ok(message.includes('PM SVANidhi') && !message.includes('No other business loans'));
     await page.press("Master's scholarship");
     assert.equal(await page.headline(), 'All 6 people get the right answer');
+    assert.equal(await page.textContent('#actions button'), 'Copy the message', 'nothing was fixed here');
     await page.press('Artisan loans');
     assert.equal(await page.wrong(), 3, 'each example keeps its own changes');
   });
@@ -136,6 +139,8 @@ describe('your own message', () => {
     assert.equal(await page.locator('article.unsure').count(), 1);
     assert.match(await page.textContent('#rules summary'), /did not use 2 sentences/);
     await page.press('Fix all 2');
+    assert.match(await page.headline(), /^No clear wrong answers, but check/);
+    assert.equal(await page.textContent('#actions button'), 'Copy the fixed message');
     await page.card('cancelled for misuse').getByRole('button', { name: 'Add this line' }).click();
     assert.equal(await page.headline(), 'Lines added. Press Check to be sure.');
     assert.deepEqual(page.problems, []);

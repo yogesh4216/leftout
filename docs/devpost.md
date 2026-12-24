@@ -28,6 +28,8 @@ For everyone who gets a wrong answer, you see:
 - the exact sentence in the rules
 - one line to add to your message
 
+Then you copy the fixed message and send it as you always do, for example on WhatsApp. LeftOut is like a spell checker: it never sends anything itself.
+
 It also finds the opposite mistake: people who are told no when the rules say yes. If the AI is not sure, the page says “Check this one yourself” and shows why.
 
 The rules of 523 Indian central government schemes are saved in it. For any other scheme you paste the rules yourself.
