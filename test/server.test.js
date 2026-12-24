@@ -136,6 +136,35 @@ describe('the AI model', () => {
     await assert.rejects(askModel('hi', { models: ['one', 'two'] }), { code: 'rate_limited' });
     fakeModel('sorry, no');
     await assert.rejects(askModel('hi', { models: ['one'] }), { code: 'invalid_json' });
+    fakeModel(400);
+    await assert.rejects(askModel('hi', { models: ['one'] }), { code: 'model_failed' });
+    assert.equal(sent.length, 1);
+  });
+
+  test('a key that Google refuses in one way is tried in the other', async () => {
+    const asked = [];
+    globalThis.fetch = async (url, { headers, body }) => {
+      asked.push({ url, headers, body: JSON.parse(body) });
+      if (asked.length === 1)
+        return Response.json({ error: { message: 'Invalid Auth key.' } }, { status: 400 });
+      return Response.json({ candidates: [{ content: { parts: [{ text: '{"ok":' }, { text: 'true}' }] } }] });
+    };
+    assert.deepEqual(await askModel('hi', { models: ['one'] }), { ok: true });
+    assert.match(asked[1].url, /\/v1beta\/models\/one:generateContent$/);
+    assert.equal(asked[1].headers['x-goog-api-key'], 'test');
+    assert.equal(asked[1].headers.Authorization, undefined);
+    assert.equal(asked[1].body.contents[0].parts[0].text, 'hi');
+  });
+
+  test('says when the key does not work at all', async () => {
+    fakeModel(403);
+    await assert.rejects(askModel('hi', { models: ['one'] }), { code: 'key_refused' });
+    assert.equal(sent.length, 2);
+    process.env.AI_URL = 'https://googleapis.example/chat';
+    fakeModel(401);
+    await assert.rejects(askModel('hi', { models: ['one'] }), { code: 'key_refused' });
+    assert.equal(sent.length, 1, 'another service has only one way');
+    delete process.env.AI_URL;
   });
 });
 

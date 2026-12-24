@@ -53,7 +53,7 @@ The open copy of the scheme rules was damaged, too. “₹ 3,00,000” had becom
 - We took one rule out of the messages for 21 new schemes. LeftOut found 18 of the 21 missing rules. The same AI, simply asked, found 16.
 - LeftOut raised 2 false alarms. Simply asking raised 11.
 - We also show what it costs: LeftOut said “check this one yourself” 24 times when nothing was wrong. The test is small, and Claude judged the false alarms, not an expert. Every judgement is in the repository with its reason.
-- The page runs on plain code with nothing to install, and 102 automatic tests check it.
+- The page runs on plain code with nothing to install, and 104 automatic tests check it.
 
 ### What we learned
 

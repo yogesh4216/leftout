@@ -5,9 +5,10 @@
  * "chat completions" address works too: set AI_URL, AI_KEY, AI_MODELS and AI_NAME.
  */
 const env = process.env;
+const GOOGLE = 'https://generativelanguage.googleapis.com/v1beta';
 
 const settings = () => ({
-  url: env.AI_URL || 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+  url: env.AI_URL || `${GOOGLE}/openai/chat/completions`,
   key: env.AI_KEY || env.GEMINI_API_KEY || '',
   // Tried in this order: if one is busy or over its limit, the next one takes over.
   models: (env.AI_MODELS || 'gemini-3.1-flash-lite,gemini-3.5-flash-lite')
@@ -20,7 +21,7 @@ const settings = () => ({
 export const readerName = () => (settings().key ? settings().name : null);
 
 /** Google's free plan has two rules of its own: see allowedFrom() and the privacy line on the page. */
-export const onFreePlan = () => settings().url.includes('googleapis.com') && env.GEMINI_PLAN !== 'paid';
+export const onFreePlan = () => settings().url.startsWith(GOOGLE) && env.GEMINI_PLAN !== 'paid';
 
 /**
  * The European Economic Area, Switzerland and the UK. An app may answer people there
@@ -53,23 +54,43 @@ function parse(text) {
   throw new ModelError('invalid_json');
 }
 
-async function askOne({ url, key }, model, prompt, options, signal) {
+/** How most AI services are asked. */
+const commonWay = ({ url, key }, model, prompt, options) => ({
+  url,
+  headers: { Authorization: `Bearer ${key}` },
+  body: {
+    model,
+    temperature: 0,
+    response_format: { type: 'json_object' },
+    messages: [{ role: 'user', content: prompt }],
+    ...options,
+  },
+  textOf: (answer) => answer.choices?.[0]?.message?.content,
+});
+
+/** Google's own way. Some of its keys work only here, so it is tried when Google refuses the key above. */
+const googleWay = ({ key }, model, prompt) => ({
+  url: `${GOOGLE}/models/${model}:generateContent`,
+  headers: { 'x-goog-api-key': key },
+  body: {
+    contents: [{ role: 'user', parts: [{ text: prompt }] }],
+    generationConfig: { temperature: 0, responseMimeType: 'application/json' },
+  },
+  textOf: (answer) => answer.candidates?.[0]?.content?.parts?.map((part) => part.text || '').join(''),
+});
+
+async function askOne({ url, headers, body, textOf }, model, signal) {
   const reply = await fetch(url, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${key}` },
-    body: JSON.stringify({
-      model,
-      temperature: 0,
-      response_format: { type: 'json_object' },
-      messages: [{ role: 'user', content: prompt }],
-      ...options,
-    }),
+    headers: { 'Content-Type': 'application/json', ...headers },
+    body: JSON.stringify(body),
     signal,
   });
+  if (reply.ok) return parse(textOf(await reply.json()));
   if (reply.status === 429) throw new ModelError('rate_limited', model);
-  if (!reply.ok) throw new ModelError('model_failed', `${model} answered ${reply.status}`);
-  const body = await reply.json();
-  return parse(body.choices?.[0]?.message?.content);
+  const aboutTheKey =
+    [401, 403].includes(reply.status) || (reply.status === 400 && /\bkey\b/i.test(await reply.text()));
+  throw new ModelError(aboutTheKey ? 'key_refused' : 'model_failed', `${model} answered ${reply.status}`);
 }
 
 /** Try each model in turn until one gives a usable answer. */
@@ -77,11 +98,16 @@ export async function askModel(prompt, { models, timeout = 25000, options = {} }
   const chosen = settings();
   let last = new ModelError('no_reader');
   if (!chosen.key) throw last;
+  const ways = chosen.url.startsWith(GOOGLE) ? [commonWay, googleWay] : [commonWay];
   for (const model of models || chosen.models) {
-    try {
-      return await askOne(chosen, model, prompt, options, AbortSignal.timeout(timeout));
-    } catch (error) {
-      last = error instanceof ModelError ? error : new ModelError('model_failed', `${model}: ${error.name}`);
+    for (const way of ways) {
+      try {
+        return await askOne(way(chosen, model, prompt, options), model, AbortSignal.timeout(timeout));
+      } catch (error) {
+        last =
+          error instanceof ModelError ? error : new ModelError('model_failed', `${model}: ${error.name}`);
+        if (last.code !== 'key_refused') break; // the other way would end the same
+      }
     }
   }
   throw last;

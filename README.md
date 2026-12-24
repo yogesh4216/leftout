@@ -97,7 +97,7 @@ Your text is sent to Google’s Gemini and is not stored or logged by LeftOut. O
 2. Under “Environment Variables”, add `GEMINI_API_KEY` with your key. The key stays on the server.
 3. Deploy.
 
-Each visitor can check 12 messages in ten minutes. A free key without billing costs nothing: when its daily limit is used up, the page says that the AI is busy.
+Each visitor can check 12 messages in ten minutes. A free key without billing costs nothing: when its daily limit is used up, the page says that the AI is busy. If the page says that its AI key does not work, look at the key in Google AI Studio. A second project there can need a [verification](https://aistudio.google.com/docs/verification) first.
 
 Google’s free plan may not serve people in the European Economic Area, Switzerland and the UK ([terms](https://ai.google.dev/gemini-api/terms)). Visitors from there see the three examples, and a line that says why. With a paid plan, add `GEMINI_PLAN` with the value `paid`. All settings are in `.env.example`.
 
@@ -118,7 +118,7 @@ No framework and no dependencies to run it.
 | `bench/` | The accuracy test: schemes, messages, results and every judgement |
 
 ```bash
-npm test                                         # 81 tests, no AI needed
+npm test                                         # 83 tests, no AI needed
 npm install && npx playwright install chromium   # only for the next one
 npm run test:browser                             # 21 tests that click through the page
 ```

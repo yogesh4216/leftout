@@ -426,6 +426,7 @@ const PROBLEMS = {
   not_granted:
     'The AI was not allowed on this page, so it cannot read new text. The three examples still work.',
   rate_limited: 'The AI is busy or a usage limit was reached. Wait a minute, then press Check again.',
+  key_refused: 'The AI key of this page does not work, so it cannot read new text. The examples still work.',
   session_expired: 'Sign in again, then press Check.',
   refused: 'The AI declined to read this text. Try different text.',
   prompt_too_large: 'That is too much text. Paste only the part about who can apply.',
