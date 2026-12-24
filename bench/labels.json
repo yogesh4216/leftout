@@ -49,6 +49,16 @@
         "who": "has an occupation other than Safai Karamchari or identified Manual Scavenger",
         "real": false,
         "why": "The message and the rules say the same about this person."
+      },
+      {
+        "who": "has no occupation certificate",
+        "real": false,
+        "why": "The message and the rules say the same about this person."
+      },
+      {
+        "who": "has a certificate from a private school headmaster",
+        "real": false,
+        "why": "The message asks for a certificate from a local official like a Revenue Officer. A school teacher is not one."
       }
     ],
     "s02": [
@@ -204,6 +214,11 @@
         "who": "has not started commercial production",
         "real": false,
         "why": "The rules, too, speak only of firms that have started production."
+      },
+      {
+        "who": "has a monetary limit requirement of 10 Lacs for a new enterprise",
+        "real": false,
+        "why": "This limits how much a new firm gets, not who can register."
       }
     ],
     "s18": [

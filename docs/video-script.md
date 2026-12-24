@@ -2,6 +2,8 @@
 
 [Watch it on YouTube](https://youtu.be/o4qLIzOKmu0): 2 minutes and 23 seconds. The captions are already in the picture.
 
+The numbers in it (18 of the 21, and 2 instead of 11) are those of the first version. The [README](../README.md#how-well-does-it-work) has the numbers of today.
+
 The voice in the first version is a computer voice (Kokoro, open source). To use your own voice, take the version without sound and say each line at its time.
 
 | Time | Line |

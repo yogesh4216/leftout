@@ -46,7 +46,7 @@
       "rule": "A small business must score at least 60% on the scorecard",
       "line": "Participating MSME units must score at least 60% on the scheme's eligibility scorecard.",
       "sentences": [
-        9
+        10
       ]
     },
     "passedOver": {
@@ -152,7 +152,9 @@
       "rule": "The institute must be AICTE-approved and at least 8 years old, with an experienced coordinator",
       "line": "The institute must be AICTE-approved, at least 8 years old, and have a Coordinator and Co-coordinator meeting specified experience, role, and prior conference organization requirements.",
       "sentences": [
-        1
+        1,
+        2,
+        3
       ]
     }
   },
@@ -373,7 +375,7 @@
       "rule": "Must have a managing body and a written constitution",
       "line": "You must have a properly constituted Managing Body with its powers and duties defined in a written constitution.",
       "sentences": [
-        4
+        6
       ]
     }
   },
@@ -445,7 +447,7 @@
       "rule": "Must have finished at least 2 sponsored research projects",
       "line": "You must have completed at least 2 sponsored research projects funded by national, international, or private agencies.",
       "sentences": [
-        2
+        8
       ]
     }
   },

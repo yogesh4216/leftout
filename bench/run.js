@@ -58,6 +58,7 @@ const flagsOn = (doc, official) => {
     sure: card.sure,
     ...(card.sure ? {} : { why: card.why }),
     ...(card.messageSays === 'no' ? { tooStrict: true } : {}),
+    ...(card.fix ? { line: card.fix.line || card.fix.to } : {}),
   }));
 };
 

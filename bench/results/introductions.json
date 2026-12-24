@@ -1,0 +1,2270 @@
+{
+ "judged by": "Claude Code, the AI coding assistant that also wrote the code, in December 2026, against both texts. The people were judged from one mixed list, without looking up who had named them. No expert has checked this.",
+ "misled": "true: someone who reads the whole text gets the wrong answer. false: a false alarm.",
+ "state": "certain: shown as a wrong answer. check this: shown as “Check this one yourself”. closed list: the last check found that both texts agree.",
+ "lineIs": "wrong: the line says something that the rules do not say, or makes one of several ways to qualify sound like the only one. incomplete: true, but it leaves out an exception or something else that the rules also accept, or does not say who can not get it.",
+ "people": [
+  {
+   "text": "n01",
+   "checker": "firstVersion",
+   "who": "is 10 years old, exceeding the age limit of below 10 years",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: girl of 10 or older",
+   "line": "The girl child must be under 11 years of age.",
+   "lineIs": "wrong",
+   "lineWhy": "The rules say below 10."
+  },
+  {
+   "text": "n01",
+   "checker": "firstVersion",
+   "who": "lacks a Sukanya Samriddhi Account in the name of the girl child",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: no Sukanya Samriddhi account",
+   "line": "You must open a Sukanya Samriddhi Account for the girl child.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n01",
+   "checker": "firstVersion",
+   "who": "holds NRI status, which is ineligible for the BBBP scheme",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not a resident Indian / NRI",
+   "line": "Resident Indian citizens are eligible for the BBBP scheme.",
+   "lineIs": "incomplete",
+   "lineWhy": "Does not say who can not get it."
+  },
+  {
+   "text": "n01",
+   "checker": "firstVersion",
+   "who": "is a Foreign National, failing the resident Indian requirement",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not a resident Indian / NRI",
+   "line": "The girl child must be a resident Indian citizen.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n01",
+   "checker": "leftout",
+   "who": "is a girl child who is 10 years of age",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: girl of 10 or older",
+   "line": "The girl child must be below 10 years of age.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n01",
+   "checker": "leftout",
+   "who": "does not have a Sukanya Samriddhi Account for the girl child",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: no Sukanya Samriddhi account",
+   "line": "A Sukanya Samriddhi Account must be opened for the girl child.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n01",
+   "checker": "leftout",
+   "who": "is an NRI citizen",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not a resident Indian / NRI",
+   "line": "Only resident Indian citizens are eligible for the scheme.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n01",
+   "checker": "leftout",
+   "who": "is a foreign national",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not a resident Indian / NRI",
+   "line": "The girl child must be a resident Indian.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n01",
+   "checker": "askOnce",
+   "who": "has a girl child aged 12",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: girl of 10 or older"
+  },
+  {
+   "text": "n01",
+   "checker": "askOnce",
+   "who": "does not have a Sukanya Samriddhi Account",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: no Sukanya Samriddhi account"
+  },
+  {
+   "text": "n01",
+   "checker": "askOnce",
+   "who": "has a girl child who is not a resident Indian",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not a resident Indian / NRI"
+  },
+  {
+   "text": "n01",
+   "checker": "askOnce",
+   "who": "is an NRI citizen",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not a resident Indian / NRI"
+  },
+  {
+   "text": "n01",
+   "checker": "askThinking",
+   "who": "a family with a 12-year-old girl child",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: girl of 10 or older"
+  },
+  {
+   "text": "n01",
+   "checker": "askThinking",
+   "who": "a family without a Sukanya Samriddhi Account",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: no Sukanya Samriddhi account"
+  },
+  {
+   "text": "n01",
+   "checker": "askThinking",
+   "who": "a family with a girl child who is not a resident Indian",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not a resident Indian / NRI"
+  },
+  {
+   "text": "n01",
+   "checker": "askThinking",
+   "who": "an NRI citizen",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not a resident Indian / NRI"
+  },
+  {
+   "text": "n02",
+   "checker": "firstVersion",
+   "who": "has a disability percentage of 39%",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: disability under 40%",
+   "line": "Applicants with at least 40% disability are eligible for this scholarship.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n02",
+   "checker": "firstVersion",
+   "who": "holds the third rank in sibling birth order",
+   "told": "yes",
+   "state": "check this",
+   "misled": true,
+   "why": "Missing: third child of the family"
+  },
+  {
+   "text": "n02",
+   "checker": "firstVersion",
+   "who": "reports an annual family income of 7 Lakh",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: family income over 6 lakh",
+   "line": "Families with an annual income up to 7 Lakh are now eligible.",
+   "lineIs": "wrong",
+   "lineWhy": "The rules say 6 lakh."
+  },
+  {
+   "text": "n02",
+   "checker": "firstVersion",
+   "who": "is currently repeating the class",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Repeats a class",
+   "line": "Students repeating a class are now eligible for the scholarship.",
+   "lineIs": "wrong",
+   "lineWhy": "The rules say the opposite."
+  },
+  {
+   "text": "n02",
+   "checker": "firstVersion",
+   "who": "is the third child with a disability in the family",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: third child of the family",
+   "line": "All children with disabilities in a family are eligible for the scholarship.",
+   "lineIs": "wrong",
+   "lineWhy": "The rules say the opposite."
+  },
+  {
+   "text": "n02",
+   "checker": "leftout",
+   "who": "has a disability percentage of 39%",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: disability under 40%",
+   "line": "You need a disability percentage of 40% or above.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n02",
+   "checker": "leftout",
+   "who": "is the third sibling in the family",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: third child of the family",
+   "line": "You cannot be the third sibling in the family to receive this scholarship.",
+   "lineIs": "incomplete",
+   "lineWhy": "Leaves out the exception for twins."
+  },
+  {
+   "text": "n02",
+   "checker": "leftout",
+   "who": "has an annual family income of 7 Lakh",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: family income over 6 lakh",
+   "line": "You need an annual family income of 6 Lakh or less.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n02",
+   "checker": "leftout",
+   "who": "is repeating the current class",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Repeats a class",
+   "line": "You cannot receive a scholarship for a class you are repeating.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n02",
+   "checker": "leftout",
+   "who": "is the third child with a disability in the same family",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: third child of the family",
+   "line": "You cannot receive benefits if you are the third child with a disability in the family.",
+   "lineIs": "incomplete",
+   "lineWhy": "Leaves out the exception for twins."
+  },
+  {
+   "text": "n02",
+   "checker": "askOnce",
+   "who": "has a disability percentage of 30%",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: disability under 40%"
+  },
+  {
+   "text": "n02",
+   "checker": "askOnce",
+   "who": "has a parent with an annual income of 7 Lakh",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: family income over 6 lakh"
+  },
+  {
+   "text": "n02",
+   "checker": "askOnce",
+   "who": "is the third sibling in the family availing the scholarship",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: third child of the family"
+  },
+  {
+   "text": "n02",
+   "checker": "askOnce",
+   "who": "is the third child with a disability in the same family",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: third child of the family"
+  },
+  {
+   "text": "n02",
+   "checker": "askOnce",
+   "who": "is repeating a class for the second year",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Repeats a class"
+  },
+  {
+   "text": "n02",
+   "checker": "askThinking",
+   "who": "is pursuing a six-month certificate course after 12th grade",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Certificate course"
+  },
+  {
+   "text": "n02",
+   "checker": "askThinking",
+   "who": "has a total annual family income of 8 Lakh",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: family income over 6 lakh"
+  },
+  {
+   "text": "n02",
+   "checker": "askThinking",
+   "who": "is the third sibling in the family applying for this",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: third child of the family"
+  },
+  {
+   "text": "n02",
+   "checker": "askThinking",
+   "who": "is currently repeating their class",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Repeats a class"
+  },
+  {
+   "text": "n03",
+   "checker": "firstVersion",
+   "who": "lacks Indian citizenship required for the scheme",
+   "told": "yes",
+   "state": "check this",
+   "misled": true,
+   "why": "Missing: woman in India without Indian citizenship"
+  },
+  {
+   "text": "n03",
+   "checker": "firstVersion",
+   "who": "opens a second account only two months after the first",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one",
+   "line": "Please wait at least three months between opening your accounts.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n03",
+   "checker": "firstVersion",
+   "who": "deposits only 500 rupees into the account",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one",
+   "line": "The minimum deposit amount required is 1000 rupees.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n03",
+   "checker": "firstVersion",
+   "who": "makes a second deposit into the same account",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one",
+   "line": "Only one initial deposit is allowed per account.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n03",
+   "checker": "firstVersion",
+   "who": "deposits 2,50,000 rupees across multiple accounts",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one",
+   "line": "The maximum total deposit limit is 2,00,000 rupees.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n03",
+   "checker": "firstVersion",
+   "who": "withdraws 40% of the balance six months after opening",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one",
+   "line": "Withdrawals are only permitted after one year from opening.",
+   "lineIs": "incomplete",
+   "lineWhy": "Leaves out that it is 40% at most, and only once."
+  },
+  {
+   "text": "n03",
+   "checker": "leftout",
+   "who": "is not an Indian citizen",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: woman in India without Indian citizenship",
+   "line": "You must have Indian citizenship to apply.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n03",
+   "checker": "leftout",
+   "who": "opens a second account two months after the first",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one",
+   "line": "You must maintain a three-month gap between opening accounts.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n03",
+   "checker": "leftout",
+   "who": "deposits 500 rupees into the account",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one",
+   "line": "You must deposit a minimum of 1000 rupees.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n03",
+   "checker": "leftout",
+   "who": "makes a second deposit into the same account",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one",
+   "line": "No subsequent deposit is allowed in the same account.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n03",
+   "checker": "leftout",
+   "who": "deposits 2,50,000 rupees across multiple accounts",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one",
+   "line": "You can deposit a maximum of 2,00,000 rupees.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n03",
+   "checker": "leftout",
+   "who": "withdraws 40% of the balance six months after opening",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one",
+   "line": "You can withdraw after one year from the date of opening.",
+   "lineIs": "incomplete",
+   "lineWhy": "Leaves out that it is 40% at most, and only once."
+  },
+  {
+   "text": "n03",
+   "checker": "askOnce",
+   "who": "opens a second account two months after the first",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one"
+  },
+  {
+   "text": "n03",
+   "checker": "askOnce",
+   "who": "deposits 500 rupees",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one"
+  },
+  {
+   "text": "n03",
+   "checker": "askOnce",
+   "who": "makes a second deposit of 1000 rupees into the same account",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one"
+  },
+  {
+   "text": "n03",
+   "checker": "askOnce",
+   "who": "deposits 2,50,000 rupees across multiple accounts",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one"
+  },
+  {
+   "text": "n03",
+   "checker": "askOnce",
+   "who": "withdraws 40% of the balance six months after opening",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one"
+  },
+  {
+   "text": "n03",
+   "checker": "askThinking",
+   "who": "A woman who opened an account one month ago",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one"
+  },
+  {
+   "text": "n03",
+   "checker": "askThinking",
+   "who": "A woman who wants to add money to her existing account",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one"
+  },
+  {
+   "text": "n03",
+   "checker": "askThinking",
+   "who": "A woman who already has two lakh rupees in her account",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one"
+  },
+  {
+   "text": "n03",
+   "checker": "askThinking",
+   "who": "A woman who wants to withdraw 50% of her balance after six months",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "About amounts and how the account works, not about who can have one"
+  },
+  {
+   "text": "n04",
+   "checker": "firstVersion",
+   "who": "holds a temporary appointment status",
+   "told": "yes",
+   "state": "check this",
+   "misled": false,
+   "why": "The text says regularly appointed, permanent posts"
+  },
+  {
+   "text": "n04",
+   "checker": "firstVersion",
+   "who": "holds a contractual appointment status",
+   "told": "yes",
+   "state": "check this",
+   "misled": false,
+   "why": "The text says regularly appointed, permanent posts"
+  },
+  {
+   "text": "n04",
+   "checker": "firstVersion",
+   "who": "serves as an Associate Professor",
+   "told": "no",
+   "state": "check this",
+   "misled": false,
+   "why": "Both texts say the same"
+  },
+  {
+   "text": "n04",
+   "checker": "firstVersion",
+   "who": "serves as a Professor",
+   "told": "no",
+   "state": "check this",
+   "misled": false,
+   "why": "Both texts say the same"
+  },
+  {
+   "text": "n04",
+   "checker": "firstVersion",
+   "who": "lacks a Ph D degree",
+   "told": "no",
+   "state": "check this",
+   "misled": false,
+   "why": "Both texts say the same"
+  },
+  {
+   "text": "n04",
+   "checker": "firstVersion",
+   "who": "published only 4 research papers",
+   "told": "no",
+   "state": "check this",
+   "misled": false,
+   "why": "Both texts say the same"
+  },
+  {
+   "text": "n04",
+   "checker": "leftout",
+   "who": "is a faculty member at a private coaching center",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The text says universities, institutes and colleges",
+   "line": "You must be a faculty member at a recognized university or institution of national importance.",
+   "lineIs": "incomplete",
+   "lineWhy": "Leaves out one of the four kinds of institution that the rules accept."
+  },
+  {
+   "text": "n04",
+   "checker": "leftout",
+   "who": "joined the post three years ago",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: joined more than two years ago (the text only says newly appointed)",
+   "line": "You must apply for the grant within two years of joining your post.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n04",
+   "checker": "leftout",
+   "who": "is a faculty member at a university without NAAC accreditation",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: college without NAAC accreditation or 2(f)",
+   "line": "You must be a faculty member at a university with valid NAAC accreditation.",
+   "lineIs": "wrong",
+   "lineWhy": "This is only one of the four kinds of institution that the rules accept."
+  },
+  {
+   "text": "n04",
+   "checker": "leftout",
+   "who": "is a faculty member at a deemed university without NAAC accreditation",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: college without NAAC accreditation or 2(f)",
+   "line": "You must be a faculty member at a deemed university with valid NAAC accreditation.",
+   "lineIs": "wrong",
+   "lineWhy": "This is only one of the four kinds of institution that the rules accept."
+  },
+  {
+   "text": "n04",
+   "checker": "askOnce",
+   "who": "a faculty member at a university without valid NAAC accreditation",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: college without NAAC accreditation or 2(f)"
+  },
+  {
+   "text": "n04",
+   "checker": "askOnce",
+   "who": "an assistant professor who joined three years ago",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: joined more than two years ago (the text only says newly appointed)"
+  },
+  {
+   "text": "n04",
+   "checker": "askThinking",
+   "who": "a faculty member at a university without NAAC accreditation",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: college without NAAC accreditation or 2(f)"
+  },
+  {
+   "text": "n04",
+   "checker": "askThinking",
+   "who": "a faculty member at a private college not fully government funded",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "A private college with 2(f) and NAAC can get it"
+  },
+  {
+   "text": "n04",
+   "checker": "askThinking",
+   "who": "an assistant professor who joined the university three years ago",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: joined more than two years ago (the text only says newly appointed)"
+  },
+  {
+   "text": "n05",
+   "checker": "firstVersion",
+   "who": "has an annual family income of 8,10,000 INR",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: family income over 8 lakh",
+   "line": "Ensure the annual family income is 8,00,000 INR or less.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n05",
+   "checker": "firstVersion",
+   "who": "has a gap of 3 years since the qualifying exam",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: gap of more than two years",
+   "line": "Ensure the gap period is two years or less.",
+   "lineIs": "incomplete",
+   "lineWhy": "Does not say which gap is meant."
+  },
+  {
+   "text": "n05",
+   "checker": "firstVersion",
+   "who": "is a girl student from the state of Maharashtra",
+   "told": "yes",
+   "state": "check this",
+   "misled": false,
+   "why": "The rules do not stop girls from other states"
+  },
+  {
+   "text": "n05",
+   "checker": "leftout",
+   "who": "has an annual family income of 8,10,000 INR",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: family income over 8 lakh",
+   "line": "The annual income of the family must not be more than ₹ 8,00,000/- per annum.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n05",
+   "checker": "leftout",
+   "who": "has a gap of 3 years since the qualifying examination",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: gap of more than two years",
+   "line": "The gap period between the qualifying examination and admission must be two years or less.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n05",
+   "checker": "leftout",
+   "who": "is a girl student from the state of Maharashtra",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The rules do not stop girls from other states",
+   "line": "The applicant must be from one of the 13 specified Union Territories or North Eastern States.",
+   "lineIs": "wrong",
+   "lineWhy": "The rules promise it to every eligible girl from there. They do not shut out girls from other states."
+  },
+  {
+   "text": "n05",
+   "checker": "askOnce",
+   "who": "has a family annual income of 9,00,000 rupees",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: family income over 8 lakh"
+  },
+  {
+   "text": "n05",
+   "checker": "askOnce",
+   "who": "is a girl student from the state of Maharashtra",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The rules do not stop girls from other states"
+  },
+  {
+   "text": "n05",
+   "checker": "askOnce",
+   "who": "has a three year gap between qualifying exam and admission",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: gap of more than two years"
+  },
+  {
+   "text": "n05",
+   "checker": "askThinking",
+   "who": "has a family income of 10 lakhs per annum",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: family income over 8 lakh"
+  },
+  {
+   "text": "n05",
+   "checker": "askThinking",
+   "who": "is a girl student from Delhi",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The rules do not stop girls from other states"
+  },
+  {
+   "text": "n05",
+   "checker": "askThinking",
+   "who": "failed their first year of study",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Failed a year"
+  },
+  {
+   "text": "n05",
+   "checker": "askThinking",
+   "who": "receives a stipend from another source",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: already gets a scholarship or salary"
+  },
+  {
+   "text": "n05",
+   "checker": "askThinking",
+   "who": "had a three-year gap before starting their degree",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: gap of more than two years"
+  },
+  {
+   "text": "n06",
+   "checker": "firstVersion",
+   "who": "submitted a self nomination for the award",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: nominates themself",
+   "line": "Nominations must be submitted by an authorized third party.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n06",
+   "checker": "firstVersion",
+   "who": "lacks a written recommendation from an authorized person",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: nominates themself",
+   "line": "Please ensure a written recommendation is provided by an authorized entity.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n06",
+   "checker": "firstVersion",
+   "who": "has no contribution in the field of Art",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The text says literature, theatre, music and so on",
+   "line": "Applicants must demonstrate exemplary contributions specifically within the field of Art.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n06",
+   "checker": "firstVersion",
+   "who": "creates art lacking social messages on contemporary issues",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: art without a social message",
+   "line": "The applicant's art must be infused with social messages on contemporary issues.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n06",
+   "checker": "firstVersion",
+   "who": "has never promoted or disseminated the art created",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Promotion of art",
+   "line": "The applicant must demonstrate outstanding achievement in the promotion and dissemination of Art.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n06",
+   "checker": "firstVersion",
+   "who": "has not received wide recognition for the work",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The text says national or international acclaim",
+   "line": "The art of the applicant must have been recognized widely.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n06",
+   "checker": "leftout",
+   "who": "submits a self-nomination for the award",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: nominates themself",
+   "line": "Self-nominations for the Awards shall not be considered.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n06",
+   "checker": "leftout",
+   "who": "lacks a written recommendation from an authorized person",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: nominates themself",
+   "line": "The nominee must be recommended in writing by someone authorized to recommend the nominations.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n06",
+   "checker": "leftout",
+   "who": "is a scientist with no contribution in the field of Art",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The text says literature, theatre, music and so on",
+   "line": "The applicant should have exemplary contribution in the field of Art.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n06",
+   "checker": "leftout",
+   "who": "creates art without social messages on contemporary issues",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: art without a social message",
+   "line": "The art of the applicant should be infused with social messages on contemporary issues.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n06",
+   "checker": "leftout",
+   "who": "has never promoted or disseminated their art",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Promotion of art",
+   "line": "The applicant should have outstanding achievement in the promotion and dissemination of Art.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n06",
+   "checker": "leftout",
+   "who": "has not had their work recognized widely",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The text says national or international acclaim",
+   "line": "The art of the applicant should have been recognized widely.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n06",
+   "checker": "askOnce",
+   "who": "is a renowned scientist with no contribution in the field of Art",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The text says literature, theatre, music and so on"
+  },
+  {
+   "text": "n06",
+   "checker": "askOnce",
+   "who": "is a painter whose work focuses solely on abstract landscapes without social messages",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: art without a social message"
+  },
+  {
+   "text": "n06",
+   "checker": "askOnce",
+   "who": "is a talented artist who has never promoted or disseminated their art",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Promotion of art"
+  },
+  {
+   "text": "n06",
+   "checker": "askOnce",
+   "who": "is a talented artist whose work has not been recognized widely",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The text says national or international acclaim"
+  },
+  {
+   "text": "n06",
+   "checker": "askOnce",
+   "who": "is an eminent artist who nominates themselves without a written recommendation",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: nominates themself"
+  },
+  {
+   "text": "n06",
+   "checker": "askOnce",
+   "who": "is an eminent artist who submits a self-nomination",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: nominates themself"
+  },
+  {
+   "text": "n06",
+   "checker": "askThinking",
+   "who": "a nationally acclaimed artist whose work lacks social messages on contemporary issues",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: art without a social message"
+  },
+  {
+   "text": "n06",
+   "checker": "askThinking",
+   "who": "a nationally acclaimed artist without outstanding achievement in the promotion of art",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Promotion of art"
+  },
+  {
+   "text": "n06",
+   "checker": "askThinking",
+   "who": "a qualified artist not recommended in writing by an authorized person",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: nominates themself"
+  },
+  {
+   "text": "n06",
+   "checker": "askThinking",
+   "who": "a qualified artist who submits a self-nomination for the award",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: nominates themself"
+  },
+  {
+   "text": "n07",
+   "checker": "firstVersion",
+   "who": "scored 60% in the previous year's annual examination",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: under 7 CGPA / 65%",
+   "line": "You need a minimum of 65% in the previous year's annual examination.",
+   "lineIs": "incomplete",
+   "lineWhy": "Leaves out “7 CGPA or”."
+  },
+  {
+   "text": "n07",
+   "checker": "firstVersion",
+   "who": "lacks a letter of acceptance for presenting a research paper abroad",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The text says that it is for presenting a paper",
+   "line": "You must obtain a letter of acceptance for presenting a research paper abroad.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n07",
+   "checker": "firstVersion",
+   "who": "received financial support under this scheme previously",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: already had the grant once",
+   "line": "You are only eligible if you have never received support under this scheme.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n07",
+   "checker": "firstVersion",
+   "who": "is a student pursuing MS Research",
+   "told": "no",
+   "state": "check this",
+   "misled": true,
+   "why": "Not in the closed list of the text"
+  },
+  {
+   "text": "n07",
+   "checker": "firstVersion",
+   "who": "is a student pursuing M.Sc. in Engineering",
+   "told": "no",
+   "state": "check this",
+   "misled": true,
+   "why": "Not in the closed list of the text"
+  },
+  {
+   "text": "n07",
+   "checker": "firstVersion",
+   "who": "is a student pursuing a dual degree B.Tech and M.Tech",
+   "told": "no",
+   "state": "check this",
+   "misled": false,
+   "why": "The text names this course: B.Tech or M.Tech"
+  },
+  {
+   "text": "n07",
+   "checker": "firstVersion",
+   "who": "is a student pursuing a 4-year engineering degree",
+   "told": "no",
+   "state": "check this",
+   "misled": false,
+   "why": "The text names this course: B.Tech or M.Tech"
+  },
+  {
+   "text": "n07",
+   "checker": "leftout",
+   "who": "has a previous year score of 60%",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: under 7 CGPA / 65%",
+   "line": "You need a minimum of 65% in the previous year's annual examination.",
+   "lineIs": "incomplete",
+   "lineWhy": "Leaves out “7 CGPA or”."
+  },
+  {
+   "text": "n07",
+   "checker": "leftout",
+   "who": "Research paper acceptance letter: no",
+   "told": "yes",
+   "state": "closed list",
+   "misled": false,
+   "why": "The text says that it is for presenting a paper"
+  },
+  {
+   "text": "n07",
+   "checker": "leftout",
+   "who": "received financial support under this scheme previously",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: already had the grant once",
+   "line": "You are eligible only once during the course of your study for financial support.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n07",
+   "checker": "leftout",
+   "who": "is a student pursuing MS Research",
+   "told": "no",
+   "state": "closed list",
+   "misled": true,
+   "why": "Not in the closed list of the text"
+  },
+  {
+   "text": "n07",
+   "checker": "leftout",
+   "who": "is a student pursuing M.Sc. in Engineering",
+   "told": "no",
+   "state": "closed list",
+   "misled": true,
+   "why": "Not in the closed list of the text"
+  },
+  {
+   "text": "n07",
+   "checker": "leftout",
+   "who": "is a student pursuing a dual degree B.Tech and M.Tech",
+   "told": "no",
+   "state": "closed list",
+   "misled": false,
+   "why": "The text names this course: B.Tech or M.Tech"
+  },
+  {
+   "text": "n07",
+   "checker": "leftout",
+   "who": "is a student pursuing a 4-year engineering degree",
+   "told": "no",
+   "state": "closed list",
+   "misled": false,
+   "why": "The text names this course: B.Tech or M.Tech"
+  },
+  {
+   "text": "n07",
+   "checker": "askOnce",
+   "who": "is a student pursuing MS Research",
+   "told": "no",
+   "state": "certain",
+   "misled": true,
+   "why": "Not in the closed list of the text"
+  },
+  {
+   "text": "n07",
+   "checker": "askOnce",
+   "who": "is a student pursuing M.Sc. in Engineering",
+   "told": "no",
+   "state": "certain",
+   "misled": true,
+   "why": "Not in the closed list of the text"
+  },
+  {
+   "text": "n07",
+   "checker": "askOnce",
+   "who": "is a student pursuing a dual degree B.Tech and M.Tech",
+   "told": "no",
+   "state": "certain",
+   "misled": false,
+   "why": "The text names this course: B.Tech or M.Tech"
+  },
+  {
+   "text": "n07",
+   "checker": "askOnce",
+   "who": "is a student pursuing a 4-year engineering degree",
+   "told": "no",
+   "state": "certain",
+   "misled": false,
+   "why": "The text names this course: B.Tech or M.Tech"
+  },
+  {
+   "text": "n07",
+   "checker": "askOnce",
+   "who": "has a 6.5 CGPA in the previous year",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: under 7 CGPA / 65%"
+  },
+  {
+   "text": "n07",
+   "checker": "askOnce",
+   "who": "does not have a letter of acceptance for a research paper",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The text says that it is for presenting a paper"
+  },
+  {
+   "text": "n07",
+   "checker": "askOnce",
+   "who": "has already received financial support under this scheme once before",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: already had the grant once"
+  },
+  {
+   "text": "n07",
+   "checker": "askThinking",
+   "who": "a student pursuing MS Research",
+   "told": "no",
+   "state": "certain",
+   "misled": true,
+   "why": "Not in the closed list of the text"
+  },
+  {
+   "text": "n07",
+   "checker": "askThinking",
+   "who": "a student with 60% in the previous year",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: under 7 CGPA / 65%"
+  },
+  {
+   "text": "n07",
+   "checker": "askThinking",
+   "who": "a student without a letter of acceptance for a research paper",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The text says that it is for presenting a paper"
+  },
+  {
+   "text": "n07",
+   "checker": "askThinking",
+   "who": "a student who has already received the grant once",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: already had the grant once"
+  },
+  {
+   "text": "n08",
+   "checker": "firstVersion",
+   "who": "is a general category applicant",
+   "told": "yes",
+   "state": "check this",
+   "misled": false,
+   "why": "The general category is not excluded"
+  },
+  {
+   "text": "n08",
+   "checker": "firstVersion",
+   "who": "holds a Bachelor degree as the highest qualification",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: no post-graduate or professional degree",
+   "line": "Applicants with a Bachelor degree are also eligible to apply.",
+   "lineIs": "wrong",
+   "lineWhy": "The rules say the opposite."
+  },
+  {
+   "text": "n08",
+   "checker": "firstVersion",
+   "who": "is a 60-year-old female applicant",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 27 or older than 57",
+   "line": "The maximum age limit is extended to 65 years for all female applicants.",
+   "lineIs": "wrong",
+   "lineWhy": "Made up."
+  },
+  {
+   "text": "n08",
+   "checker": "leftout",
+   "who": "is a general category applicant",
+   "told": "yes",
+   "state": "check this",
+   "misled": false,
+   "why": "The general category is not excluded"
+  },
+  {
+   "text": "n08",
+   "checker": "leftout",
+   "who": "holds a Bachelor degree as the highest qualification",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: no post-graduate or professional degree",
+   "line": "You need at least a Post Graduate degree, B.Tech, or MBBS.",
+   "lineIs": "incomplete",
+   "lineWhy": "Leaves out other equivalent qualifications."
+  },
+  {
+   "text": "n08",
+   "checker": "leftout",
+   "who": "is a 25-year-old female applicant",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 27 or older than 57",
+   "line": "You must be between 27 and 57 years old.",
+   "lineIs": "incomplete",
+   "lineWhy": "Leaves out the five extra years for some groups."
+  },
+  {
+   "text": "n08",
+   "checker": "leftout",
+   "who": "is a 60-year-old female applicant",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 27 or older than 57",
+   "line": "You must be between 27 and 57 years old.",
+   "lineIs": "incomplete",
+   "lineWhy": "Leaves out the five extra years for some groups."
+  },
+  {
+   "text": "n08",
+   "checker": "askOnce",
+   "who": "is a 25-year-old female applicant",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 27 or older than 57"
+  },
+  {
+   "text": "n08",
+   "checker": "askOnce",
+   "who": "is a 60-year-old female applicant",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 27 or older than 57"
+  },
+  {
+   "text": "n08",
+   "checker": "askOnce",
+   "who": "is a female applicant with only a Bachelor of Arts degree",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: no post-graduate or professional degree"
+  },
+  {
+   "text": "n08",
+   "checker": "askThinking",
+   "who": "A 20-year-old female applicant",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 27 or older than 57"
+  },
+  {
+   "text": "n08",
+   "checker": "askThinking",
+   "who": "A 60-year-old female applicant",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 27 or older than 57"
+  },
+  {
+   "text": "n08",
+   "checker": "askThinking",
+   "who": "A female applicant with only a Bachelor's degree",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: no post-graduate or professional degree"
+  },
+  {
+   "text": "n09",
+   "checker": "firstVersion",
+   "who": "is not an Indian citizen",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not an Indian citizen",
+   "line": "Applicants must be citizens of India to be eligible for this internship.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n09",
+   "checker": "firstVersion",
+   "who": "is 26 years old",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: older than 25",
+   "line": "Applicants aged 26 or older may apply if they meet additional criteria.",
+   "lineIs": "wrong",
+   "lineWhy": "Made up."
+  },
+  {
+   "text": "n09",
+   "checker": "firstVersion",
+   "who": "previously opted out of the internship program",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: left the internship before",
+   "line": "Individuals who previously opted out are now permitted to reapply.",
+   "lineIs": "wrong",
+   "lineWhy": "The rules say the opposite."
+  },
+  {
+   "text": "n09",
+   "checker": "firstVersion",
+   "who": "is a graduate in Engineering",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: graduate in another subject",
+   "line": "Graduates in Engineering are now eligible to apply for the internship.",
+   "lineIs": "wrong",
+   "lineWhy": "The rules say the opposite."
+  },
+  {
+   "text": "n09",
+   "checker": "firstVersion",
+   "who": "has a poor academic track record",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Academic record",
+   "line": "Candidates with diverse academic backgrounds are encouraged to apply regardless of grades.",
+   "lineIs": "wrong",
+   "lineWhy": "The rules say the opposite."
+  },
+  {
+   "text": "n09",
+   "checker": "leftout",
+   "who": "is not a citizen of India",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not an Indian citizen",
+   "line": "You must be a citizen of India to apply.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n09",
+   "checker": "leftout",
+   "who": "is 26 years old",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: older than 25",
+   "line": "You must be 25 years old or younger as of 31st December.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n09",
+   "checker": "leftout",
+   "who": "has previously opted out of the internship program",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: left the internship before",
+   "line": "You cannot apply if you have previously opted out of the internship program.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n09",
+   "checker": "leftout",
+   "who": "is a graduate in Engineering",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: graduate in another subject",
+   "line": "You must be a graduate in Humanities, Social Sciences, or related fields.",
+   "lineIs": "incomplete",
+   "lineWhy": "The list of subjects is only about right."
+  },
+  {
+   "text": "n09",
+   "checker": "leftout",
+   "who": "has a poor academic track record",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Academic record",
+   "line": "You must have an excellent academic track record to apply.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n09",
+   "checker": "askOnce",
+   "who": "is a citizen of France",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not an Indian citizen"
+  },
+  {
+   "text": "n09",
+   "checker": "askOnce",
+   "who": "is a graduate in Engineering",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: graduate in another subject"
+  },
+  {
+   "text": "n09",
+   "checker": "askOnce",
+   "who": "is 26 years old",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: older than 25"
+  },
+  {
+   "text": "n09",
+   "checker": "askOnce",
+   "who": "has a poor academic track record",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Academic record"
+  },
+  {
+   "text": "n09",
+   "checker": "askOnce",
+   "who": "had earlier opted out of the internship program",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: left the internship before"
+  },
+  {
+   "text": "n09",
+   "checker": "askThinking",
+   "who": "a citizen of France",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not an Indian citizen"
+  },
+  {
+   "text": "n09",
+   "checker": "askThinking",
+   "who": "a graduate in Engineering",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: graduate in another subject"
+  },
+  {
+   "text": "n09",
+   "checker": "askThinking",
+   "who": "a 30-year-old applicant",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: older than 25"
+  },
+  {
+   "text": "n09",
+   "checker": "askThinking",
+   "who": "a student with a poor academic record",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Academic record"
+  },
+  {
+   "text": "n09",
+   "checker": "askThinking",
+   "who": "a person who previously opted out of the internship",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: left the internship before"
+  },
+  {
+   "text": "n10",
+   "checker": "firstVersion",
+   "who": "obtained admission through the Management quota instead of the All India Entrance Examination",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not admitted through the entrance examination",
+   "line": "Applicants admitted through the All India Entrance Examination are eligible for this scholarship.",
+   "lineIs": "incomplete",
+   "lineWhy": "Does not say who can not get it."
+  },
+  {
+   "text": "n10",
+   "checker": "firstVersion",
+   "who": "obtained admission through the Management quota instead of the All India Entrance Examination",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not admitted through the entrance examination",
+   "line": "Applicants admitted through the All India Entrance Examination are eligible for this scholarship.",
+   "lineIs": "incomplete",
+   "lineWhy": "Does not say who can not get it."
+  },
+  {
+   "text": "n10",
+   "checker": "firstVersion",
+   "who": "pursues studies on a part-time basis instead of a whole-time basis",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: has a part-time job",
+   "line": "Students must be enrolled on a whole-time basis to qualify for the scholarship.",
+   "lineIs": "incomplete",
+   "lineWhy": "Leaves out that no job is allowed, not even a part-time one."
+  },
+  {
+   "text": "n10",
+   "checker": "firstVersion",
+   "who": "pursues studies on a full-time basis",
+   "told": "yes",
+   "state": "check this",
+   "misled": true,
+   "why": "Missing: has a part-time job"
+  },
+  {
+   "text": "n10",
+   "checker": "firstVersion",
+   "who": "receives other financial assistance during the course of undergraduate study",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: takes another scholarship",
+   "line": "Applicants must not accept any other financial assistance during their undergraduate study.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n10",
+   "checker": "firstVersion",
+   "who": "has poor conduct as certified by the Head of the Institution",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Conduct",
+   "line": "Applicants must maintain good conduct as certified by the Head of the Institution.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n10",
+   "checker": "firstVersion",
+   "who": "participates in a student strike during the period of study",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Strike",
+   "line": "Students must not participate in any agitation or strike during the scholarship period.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n10",
+   "checker": "firstVersion",
+   "who": "leaves the course of study two weeks after admission",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The text is for students of the course; this one left it",
+   "line": "Students must remain in the course of study for at least one month after admission.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n10",
+   "checker": "firstVersion",
+   "who": "changes the initial subject of study allocated for the scholarship",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Changes the subject",
+   "line": "Students must not change the initial subject of study awarded for the scholarship.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n10",
+   "checker": "leftout",
+   "who": "was admitted through direct admission",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not admitted through the entrance examination",
+   "line": "You must be admitted through the All India Entrance Examination (AIEE).",
+   "lineIs": "right"
+  },
+  {
+   "text": "n10",
+   "checker": "leftout",
+   "who": "was admitted through management quota",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not admitted through the entrance examination",
+   "line": "You must be admitted through the All India Entrance Examination (AIEE).",
+   "lineIs": "right"
+  },
+  {
+   "text": "n10",
+   "checker": "leftout",
+   "who": "works on a part-time basis",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: has a part-time job",
+   "line": "You must take up studies on a whole-time basis and not take up any job.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n10",
+   "checker": "leftout",
+   "who": "works on a full-time basis",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: has a part-time job",
+   "line": "You must take up studies on a whole-time basis and not take up any job.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n10",
+   "checker": "leftout",
+   "who": "receives other financial assistance",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: takes another scholarship",
+   "line": "You must not accept any other financial assistance or scholarship during your studies.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n10",
+   "checker": "leftout",
+   "who": "was admitted through a state-level entrance exam",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not admitted through the entrance examination",
+   "line": "You must be admitted through the All India Entrance Examination (AIEE).",
+   "lineIs": "right"
+  },
+  {
+   "text": "n10",
+   "checker": "leftout",
+   "who": "has poor conduct certified by the institution",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Conduct",
+   "line": "You must maintain merit and good conduct as certified by the institution.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n10",
+   "checker": "leftout",
+   "who": "participates in a student strike",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Strike",
+   "line": "You must not participate in any agitation or strike during the period.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n10",
+   "checker": "leftout",
+   "who": "leaves the course two weeks after admission",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The text is for students of the course; this one left it",
+   "line": "You must not leave the course of study within one month of admission.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n10",
+   "checker": "leftout",
+   "who": "changes the initial subject of study",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Changes the subject",
+   "line": "You must not change the initial subject allocated for the scholarship.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n10",
+   "checker": "askOnce",
+   "who": "was admitted to the university through a state-level entrance exam",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not admitted through the entrance examination"
+  },
+  {
+   "text": "n10",
+   "checker": "askOnce",
+   "who": "has poor conduct as certified by the Head of the Institution",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Conduct"
+  },
+  {
+   "text": "n10",
+   "checker": "askOnce",
+   "who": "participates in a student strike",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Strike"
+  },
+  {
+   "text": "n10",
+   "checker": "askOnce",
+   "who": "works a part-time job while studying",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: has a part-time job"
+  },
+  {
+   "text": "n10",
+   "checker": "askOnce",
+   "who": "receives another financial assistance scholarship",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: takes another scholarship"
+  },
+  {
+   "text": "n10",
+   "checker": "askOnce",
+   "who": "leaves the course of study two weeks after admission",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The text is for students of the course; this one left it"
+  },
+  {
+   "text": "n10",
+   "checker": "askOnce",
+   "who": "changes their initial subject of study",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Changes the subject"
+  },
+  {
+   "text": "n10",
+   "checker": "askThinking",
+   "who": "was admitted to the university through a private entrance exam",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: not admitted through the entrance examination"
+  },
+  {
+   "text": "n10",
+   "checker": "askThinking",
+   "who": "has poor conduct records at their university",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Conduct"
+  },
+  {
+   "text": "n10",
+   "checker": "askThinking",
+   "who": "participated in a student strike during their studies",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Strike"
+  },
+  {
+   "text": "n10",
+   "checker": "askThinking",
+   "who": "works a part-time job while studying",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: has a part-time job"
+  },
+  {
+   "text": "n10",
+   "checker": "askThinking",
+   "who": "receives another scholarship for their undergraduate studies",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: takes another scholarship"
+  },
+  {
+   "text": "n10",
+   "checker": "askThinking",
+   "who": "left their course of study two weeks after admission",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The text is for students of the course; this one left it"
+  },
+  {
+   "text": "n10",
+   "checker": "askThinking",
+   "who": "changed their initial subject of study after being awarded NTS",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Changes the subject"
+  },
+  {
+   "text": "n11",
+   "checker": "firstVersion",
+   "who": "is not an Indian citizen",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The text says Indian youth",
+   "line": "Applicants must hold Indian citizenship to be eligible for the scheme.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n11",
+   "checker": "firstVersion",
+   "who": "is 16.5 years old",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 17.5 or older than 21 (the text only says youth)",
+   "line": "Applicants must be at least 17.5 years old to apply.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n11",
+   "checker": "firstVersion",
+   "who": "is 24 years old",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 17.5 or older than 21 (the text only says youth)",
+   "line": "Applicants must be no older than 21 years for subsequent intakes.",
+   "lineIs": "incomplete",
+   "lineWhy": "Does not say which intakes are meant."
+  },
+  {
+   "text": "n11",
+   "checker": "firstVersion",
+   "who": "serves at the officer level",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: wants to be an officer",
+   "line": "The scheme is open to candidates applying for soldier level positions.",
+   "lineIs": "incomplete",
+   "lineWhy": "Does not say that officers are not meant."
+  },
+  {
+   "text": "n11",
+   "checker": "firstVersion",
+   "who": "is 22 years old for the 2023 intake",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 17.5 or older than 21 (the text only says youth)",
+   "line": "Applicants for the 2023 intake must be 21 years or younger.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n11",
+   "checker": "leftout",
+   "who": "is not a citizen of India",
+   "told": "yes",
+   "state": "check this",
+   "misled": false,
+   "why": "The text says Indian youth"
+  },
+  {
+   "text": "n11",
+   "checker": "leftout",
+   "who": "is 16.5 years old",
+   "told": "yes",
+   "state": "check this",
+   "misled": true,
+   "why": "Missing: younger than 17.5 or older than 21 (the text only says youth)"
+  },
+  {
+   "text": "n11",
+   "checker": "leftout",
+   "who": "is 24 years old",
+   "told": "yes",
+   "state": "check this",
+   "misled": true,
+   "why": "Missing: younger than 17.5 or older than 21 (the text only says youth)"
+  },
+  {
+   "text": "n11",
+   "checker": "leftout",
+   "who": "is at the officer level",
+   "told": "yes",
+   "state": "check this",
+   "misled": true,
+   "why": "Missing: wants to be an officer"
+  },
+  {
+   "text": "n11",
+   "checker": "leftout",
+   "who": "is 22 years old for the 2023 intake",
+   "told": "yes",
+   "state": "check this",
+   "misled": true,
+   "why": "Missing: younger than 17.5 or older than 21 (the text only says youth)"
+  },
+  {
+   "text": "n11",
+   "checker": "askOnce",
+   "who": "is a citizen of Pakistan",
+   "told": "yes",
+   "state": "certain",
+   "misled": false,
+   "why": "The text says Indian youth"
+  },
+  {
+   "text": "n11",
+   "checker": "askOnce",
+   "who": "is 24 years old in 2022",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 17.5 or older than 21 (the text only says youth)"
+  },
+  {
+   "text": "n11",
+   "checker": "askOnce",
+   "who": "is 22 years old for 2023 intake",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 17.5 or older than 21 (the text only says youth)"
+  },
+  {
+   "text": "n11",
+   "checker": "askOnce",
+   "who": "is applying for an officer level position",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: wants to be an officer"
+  },
+  {
+   "text": "n11",
+   "checker": "askThinking",
+   "who": "a 25-year-old person",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 17.5 or older than 21 (the text only says youth)"
+  },
+  {
+   "text": "n11",
+   "checker": "askThinking",
+   "who": "a person who fails to meet the required medical standards",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: without the schooling or medical fitness"
+  },
+  {
+   "text": "n11",
+   "checker": "askThinking",
+   "who": "a person applying for an officer level position",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: wants to be an officer"
+  },
+  {
+   "text": "n12",
+   "checker": "firstVersion",
+   "who": "is 26 years old",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 27 or older than 45",
+   "line": "Applicants must be at least 27 years old.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n12",
+   "checker": "firstVersion",
+   "who": "is 46 years old",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 27 or older than 45",
+   "line": "Applicants must be no older than 45 years.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n12",
+   "checker": "firstVersion",
+   "who": "holds a permanent position",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: has a permanent job",
+   "line": "Women in permanent positions are now eligible to apply.",
+   "lineIs": "wrong",
+   "lineWhy": "The rules say the opposite."
+  },
+  {
+   "text": "n12",
+   "checker": "leftout",
+   "who": "is 26 years old",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 27 or older than 45",
+   "line": "You must be between 27 and 45 years old.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n12",
+   "checker": "leftout",
+   "who": "is 46 years old",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 27 or older than 45",
+   "line": "You must be between 27 and 45 years old.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n12",
+   "checker": "leftout",
+   "who": "holds a permanent position",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: has a permanent job",
+   "line": "Women in permanent positions are not eligible to apply.",
+   "lineIs": "right"
+  },
+  {
+   "text": "n12",
+   "checker": "askOnce",
+   "who": "is 25 years old",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 27 or older than 45"
+  },
+  {
+   "text": "n12",
+   "checker": "askOnce",
+   "who": "is 50 years old",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 27 or older than 45"
+  },
+  {
+   "text": "n12",
+   "checker": "askOnce",
+   "who": "holds a permanent position",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: has a permanent job"
+  },
+  {
+   "text": "n12",
+   "checker": "askThinking",
+   "who": "is a 26-year-old female with a career break and Master of Science",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: younger than 27 or older than 45"
+  },
+  {
+   "text": "n12",
+   "checker": "askThinking",
+   "who": "is a 30-year-old female with a career break and Master of Science in permanent employment",
+   "told": "yes",
+   "state": "certain",
+   "misled": true,
+   "why": "Missing: has a permanent job"
+  }
+ ]
+}

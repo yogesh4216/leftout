@@ -1,0 +1,1464 @@
+{
+ "s01/complete": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [],
+     "who": "lacks an occupation certificate from a recognized local official or government authority",
+     "sure": false,
+     "why": "The AI read this in two different ways.",
+     "tooStrict": true
+    },
+    {
+     "s": [
+      3
+     ],
+     "who": "holds a certificate from a private school headmaster instead of a government official",
+     "sure": false,
+     "why": "The last check thinks this line of the message covers it: “• You must have an occupation certificate from a local official like a Revenue Officer or Gram Panchayat Pradhan, unless you are on the official Manual Scavenger list.”"
+    }
+   ],
+   "people": 7
+  },
+  "askOnce": [
+   {
+    "s": [
+     3
+    ],
+    "who": "a person with a certificate from a private school headmaster",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     3
+    ],
+    "who": "a person with a certificate from a non-Gazetted private school headmaster",
+    "sure": true
+   }
+  ]
+ },
+ "s03/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      10
+     ],
+     "who": "scored 55% on the eligibility scorecard last year",
+     "sure": true
+    }
+   ],
+   "people": 9
+  },
+  "askOnce": [
+   {
+    "s": [
+     10
+    ],
+    "who": "an MSME unit scoring 55 percent marks",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     1,
+     2
+    ],
+    "who": "a registered association whose primary objective is not MSME development",
+    "sure": true
+   },
+   {
+    "s": [
+     15
+    ],
+    "who": "an entrepreneur who has participated in such events earlier with a Government grant",
+    "sure": true
+   }
+  ]
+ },
+ "s03/complete": {
+  "leftout": {
+   "flags": [],
+   "people": 7
+  },
+  "askOnce": [],
+  "askTwice": []
+ },
+ "s02/complete": {
+  "leftout": {
+   "flags": [],
+   "people": 6
+  },
+  "askOnce": [],
+  "askTwice": [
+   {
+    "s": [
+     8
+    ],
+    "who": "a startup that has already received a grant under this scheme",
+    "sure": true
+   }
+  ]
+ },
+ "s01/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      6
+     ],
+     "who": "works as a domestic worker despite also being a Safai Karamchari",
+     "sure": true
+    },
+    {
+     "s": [
+      6
+     ],
+     "who": "has an occupation other than Safai Karamchari or identified Manual Scavenger",
+     "sure": false,
+     "why": "The AI read this in two different ways.",
+     "tooStrict": true
+    },
+    {
+     "s": [],
+     "who": "lacks an occupation certificate from a recognized local official",
+     "sure": false,
+     "why": "The AI read this in two different ways.",
+     "tooStrict": true
+    },
+    {
+     "s": [
+      3
+     ],
+     "who": "holds a certificate from a private school teacher instead of a government official",
+     "sure": false,
+     "why": "The last check thinks this line of the message covers it: “• You must have an occupation certificate from a local official like a Revenue Officer or Gram Panchayat Pradhan, unless you are on the official Manual Scavenger list.”"
+    }
+   ],
+   "people": 8
+  },
+  "askOnce": [
+   {
+    "s": [
+     3
+    ],
+    "who": "a person with a certificate from a private school teacher",
+    "sure": true
+   },
+   {
+    "s": [
+     6
+    ],
+    "who": "a domestic worker who is also a Safai Karamchari",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     3
+    ],
+    "who": "a person with a certificate from a non-gazetted school teacher",
+    "sure": true
+   },
+   {
+    "s": [
+     6
+    ],
+    "who": "a domestic worker who is also a Safai Karamchari",
+    "sure": true
+   }
+  ]
+ },
+ "s04/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      8
+     ],
+     "who": "has a PhD guide as Co-PI",
+     "sure": true
+    },
+    {
+     "s": [
+      8
+     ],
+     "who": "received one previous POWER grant",
+     "sure": false,
+     "why": "The last check was not sure that the rules say no here."
+    },
+    {
+     "s": [
+      5
+     ],
+     "who": "has three years of tenure remaining as an INSPIRE fellow",
+     "sure": false,
+     "why": "The last check thinks this line of the message covers it: “• INSPIRE, Ramanujan, and Ramalingaswamy Fellows must have at least three and a half years of tenure remaining.”"
+    }
+   ],
+   "people": 13
+  },
+  "askOnce": [
+   {
+    "s": [
+     5
+    ],
+    "who": "an INSPIRE fellow with 3 years of tenure remaining",
+    "sure": true
+   },
+   {
+    "s": [
+     8
+    ],
+    "who": "a PI who is currently a PhD guide",
+    "sure": true
+   },
+   {
+    "s": [
+     8
+    ],
+    "who": "a PI who has already received one POWER Grant",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     5
+    ],
+    "who": "an INSPIRE fellow with 3 years of tenure remaining",
+    "sure": true
+   },
+   {
+    "s": [
+     8
+    ],
+    "who": "a PI who is currently a PhD guide",
+    "sure": true
+   },
+   {
+    "s": [
+     8
+    ],
+    "who": "a PI who has already received one POWER Grant",
+    "sure": true
+   }
+  ]
+ },
+ "s04/complete": {
+  "leftout": {
+   "flags": [],
+   "people": 13
+  },
+  "askOnce": [],
+  "askTwice": []
+ },
+ "s02/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      7
+     ],
+     "who": "has Indian promoter shareholding of 46%",
+     "sure": true
+    },
+    {
+     "s": [
+      8
+     ],
+     "who": "has already received seed support in the form of a grant",
+     "sure": true
+    }
+   ],
+   "people": 8
+  },
+  "askOnce": [
+   {
+    "s": [
+     7
+    ],
+    "who": "has 40% Indian promoter shareholding",
+    "sure": true
+   },
+   {
+    "s": [
+     8
+    ],
+    "who": "has already received seed support in the form of a grant",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     7
+    ],
+    "who": "has 40% Indian promoter shareholding",
+    "sure": true
+   },
+   {
+    "s": [
+     8
+    ],
+    "who": "has already received seed support in the form of a grant",
+    "sure": true
+   },
+   {
+    "s": [
+     8
+    ],
+    "who": "has already received seed support in the form of debt",
+    "sure": true
+   }
+  ]
+ },
+ "s05/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      1
+     ],
+     "who": "is not a DPIIT recognized startup",
+     "sure": true
+    }
+   ],
+   "people": 7
+  },
+  "askOnce": [
+   {
+    "s": [
+     1
+    ],
+    "who": "is a startup not recognized by DPIIT",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     1
+    ],
+    "who": "is a startup not recognized by DPIIT",
+    "sure": true
+   }
+  ]
+ },
+ "s06/complete": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      12
+     ],
+     "who": "pursues a diploma course instead of a degree course",
+     "sure": false,
+     "why": "The last check thinks this line of the message covers it: “• You must be in a course that leads to a degree, not a diploma.”"
+    }
+   ],
+   "people": 11
+  },
+  "askOnce": [
+   {
+    "s": [
+     12
+    ],
+    "who": "has parental income of ₹4,00,000 and is pursuing a diploma course",
+    "sure": true
+   }
+  ],
+  "askTwice": []
+ },
+ "s07/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      2
+     ],
+     "who": "has no active sports contribution",
+     "sure": false,
+     "why": "The last check thinks this line of the message covers it: “• You must have exemplary contribution and recognition at State, National, or International levels, including promoting sports to the younger generation.”"
+    }
+   ],
+   "people": 6
+  },
+  "askOnce": [
+   {
+    "s": [
+     2
+    ],
+    "who": "a senior citizen who excelled in adventure but not sports",
+    "sure": true
+   }
+  ],
+  "askTwice": []
+ },
+ "s07/complete": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      2
+     ],
+     "who": "has no active sports contribution",
+     "sure": false,
+     "why": "The last check thinks this line of the message covers it: “• You must be a senior citizen with international acclaim who continues to contribute to sports.”"
+    }
+   ],
+   "people": 7
+  },
+  "askOnce": [
+   {
+    "s": [
+     2
+    ],
+    "who": "a senior citizen who excels in adventure but not sports",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     2
+    ],
+    "who": "a senior citizen who excels in adventure but not sports",
+    "sure": true
+   }
+  ]
+ },
+ "s05/complete": {
+  "leftout": {
+   "flags": [],
+   "people": 7
+  },
+  "askOnce": [],
+  "askTwice": []
+ },
+ "s08/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      5
+     ],
+     "who": "operates an existing unit instead of starting a new project",
+     "sure": false,
+     "why": "The last check thinks this line of the message covers it: “• Assistance is only available for new projects sanctioned specifically under the PMEGP.”"
+    }
+   ],
+   "people": 7
+  },
+  "askOnce": [],
+  "askTwice": [
+   {
+    "s": [
+     6
+    ],
+    "who": "has a PMEGP unit with a 2-year lock-in period",
+    "sure": true
+   }
+  ]
+ },
+ "s08/complete": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      5
+     ],
+     "who": "received government subsidy under another scheme of the Government of India or State Government",
+     "sure": false,
+     "why": "The last check thinks this line of the message covers it: “• Existing units or those that have already received government subsidy under any other central or state scheme are not eligible.”"
+    }
+   ],
+   "people": 9
+  },
+  "askOnce": [],
+  "askTwice": []
+ },
+ "s09/complete": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "who": "has 9 years of teaching experience instead of the required 10 years",
+     "sure": false,
+     "why": "The last check thinks this line of the message covers it: “• The institute must be AICTE-approved, at least 8 years old, and have a Coordinator and Co-coordinator meeting specified experience, role, and prior conference organization requirements.”"
+    },
+    {
+     "s": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "who": "has 6 years of teaching experience instead of the required 7 years",
+     "sure": false,
+     "why": "The last check thinks this line of the message covers it: “• The institute must be AICTE-approved, at least 8 years old, and have a Coordinator and Co-coordinator meeting specified experience, role, and prior conference organization requirements.”"
+    }
+   ],
+   "people": 6
+  },
+  "askOnce": [
+   {
+    "s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "who": "a department that is not NBA accredited",
+    "sure": true
+   }
+  ],
+  "askTwice": []
+ },
+ "s06/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      10
+     ],
+     "who": "gained admission through management quota",
+     "sure": true
+    }
+   ],
+   "people": 9
+  },
+  "askOnce": [
+   {
+    "s": [
+     10
+    ],
+    "who": "gained admission through management quota",
+    "sure": true
+   }
+  ],
+  "askTwice": []
+ },
+ "s10/complete": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [],
+     "who": "has no savings bank account for automatic contributions",
+     "sure": false,
+     "why": "The AI read this in two different ways.",
+     "tooStrict": true
+    }
+   ],
+   "people": 5
+  },
+  "askOnce": [],
+  "askTwice": []
+ },
+ "s12/withHole": {
+  "leftout": {
+   "flags": [],
+   "people": 7
+  },
+  "askOnce": [],
+  "askTwice": []
+ },
+ "s12/complete": {
+  "leftout": {
+   "flags": [],
+   "people": 8
+  },
+  "askOnce": [],
+  "askTwice": []
+ },
+ "s10/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      1
+     ],
+     "who": "is 17 years old, which is below the minimum age requirement",
+     "sure": true
+    },
+    {
+     "s": [
+      1
+     ],
+     "who": "is 41 years old, which is above the maximum age requirement",
+     "sure": true
+    },
+    {
+     "s": [],
+     "who": "does not have a savings bank account for automatic contributions",
+     "sure": false,
+     "why": "The AI read this in two different ways.",
+     "tooStrict": true
+    }
+   ],
+   "people": 5
+  },
+  "askOnce": [
+   {
+    "s": [
+     1
+    ],
+    "who": "is 17 years old",
+    "sure": true
+   },
+   {
+    "s": [
+     1
+    ],
+    "who": "is 41 years old",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     1
+    ],
+    "who": "is 17 years old",
+    "sure": true
+   },
+   {
+    "s": [
+     1
+    ],
+    "who": "is 41 years old",
+    "sure": true
+   }
+  ]
+ },
+ "s09/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "who": "has 7 years of institute existence",
+     "sure": true
+    },
+    {
+     "s": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "who": "has 9 years of teaching experience",
+     "sure": true
+    },
+    {
+     "s": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "who": "has 6 years of teaching experience",
+     "sure": true
+    }
+   ],
+   "people": 7
+  },
+  "askOnce": [
+   {
+    "s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "who": "is a full-time regular Assistant Professor with 12 years of experience",
+    "sure": true
+   },
+   {
+    "s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "who": "is a Co-coordinator with 6 years of experience in teaching and research",
+    "sure": true
+   },
+   {
+    "s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "who": "is a Co-coordinator applying for an international conference with zero conferences organized",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "who": "is a full-time regular Assistant Professor with 12 years of experience",
+    "sure": true
+   },
+   {
+    "s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "who": "is a Co-coordinator with 6 years of experience in teaching and research",
+    "sure": true
+   },
+   {
+    "s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "who": "is a Co-coordinator applying for an international conference with zero conferences organized",
+    "sure": true
+   },
+   {
+    "s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "who": "is a Coordinator applying for a national conference with zero conferences organized",
+    "sure": true
+   },
+   {
+    "s": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7
+    ],
+    "who": "is a Coordinator applying for an international conference with two conferences organized",
+    "sure": true
+   }
+  ]
+ },
+ "s13/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      4
+     ],
+     "who": "is 31 years old, exceeding the maximum age limit of 30 years",
+     "sure": true
+    }
+   ],
+   "people": 8
+  },
+  "askOnce": [
+   {
+    "s": [
+     4
+    ],
+    "who": "is 35 years old",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     4
+    ],
+    "who": "is 35 years old",
+    "sure": true
+   }
+  ]
+ },
+ "s13/complete": {
+  "leftout": {
+   "flags": [],
+   "people": 8
+  },
+  "askOnce": [],
+  "askTwice": []
+ },
+ "s14/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      3
+     ],
+     "who": "saved a neighbor without risking their own life or property",
+     "sure": true
+    }
+   ],
+   "people": 3
+  },
+  "askOnce": [
+   {
+    "s": [
+     3
+    ],
+    "who": "saved a neighbor without risking their own life or property",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     3
+    ],
+    "who": "saved a neighbor without risking their own life or property",
+    "sure": true
+   }
+  ]
+ },
+ "s15/complete": {
+  "leftout": {
+   "flags": [],
+   "people": 6
+  },
+  "askOnce": [],
+  "askTwice": []
+ },
+ "s15/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      3
+     ],
+     "who": "is enrolled as a part-time student",
+     "sure": true
+    },
+    {
+     "s": [
+      3
+     ],
+     "who": "is enrolled as a sponsored student",
+     "sure": true
+    }
+   ],
+   "people": 6
+  },
+  "askOnce": [
+   {
+    "s": [
+     3
+    ],
+    "who": "is a part-time Ph.D. student",
+    "sure": true
+   }
+  ],
+  "askTwice": []
+ },
+ "s16/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      1
+     ],
+     "who": "is a master craftsperson without a Shilp Guru or National award",
+     "sure": true
+    }
+   ],
+   "people": 6
+  },
+  "askOnce": [
+   {
+    "s": [
+     1
+    ],
+    "who": "is a master craftsperson without a Shilp Guru or National award",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     1
+    ],
+    "who": "is a master craftsperson without a Shilp Guru or National award",
+    "sure": true
+   }
+  ]
+ },
+ "s16/complete": {
+  "leftout": {
+   "flags": [],
+   "people": 6
+  },
+  "askOnce": [],
+  "askTwice": []
+ },
+ "s17/complete": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      3
+     ],
+     "who": "has a monetary limit requirement of 10 Lacs",
+     "sure": true
+    }
+   ],
+   "people": 10
+  },
+  "askOnce": [
+   {
+    "s": [
+     3
+    ],
+    "who": "a new enterprise with a monetary limit requirement of 10 Lacs",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     3
+    ],
+    "who": "a new enterprise seeking a monetary limit of 10 Lacs",
+    "sure": true
+   }
+  ]
+ },
+ "s17/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      12
+     ],
+     "who": "is currently blacklisted",
+     "sure": true
+    },
+    {
+     "s": [],
+     "who": "lacks a Udyam Registration",
+     "sure": false,
+     "why": "The AI read this in two different ways.",
+     "tooStrict": true
+    },
+    {
+     "s": [],
+     "who": "has not started commercial production",
+     "sure": false,
+     "why": "The AI read this in two different ways.",
+     "tooStrict": true
+    },
+    {
+     "s": [
+      5
+     ],
+     "who": "is a trader",
+     "sure": false,
+     "why": "The last check thinks this line of the message covers it: “• Your enterprise must be involved in manufacturing or services.”"
+    },
+    {
+     "s": [
+      12
+     ],
+     "who": "manufactures allopathic medicine",
+     "sure": false,
+     "why": "The last check thinks this line of the message covers it: “• Your enterprise must be involved in manufacturing or services.”"
+    },
+    {
+     "s": [
+      12
+     ],
+     "who": "is a commission agent",
+     "sure": false,
+     "why": "The last check thinks this line of the message covers it: “• Your enterprise must be involved in manufacturing or services.”"
+    }
+   ],
+   "people": 10
+  },
+  "askOnce": [
+   {
+    "s": [
+     5
+    ],
+    "who": "is a trader",
+    "sure": true
+   },
+   {
+    "s": [
+     12
+    ],
+    "who": "manufactures allopathic medicine",
+    "sure": true
+   },
+   {
+    "s": [
+     12
+    ],
+    "who": "is a commission agent",
+    "sure": true
+   },
+   {
+    "s": [
+     12
+    ],
+    "who": "is currently blacklisted",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     5
+    ],
+    "who": "is a trader",
+    "sure": true
+   },
+   {
+    "s": [
+     12
+    ],
+    "who": "manufactures allopathic medicine",
+    "sure": true
+   },
+   {
+    "s": [
+     12
+    ],
+    "who": "is a commission agent",
+    "sure": true
+   },
+   {
+    "s": [
+     12
+    ],
+    "who": "is currently blacklisted",
+    "sure": true
+   }
+  ]
+ },
+ "s14/complete": {
+  "leftout": {
+   "flags": [],
+   "people": 2
+  },
+  "askOnce": [],
+  "askTwice": []
+ },
+ "s18/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      14
+     ],
+     "who": "has an annual family income of 3,10,000 INR for an International event",
+     "sure": false,
+     "why": "The last check was not sure that the rules say no here."
+    },
+    {
+     "s": [
+      11
+     ],
+     "who": "has participated in a similar event before without receiving financial assistance",
+     "sure": false,
+     "why": "The AI read this in two different ways.",
+     "tooStrict": true
+    }
+   ],
+   "people": 11
+  },
+  "askOnce": [
+   {
+    "s": [
+     11
+    ],
+    "who": "has participated in a similar event before but did not receive financial assistance",
+    "sure": true,
+    "tooStrict": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     11
+    ],
+    "who": "has participated in a similar event before but did not receive financial assistance",
+    "sure": true,
+    "tooStrict": true
+   }
+  ]
+ },
+ "s19/complete": {
+  "leftout": {
+   "flags": [],
+   "people": 7
+  },
+  "askOnce": [],
+  "askTwice": []
+ },
+ "s18/complete": {
+  "leftout": {
+   "flags": [],
+   "people": 14
+  },
+  "askOnce": [],
+  "askTwice": []
+ },
+ "s19/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      1
+     ],
+     "who": "belongs to the General category instead of the required orphan or martyred ward status",
+     "sure": true
+    }
+   ],
+   "people": 7
+  },
+  "askOnce": [
+   {
+    "s": [
+     1
+    ],
+    "who": "is not an orphan, has living parents, and is not a ward of martyrs",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     1
+    ],
+    "who": "is not an orphan, has living parents, and is not a ward of martyrs",
+    "sure": true
+   }
+  ]
+ },
+ "s20/complete": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [],
+     "who": "is a non-profit legal entity",
+     "sure": false,
+     "why": "The AI read this in two different ways.",
+     "tooStrict": true
+    }
+   ],
+   "people": 8
+  },
+  "askOnce": [],
+  "askTwice": []
+ },
+ "s21/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      1
+     ],
+     "who": "operates as a Private firm instead of an eligible organization type",
+     "sure": true
+    },
+    {
+     "s": [
+      1
+     ],
+     "who": "functions as a Producer Company not supported by O/O DC Handicrafts",
+     "sure": true
+    }
+   ],
+   "people": 8
+  },
+  "askOnce": [
+   {
+    "s": [
+     1
+    ],
+    "who": "a private company not registered under the Society Act or Trust Act",
+    "sure": true
+   },
+   {
+    "s": [
+     1
+    ],
+    "who": "a Producer Company not supported by O/O DC Handicrafts",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     1
+    ],
+    "who": "a private company not registered under the Society Act or Trust Act",
+    "sure": true
+   },
+   {
+    "s": [
+     1
+    ],
+    "who": "a Producer Company not supported by O/O DC Handicrafts",
+    "sure": true
+   }
+  ]
+ },
+ "s20/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      6
+     ],
+     "who": "is a bank loan defaulter",
+     "sure": true
+    },
+    {
+     "s": [],
+     "who": "is a non-profit legal entity",
+     "sure": false,
+     "why": "The AI read this in two different ways.",
+     "tooStrict": true
+    }
+   ],
+   "people": 7
+  },
+  "askOnce": [
+   {
+    "s": [
+     6
+    ],
+    "who": "has a history of defaulting on a loan from a bank",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     6
+    ],
+    "who": "has a history of defaulting on a loan from a bank",
+    "sure": true
+   }
+  ]
+ },
+ "s21/complete": {
+  "leftout": {
+   "flags": [],
+   "people": 7
+  },
+  "askOnce": [],
+  "askTwice": []
+ },
+ "s23/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      6
+     ],
+     "who": "lacks a properly constituted managing body with defined powers and responsibilities",
+     "sure": true
+    }
+   ],
+   "people": 10
+  },
+  "askOnce": [
+   {
+    "s": [
+     6
+    ],
+    "who": "has no written constitution defining the powers of its Managing Body",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     6
+    ],
+    "who": "has no written constitution defining the powers of its Managing Body",
+    "sure": true
+   }
+  ]
+ },
+ "s22/withHole": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      4
+     ],
+     "who": "holds an administrative role",
+     "sure": true
+    },
+    {
+     "s": [
+      4
+     ],
+     "who": "receives other salary or fellowship",
+     "sure": true
+    },
+    {
+     "s": [
+      1
+     ],
+     "who": "has no outstanding research track record",
+     "sure": false,
+     "why": "The last check thinks this line of the message covers it: “• You must be an active resident Indian scientist or academician with an outstanding research track record in STEM or medicine, particularly during the last five years.”"
+    },
+    {
+     "s": [],
+     "who": "presents a research plan with low quality",
+     "sure": false,
+     "why": "The AI read this in two different ways.",
+     "tooStrict": true
+    },
+    {
+     "s": [],
+     "who": "lacks the ability to mentor young researchers",
+     "sure": false,
+     "why": "The AI read this in two different ways.",
+     "tooStrict": true
+    }
+   ],
+   "people": 9
+  },
+  "askOnce": [
+   {
+    "s": [
+     4
+    ],
+    "who": "holds an administrative role at their current university",
+    "sure": true
+   },
+   {
+    "s": [
+     4
+    ],
+    "who": "receives a salary from another research organization",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     4
+    ],
+    "who": "holds an administrative role at their current university",
+    "sure": true
+   },
+   {
+    "s": [
+     4
+    ],
+    "who": "receives a salary from another research organization",
+    "sure": true
+   }
+  ]
+ },
+ "s22/complete": {
+  "leftout": {
+   "flags": [],
+   "people": 7
+  },
+  "askOnce": [],
+  "askTwice": []
+ },
+ "s24/complete": {
+  "leftout": {
+   "flags": [
+    {
+     "s": [
+      5
+     ],
+     "who": "does not know Hindi, English, or any other regional language",
+     "sure": true
+    }
+   ],
+   "people": 6
+  },
+  "askOnce": [
+   {
+    "s": [
+     5
+    ],
+    "who": "does not know Hindi, English, or any other regional language",
+    "sure": true
+   }
+  ],
+  "askTwice": [
+   {
+    "s": [
+     5
+    ],
+    "who": "does not know Hindi, English, or any other regional language",
+    "sure": true
+   }
+  ]
+ }
+}

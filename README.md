@@ -58,42 +58,65 @@ flowchart LR
 1. **One AI reading turns both texts into small tests**, such as “attendance below 75% → can not get it”.
 2. **Plain code makes up people and tests them.** It starts with someone who fits both texts and changes one thing at a time: 70% attendance, then a third brother, then a different class. Whoever gets two different answers is a person the message would mislead. There is no AI in this step.
 3. **A second, separate AI reading** is simply asked who would be misled. It runs at the same time and does not see the first one.
-4. **A last AI check looks at everyone they found**, without being told who found them or why. If it does not agree, the page does not call the answer wrong. It says “Check this one yourself” and shows the line that caused the doubt.
+4. **A last AI check looks at everyone they found**, without being told who found them or why. For each person it names the sentence in the rules that stops them, and the line in the message that tells them so. If both texts agree after all, the person moves to a closed list. If the check can not settle it, the page says “Check this one yourself” and shows why.
 
 Two more things keep the AI honest:
 
 - It can only point at sentence numbers. The page takes the quote from the official text itself, so a quote can not be invented.
 - Sentences that no reading used are listed on the page, so you can see what was passed over.
 
-LeftOut also finds the opposite mistake: people who are told no when the rules say yes.
+LeftOut also finds the opposite mistake: people who are told no when the rules say yes. Then it corrects the line instead of adding one. And if the rules seem to be for someone else, such as the bank that gives the loan, it first asks: “Are these the right rules?”
 
-![Two cards: a certain wrong answer with a line to add, and one that says “Check this one yourself”](docs/images/3-check-this-one-yourself.png)
+![Two cards: a wrong age limit with the corrected line, and one that says “Check this one yourself”](docs/images/3-check-this-one-yourself.png)
 
 ## How well does it work?
 
-We took one rule out of a good message and looked at who notices. The test used 21 schemes that were never looked at while LeftOut was being built. All three rows use the same AI, Gemini 3.1 Flash-Lite.
+We tested it twice, against the simplest method: asking the same AI, Gemini 3.1 Flash-Lite, who would be misled.
 
-| 21 schemes, 42 messages | Missing rule found | False alarms |
-| --- | --- | --- |
-| **LeftOut** | **18 of 21** | **2** |
-| The AI, simply asked who would be misled | 16 of 21 | 11 |
-| The AI, asked and then told to check itself | 15 of 21 | 9 |
+### Test 1: take one rule out of a good message, and see who notices
 
-Please read this with care:
+| 21 schemes, 42 messages | Missing rule found | False alarms | “Check this one yourself” for nothing |
+| --- | --- | --- | --- |
+| **LeftOut now** | **17 of 21** | **2** | **3** |
+| LeftOut, first version | 18 of 21 | 2 | 24 |
+| The AI, simply asked who would be misled | 16 of 21 | 11 | – |
+| The AI, asked and then told to check itself | 15 of 21 | 9 | – |
 
-- LeftOut also said “check this one yourself” 28 times, on 16 of the 42 messages. 4 of those were about the missing rule. 24 times nothing was wrong. That is the price of its few false alarms, and a person has to read those notes.
-- The test is small. Two rules more or less can be luck. The difference in false alarms is clearer.
-- The three rules LeftOut missed: only for Indian people and organisations, a three-year lock-in before an upgrade, and registration under a state law.
-- 30 schemes were drawn by lot. The AI’s free daily limit stopped the work twice: 28 schemes got their messages, and the first 21 of those were tested. Nothing was left out by choice.
-- A program decided whether the missing rule was found. Whether any other answer was a false alarm was judged by Claude Code, the AI coding assistant that also wrote the code, and not by an expert. Every judgement is in [`bench/labels.json`](bench/labels.json) with its reason.
+The first version had never seen these 21 schemes. Its numbers are the ones in the video. Later we used the same schemes to improve the last check, so they are not new to the version of today.
+
+The four rules it misses now: only for Indian people and organisations, a three-year lock-in before an upgrade, registration under a state law, and nothing for students who already have a sponsor.
+
+### Test 2: the introductions of 12 official schemes, drawn by lot
+
+| 12 texts | Misled people found | False alarms | Suggested lines that were wrong |
+| --- | --- | --- | --- |
+| **LeftOut now** | **45** | **12** | **3 of 46** |
+| LeftOut, first version | 42 | 20 | 11 of 46 |
+| The AI, simply asked who would be misled | 41 | 13 | – |
+| The AI, asked and allowed to think first | 40 | 8 | – |
+
+For LeftOut, the people it only wants you to check are counted here too: 4 of the 45 and 2 of the 12.
+
+The worst mistake of the first version was in the lines it wanted to add. 11 of 46 were wrong, and 7 of those said the opposite of the rules, such as “Women in permanent positions are now eligible to apply.” In the new version, the last check first has to name the sentence in the rules, and it may think before it writes a line. This was finished before we looked at these 12 texts.
+
+3 lines are still wrong, all for the same reason: the rules let several groups in, and the line sounds as if there were only one. So read a line before you add it.
+
+### Please read this with care
+
+- Both tests are small. A rule more or less can be luck.
+- At finding people, LeftOut is about as good as simply asking the AI. In test 1 it raised far fewer false alarms than the simple question. In test 2 the difference was small, and the AI that may think first raised the fewest. What LeftOut always adds is the proof from the rules and a line for the message.
+- In test 2, long introductions were cut after about 110 words, at the end of a sentence. What is missing there may stand further down on the page.
+- Test 2 showed two mistakes in our own code: it could take two people for one, and it read a list inside a line as one sentence. We repaired both and counted again. Before the repair, the new version found 40 people, with 11 false alarms.
+- For test 1, 30 schemes were drawn by lot. The AI’s free daily limit stopped the work twice: 28 schemes got their messages, and the first 21 of those were tested. Nothing was left out by choice.
+- In test 1, a program decided whether the missing rule was found. Everything else was judged by Claude Code, the AI coding assistant that also wrote the code, and not by an expert. Every judgement has its reason, in [`bench/labels.json`](bench/labels.json) and [`bench/results/introductions.json`](bench/results/introductions.json).
+
+`npm run bench:score` counts both tables again from these files. To repeat test 1 with your own key, run `npm run bench` first.
 
 The “12 of 16” above is from before LeftOut was built. The 16 schemes were drawn by lot from those whose rules have exceptions. All 16 messages are in [`bench/first-look.json`](bench/first-look.json), with one misled person for each. LeftOut was later tuned on these schemes, so they are not part of the table.
 
-To repeat the test with your own key: `npm run bench`, then `npm run bench:score`.
-
 ## What it can not do
 
-- It can miss a rule or misread one. It helps the person who writes the message. It does not decide who gets anything.
+- It can miss a rule or misread one, and a line it suggests can be wrong. It helps the person who writes the message. It does not decide who gets anything.
 - It was only tested on Indian public schemes, in English. Other languages are untested.
 - It reads text, not PDFs or pictures.
 - If the official text is old or incomplete, so is the answer. The saved rules are from about 2024. The page says so and links to the official page of each scheme.
@@ -124,12 +147,12 @@ No framework and no dependencies to run it.
 | `public/schemes.json` | The saved rules of 523 schemes. `scripts/build-schemes.js` makes it |
 | `public/examples.js` | The three saved examples |
 | `api/read.js`, `server/` | Sends the three questions to Gemini, with a limit per visitor |
-| `bench/` | The accuracy test: schemes, messages, results and every judgement |
+| `bench/` | The two accuracy tests: schemes, messages, results and every judgement |
 
 ```bash
-npm test                                         # 83 tests, no AI needed
+npm test                                         # 100 tests, no AI needed
 npm install && npx playwright install chromium   # only for the next one
-npm run test:browser                             # 21 tests that click through the page
+npm run test:browser                             # 25 tests that click through the page
 ```
 
 ## Sources
