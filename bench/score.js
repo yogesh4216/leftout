@@ -80,7 +80,7 @@ const { people } = await load('results/introductions.json');
 const expected = texts.flatMap(({ id, expected: rules }) => rules.map((rule) => `${id} Missing: ${rule}`));
 const READERS = {
   leftout: 'LeftOut',
-  firstVersion: 'LeftOut, first version',
+  inTheVideo: 'LeftOut in the video',
   askOnce: 'AI, simply asked',
   askThinking: 'AI, asked and allowed to think first',
 };

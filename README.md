@@ -78,11 +78,11 @@ We tested it twice, against the simplest method: asking the same AI, Gemini 3.1 
 | 21 schemes, 42 messages | Missing rule found | False alarms | “Check this one yourself” for nothing |
 | --- | --- | --- | --- |
 | **LeftOut now** | **17 of 21** | **2** | **3** |
-| LeftOut, first version | 18 of 21 | 2 | 24 |
+| LeftOut in the video | 18 of 21 | 2 | 24 |
 | The AI, simply asked who would be misled | 16 of 21 | 11 | – |
 | The AI, asked and then told to check itself | 15 of 21 | 9 | – |
 
-The first version had never seen these 21 schemes. Its numbers are the ones in the video. Later we used the same schemes to improve the last check, so they are not new to the version of today.
+The video shows the version before this one. It had never seen these 21 schemes. Later we used the same schemes to improve the last check, so they are not new to the version of today.
 
 The four rules it misses now: only for Indian people and organisations, a three-year lock-in before an upgrade, registration under a state law, and nothing for students who already have a sponsor.
 
@@ -91,13 +91,13 @@ The four rules it misses now: only for Indian people and organisations, a three-
 | 12 texts | Misled people found | False alarms | Suggested lines that were wrong |
 | --- | --- | --- | --- |
 | **LeftOut now** | **45** | **12** | **3 of 46** |
-| LeftOut, first version | 42 | 20 | 11 of 46 |
+| LeftOut in the video | 42 | 20 | 11 of 46 |
 | The AI, simply asked who would be misled | 41 | 13 | – |
 | The AI, asked and allowed to think first | 40 | 8 | – |
 
 For LeftOut, the people it only wants you to check are counted here too: 4 of the 45 and 2 of the 12.
 
-The worst mistake of the first version was in the lines it wanted to add. 11 of 46 were wrong, and 7 of those said the opposite of the rules, such as “Women in permanent positions are now eligible to apply.” In the new version, the last check first has to name the sentence in the rules, and it may think before it writes a line. This was finished before we looked at these 12 texts.
+The worst mistake of the version in the video was in the lines it wanted to add. 11 of 46 were wrong, and 7 of those said the opposite of the rules, such as “Women in permanent positions are now eligible to apply.” In the new version, the last check first has to name the sentence in the rules, and it may think before it writes a line. This was finished before we looked at these 12 texts.
 
 3 lines are still wrong, all for the same reason: the rules let several groups in, and the line sounds as if there were only one. So read a line before you add it.
 
