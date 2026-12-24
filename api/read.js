@@ -1,5 +1,5 @@
 /**
- * GET  /api/read   who reads new text here: { reader: "Gemini" }, or null without a key
+ * GET  /api/read   who reads new text here: { reader: "Gemini", free: true }, or { reader: null } without a key
  * POST /api/read   one reading: { step: "rules" | "people" | "check", input } gives the AI's JSON answer
  *
  * The prompts are built here from the two texts, so this address cannot be used
@@ -7,7 +7,7 @@
  */
 import { LIMITS, PROMPTS } from '../public/reader.js';
 import { makeLimit } from '../server/limit.js';
-import { askModel, readerName } from '../server/model.js';
+import { allowedFrom, askModel, onFreePlan, readerName } from '../server/model.js';
 
 const allow = makeLimit({
   perVisitor: Number(process.env.READS_PER_VISITOR) || 36, // in ten minutes; one message uses three
@@ -28,12 +28,18 @@ function checkInput(step, input) {
   return peopleOk ? { official, message, people } : null;
 }
 
-export function GET() {
-  return Response.json({ reader: readerName() });
+/** Vercel says which country a visitor is in. On your own computer nobody does, and nobody needs to. */
+const countryOf = (request) => request.headers.get('x-vercel-ip-country');
+
+export function GET(request) {
+  const reader = readerName();
+  if (!reader) return Response.json({ reader });
+  if (!allowedFrom(countryOf(request))) return Response.json({ reader: null, reason: 'country' });
+  return Response.json({ reader, free: onFreePlan() });
 }
 
 export async function POST(request) {
-  if (!readerName()) return fail(503, 'no_reader');
+  if (!readerName() || !allowedFrom(countryOf(request))) return fail(503, 'no_reader');
   if (Number(request.headers.get('content-length')) > 200000) return fail(413, 'too_long');
   const body = await request.json().catch(() => null);
   if (!body || !Object.hasOwn(PROMPTS, body.step)) return fail(400, 'bad_request');

@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { after, before, beforeEach, describe, test } from 'node:test';
+import * as api from '../api/read.js';
 import { SAMPLE } from '../public/examples.js';
 import { makeLimit } from '../server/limit.js';
 import { askModel } from '../server/model.js';
@@ -72,10 +73,24 @@ describe('the page', () => {
 
 describe('reading', () => {
   test('says who reads, or that nobody can', async () => {
-    assert.deepEqual(await (await fetch(`${base}/api/read`)).json(), { reader: 'Gemini' });
+    assert.deepEqual(await (await fetch(`${base}/api/read`)).json(), { reader: 'Gemini', free: true });
     delete process.env.GEMINI_API_KEY;
     assert.deepEqual(await (await fetch(`${base}/api/read`)).json(), { reader: null });
     assert.equal((await post(rules())).status, 503);
+  });
+
+  test('the free plan of Google does not serve every country', async () => {
+    const from = (country, options) =>
+      new Request('http://localhost/api/read', { headers: { 'x-vercel-ip-country': country }, ...options });
+    const who = (country) => api.GET(from(country)).json();
+    const read = (country) => api.POST(from(country, { method: 'POST', body: JSON.stringify(rules()) }));
+    assert.deepEqual(await who('IN'), { reader: 'Gemini', free: true });
+    assert.deepEqual(await who('DE'), { reader: null, reason: 'country' });
+    assert.deepEqual([(await read('GB')).status, sent.length], [503, 0]);
+    assert.deepEqual([(await read('IN')).status, sent.length], [200, 1]);
+    process.env.GEMINI_PLAN = 'paid';
+    assert.deepEqual(await who('DE'), { reader: 'Gemini', free: false });
+    delete process.env.GEMINI_PLAN;
   });
 
   test('builds the prompt itself and returns the answer', async () => {

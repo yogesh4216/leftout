@@ -48,7 +48,7 @@ beforeEach(() => {
   answers = structuredClone(BUS);
 });
 
-async function open(url, { width = 720, setup } = {}) {
+async function open(url, { width = 720, setup, blank = false } = {}) {
   const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
   const page = await context.newPage();
   page.problems = [];
@@ -58,7 +58,7 @@ async function open(url, { width = 720, setup } = {}) {
   ); // only the one-file page asks
   if (setup) await page.addInitScript(setup);
   await page.goto(url);
-  await page.waitForFunction(() => document.querySelector('#headline').textContent);
+  if (!blank) await page.waitForFunction(() => document.querySelector('#headline').textContent);
   await page.evaluate(() => document.fonts.ready);
   return Object.assign(page, {
     headline: () => page.textContent('#headline'),
@@ -188,6 +188,16 @@ describe('your own message', () => {
     await page.locator('#message').pressSequentially(' x');
     assert.equal(await page.headline(), 'You changed the text');
     assert.match(await page.textContent('#hint'), /not available here/);
+    assert.equal(await page.locator('#not-here').isVisible(), false);
+  });
+
+  test('says why when the AI may not be used in this country', async () => {
+    const page = await open('about:blank', { blank: true });
+    await page.route('**/api/read', (route) => route.fulfill({ json: { reader: null, reason: 'country' } }));
+    await page.goto(site);
+    await page.waitForSelector('#not-here:visible');
+    assert.equal(await page.locator('#tabs button:visible').count(), 3);
+    assert.match(await page.headline(), /^3 of 14 people/);
   });
 });
 

@@ -509,12 +509,15 @@ async function findReader() {
   }
   if (!location.protocol.startsWith('http')) return null;
   const answer = await fetch('api/read');
-  const { reader: name } = answer.ok ? await answer.json() : {};
+  const { reader: name, free, reason } = answer.ok ? await answer.json() : {};
+  $('#not-here').hidden = reason !== 'country';
   if (!name) return null;
   return {
     name,
-    note: () => 'It usually takes a few seconds.',
-    privacy: ` Your text is sent to ${name}, so leave out anyone’s private details.`,
+    note: () => 'It usually takes a few seconds. Leave out private details.',
+    privacy:
+      ` Your text is sent to ${name}${free ? ', and Google may use it to improve its products' : ''}.` +
+      ' Leave out anyone’s private details.',
     async ask(step, input, signal) {
       const reply = await fetch('api/read', {
         method: 'POST',

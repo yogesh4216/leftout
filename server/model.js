@@ -19,6 +19,19 @@ const settings = () => ({
 /** The name to show on the page, or null when no key is set. */
 export const readerName = () => (settings().key ? settings().name : null);
 
+/** Google's free plan has two rules of its own: see allowedFrom() and the privacy line on the page. */
+export const onFreePlan = () => settings().url.includes('googleapis.com') && env.GEMINI_PLAN !== 'paid';
+
+/**
+ * The European Economic Area, Switzerland and the UK. An app may answer people there
+ * only on a paid plan: https://ai.google.dev/gemini-api/terms
+ */
+const PAID_PLAN_ONLY =
+  'AT BE BG CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LI LT LU LV MT NL NO PL PT RO SE SI SK'.split(
+    ' ',
+  );
+export const allowedFrom = (country) => !onFreePlan() || !PAID_PLAN_ONLY.includes(country);
+
 export class ModelError extends Error {
   constructor(code, detail = '') {
     super(detail ? `${code}: ${detail}` : code);

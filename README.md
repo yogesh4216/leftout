@@ -94,10 +94,12 @@ Your text is sent to Google’s Gemini and is not stored or logged by LeftOut. O
 ## Put it online
 
 1. Import this repository on [Vercel](https://vercel.com/new). Leave every setting as it is: `public/` is the page and `api/read.js` is the only function.
-2. Add an environment variable `GEMINI_API_KEY` with your key.
+2. Under “Environment Variables”, add `GEMINI_API_KEY` with your key. The key stays on the server.
 3. Deploy.
 
-Each visitor can check 12 messages in ten minutes. The settings in `.env.example` change this.
+Each visitor can check 12 messages in ten minutes. A free key without billing costs nothing: when its daily limit is used up, the page says that the AI is busy.
+
+Google’s free plan may not serve people in the European Economic Area, Switzerland and the UK ([terms](https://ai.google.dev/gemini-api/terms)). Visitors from there see the three examples, and a line that says why. With a paid plan, add `GEMINI_PLAN` with the value `paid`. All settings are in `.env.example`.
 
 ## The code
 
@@ -116,9 +118,9 @@ No framework and no dependencies to run it.
 | `bench/` | The accuracy test: schemes, messages, results and every judgement |
 
 ```bash
-npm test                                         # 80 tests, no AI needed
+npm test                                         # 81 tests, no AI needed
 npm install && npx playwright install chromium   # only for the next one
-npm run test:browser                             # 20 tests that click through the page
+npm run test:browser                             # 21 tests that click through the page
 ```
 
 ## Sources
