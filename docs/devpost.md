@@ -16,7 +16,7 @@ Finds the people your message would wrongly tell “you can apply”, before you
 
 > Put this part in your own words: why did you pick this problem? Judges like to read it from you. The lines below are only facts you can use.
 
-Rules for scholarships, loans and public schemes are long, so people share short messages about them. Today an AI often writes those messages. In a small test, Gemini Flash-Lite wrote 16 short messages about real Indian schemes that have exceptions. 12 of the 16 told someone “you can apply” when the rules say no. Those people spend a day and some money on papers, and are turned away.
+Rules for scholarships, loans and public schemes are long, so people share short messages about them. Today an AI often writes those messages. In a small test, Gemini Flash-Lite wrote 16 short messages about real Indian schemes that have exceptions. 12 of the 16 told someone “you can apply” when the rules say no. Those people can lose a day and some money on papers, only to be turned away.
 
 ### What it does
 
