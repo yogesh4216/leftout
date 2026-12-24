@@ -14,17 +14,9 @@ Made for [ForgeHacks December 2026](https://forgehacks-december-2026.devpost.com
 
 ## Try it
 
-You need [Node](https://nodejs.org) 22.9 or newer. There is nothing else to install.
+**Open [leftout-mu.vercel.app](https://leftout-mu.vercel.app).** The three saved examples are ready to look at.
 
-```bash
-git clone https://github.com/yogesh4216/leftout
-cd leftout
-npm start
-```
-
-Open http://localhost:3000. The three saved examples work right away.
-
-To check **your own message**, the page needs an AI. Get a [free Gemini key](https://aistudio.google.com/apikey), copy `.env.example` to `.env`, put the key in it, and start again. Then:
+To check a message of your own, press **Your own message**. Then:
 
 1. Type the name of the scheme and pick it from the list. LeftOut fills in the official rules.
 2. Paste the message you plan to send.
@@ -33,6 +25,20 @@ To check **your own message**, the page needs an AI. Get a [free Gemini key](htt
 ![Typing “kishan” finds four schemes, although the names are spelled “Kisan”](docs/images/5-find-a-scheme.png)
 
 The rules of 523 Indian central government schemes are saved in LeftOut. You can type a name the way you hear it: “pradhanmantri kishan yojna”, “PMKISAN” and “pm kisan” all find Pradhan Mantri Kisan Samman Nidhi. For any other scheme, such as one of a state, paste the rules yourself.
+
+The page uses a free AI plan. In most of Europe that plan allows only the three examples ([why](#put-it-online)).
+
+### On your own computer
+
+You need [Node](https://nodejs.org) 22.9 or newer. There is nothing else to install.
+
+```bash
+git clone https://github.com/yogesh4216/leftout
+cd leftout
+npm start
+```
+
+Open http://localhost:3000. To check your own message there, get a [free Gemini key](https://aistudio.google.com/apikey), copy `.env.example` to `.env`, put the key in it, and start again.
 
 ## How it works
 

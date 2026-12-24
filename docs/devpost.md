@@ -70,9 +70,7 @@ The open copy of the scheme rules was damaged, too. “₹ 3,00,000” had becom
 
 ## Built with
 
-javascript, node.js, html5, css3, gemini, playwright, claude-code
-
-Add vercel if you put the page online there.
+javascript, node.js, html5, css3, gemini, vercel, playwright, claude-code
 
 ## Pictures
 
@@ -87,6 +85,6 @@ In `docs/images/`, already in the shape Devpost likes (3:2):
 
 ## Links to add
 
+- The live page: https://leftout-mu.vercel.app
 - The GitHub repository: https://github.com/yogesh4216/leftout
-- The live page, if you put it on Vercel
 - The video, public on YouTube or Vimeo, 3 minutes at most
