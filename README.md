@@ -14,9 +14,11 @@ Made for [ForgeHacks December 2026](https://forgehacks-december-2026.devpost.com
 
 ## Try it
 
-You need [Node](https://nodejs.org) 22.9 or newer. There is nothing to install.
+You need [Node](https://nodejs.org) 22.9 or newer. There is nothing else to install.
 
 ```bash
+git clone https://github.com/yogesh4216/leftout
+cd leftout
 npm start
 ```
 

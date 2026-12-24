@@ -87,6 +87,6 @@ In `docs/images/`, already in the shape Devpost likes (3:2):
 
 ## Links to add
 
-- The GitHub repository
+- The GitHub repository: https://github.com/yogesh4216/leftout
 - The live page, if you put it on Vercel
 - The video, public on YouTube or Vimeo, 3 minutes at most
