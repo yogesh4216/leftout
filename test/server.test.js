@@ -98,6 +98,7 @@ describe('reading', () => {
     assert.equal(reply.status, 200);
     assert.deepEqual(await reply.json(), { facts: [] });
     assert.match(sent[0].messages[0].content, /TEXT A:\n1\. Free bus pass for students\./);
+    assert.equal(reply.headers.get('server-timing'), 'thoughts;desc="0 tokens"');
   });
 
   test('refuses anything that is not two texts', async () => {
@@ -170,9 +171,15 @@ describe('the AI model', () => {
       if (asked.length === 1)
         return Response.json({ error: { message: 'Invalid Auth key.' } }, { status: 400 });
       const parts = [{ text: 'Let me think. ', thought: true }, { text: '{"ok":' }, { text: 'true}' }];
-      return Response.json({ candidates: [{ content: { parts } }] });
+      return Response.json({
+        candidates: [{ content: { parts } }],
+        usageMetadata: { thoughtsTokenCount: 7 },
+      });
     };
-    assert.deepEqual(await askModel('hi', { models: ['one'], think: true }), { ok: true });
+    let thoughts;
+    const onThoughts = (tokens) => (thoughts = tokens);
+    assert.deepEqual(await askModel('hi', { models: ['one'], think: true, onThoughts }), { ok: true });
+    assert.equal(thoughts, 7);
     assert.match(asked[1].url, /\/v1beta\/models\/one:generateContent$/);
     assert.equal(asked[1].headers['x-goog-api-key'], 'test');
     assert.equal(asked[1].headers.Authorization, undefined);

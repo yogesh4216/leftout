@@ -31,7 +31,7 @@ async function readApi(req, res) {
   const answer = await handler(
     new Request('http://localhost/api/read', { method: req.method, headers, body, duplex: 'half' }),
   );
-  res.writeHead(answer.status, { 'Content-Type': 'application/json' }).end(await answer.text());
+  res.writeHead(answer.status, Object.fromEntries(answer.headers)).end(await answer.text());
 }
 
 async function readFile(req, res, path) {

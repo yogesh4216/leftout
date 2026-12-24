@@ -67,6 +67,8 @@ const commonWay = ({ url, key }, model, prompt, { think, options }) => ({
     ...options,
   },
   textOf: (answer) => answer.choices?.[0]?.message?.content,
+  // Google counts its thoughts only in the total.
+  thoughtsOf: ({ usage: u = {} }) => u.total_tokens - u.prompt_tokens - u.completion_tokens,
 });
 
 /** Google's own way. Some of its keys work only here, so it is tried when Google refuses the key above. */
@@ -83,16 +85,21 @@ const googleWay = ({ key }, model, prompt, { think }) => ({
   },
   textOf: (answer) =>
     answer.candidates?.[0]?.content?.parts?.map((part) => (part.thought ? '' : part.text || '')).join(''),
+  thoughtsOf: (answer) => answer.usageMetadata?.thoughtsTokenCount,
 });
 
-async function askOne({ url, headers, body, textOf }, model, signal) {
+async function askOne({ url, headers, body, textOf, thoughtsOf }, model, signal, onThoughts) {
   const reply = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', ...headers },
     body: JSON.stringify(body),
     signal,
   });
-  if (reply.ok) return parse(textOf(await reply.json()));
+  if (reply.ok) {
+    const answer = await reply.json();
+    onThoughts(thoughtsOf(answer) || 0);
+    return parse(textOf(answer));
+  }
   if (reply.status === 429) throw new ModelError('rate_limited', model);
   const aboutTheKey =
     [401, 403].includes(reply.status) || (reply.status === 400 && /\bkey\b/i.test(await reply.text()));
@@ -100,8 +107,14 @@ async function askOne({ url, headers, body, textOf }, model, signal) {
   throw new ModelError(code, `${model} answered ${reply.status}`);
 }
 
-/** Try each model in turn until one gives a usable answer. think lets it reason first, which takes a few seconds. */
-export async function askModel(prompt, { models, timeout = 25000, think = false, options } = {}) {
+/**
+ * Try each model in turn until one gives a usable answer. think lets it reason first, which takes a few
+ * seconds, and onThoughts hears how many tokens it used for that.
+ */
+export async function askModel(
+  prompt,
+  { models, timeout = 25000, think = false, options, onThoughts = () => {} } = {},
+) {
   const chosen = settings();
   let last = new ModelError('no_reader');
   if (!chosen.key) throw last;
@@ -109,7 +122,12 @@ export async function askModel(prompt, { models, timeout = 25000, think = false,
   for (const model of models || chosen.models) {
     for (const way of ways) {
       const attempt = (thinking) =>
-        askOne(way(chosen, model, prompt, { think: thinking, options }), model, AbortSignal.timeout(timeout));
+        askOne(
+          way(chosen, model, prompt, { think: thinking, options }),
+          model,
+          AbortSignal.timeout(timeout),
+          onThoughts,
+        );
       try {
         return await attempt(think).catch((error) => {
           // This model may not know the setting for thinking. An answer without it is better than none.

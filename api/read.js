@@ -53,7 +53,13 @@ export async function POST(request) {
   if (!allow(visitor)) return fail(429, 'rate_limited');
 
   try {
-    return Response.json(await askModel(PROMPTS[body.step](input), { think: thinksAt(body.step) }));
+    let thoughts = 0;
+    const answer = await askModel(PROMPTS[body.step](input), {
+      think: thinksAt(body.step),
+      onThoughts: (tokens) => (thoughts = tokens),
+    });
+    // The browser shows this next to the request, so you can see whether your key and model really think.
+    return Response.json(answer, { headers: { 'Server-Timing': `thoughts;desc="${thoughts} tokens"` } });
   } catch (error) {
     console.error('reading failed:', error.message); // never the texts themselves
     return fail(error.code === 'rate_limited' ? 429 : 502, error.code || 'model_failed');
