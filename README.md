@@ -2,6 +2,8 @@
 
 **Finds the people your message would mislead, before you press send.**
 
+**[Watch the video](https://youtu.be/o4qLIzOKmu0)** (2 minutes 23 seconds) or **[try the live page](https://leftout-mu.vercel.app)**.
+
 ![LeftOut testing a scholarship message: 3 of 14 people get the wrong answer](docs/images/1-result.png)
 
 Rules for scholarships, loans and public schemes are long, so people share short messages about them. Short messages leave rules out. Someone reads “you can apply”, spends a day and some money on papers, and is turned away. Someone else is wrongly told no, and never tries.

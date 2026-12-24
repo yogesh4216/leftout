@@ -89,4 +89,4 @@ In `docs/images/`, already in the shape Devpost likes (3:2):
 
 - The live page: https://leftout-mu.vercel.app
 - The GitHub repository: https://github.com/yogesh4216/leftout
-- The video, public on YouTube or Vimeo, 3 minutes at most
+- The video: https://youtu.be/o4qLIzOKmu0
