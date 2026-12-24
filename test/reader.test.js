@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { EXAMPLES, SAMPLE } from '../public/examples.js';
-import { fixesOf, match, putIn } from '../public/fixes.js';
+import { difference, fixesOf, match, putIn, takeOut } from '../public/fixes.js';
 import { clean, LIMITS, PROMPTS, read } from '../public/reader.js';
 import { report } from '../public/report.js';
 import { BUS, cannedAI } from './helpers.js';
@@ -58,13 +58,14 @@ describe('two readings and a last check', () => {
     assert.equal(onlyAsked.result.people.length, 3);
   });
 
-  test('someone wrongly told no is found too', async () => {
+  test('someone wrongly told no is found too, with the sentence that lets them in', async () => {
     const { result } = await reading(({ people, check }) => {
-      people.misled = [{ s: 2, who: 'is exactly 25 years old', told: 'no', truth: 'yes' }];
-      Object.assign(check.people[2], { rule: 0, hint: 2, who: 'is exactly 25 years old' });
+      people.misled = [{ s: 4, who: 'is exactly 25 years old', told: 'no', truth: 'yes' }];
+      Object.assign(check.people[2], { rule: 0, allowed: 2, hint: 2, wrong_line: 2 });
     });
     const card = result.wrong[2];
     assert.deepEqual([card.messageSays, card.rulesSay], ['no', 'yes']);
+    assert.match(card.quote, /^Students aged 10 to 25/);
   });
 
   test('nobody is asked about when nobody is misled', async () => {
@@ -91,6 +92,14 @@ test('people who are not misled, or point at no sentence, are left out', async (
 
 describe('when the last check does not agree', () => {
   const withAnswer = (i, change) => reading(({ check }) => Object.assign(check.people[i], change));
+  /** The first reading saw a limit in the message, but no rule behind it. */
+  const toldNo = (change) =>
+    reading(({ rules, people, check }) => {
+      rules.message.push({ s: 2, when: [{ fact: 'misuse', op: 'is', value: 'yes' }] });
+      people.misled = [];
+      Object.assign(check.people[2], change);
+    });
+  const inQueue = (result, what) => result.people.find((person) => person.what === what);
 
   test('the rules may not say no after all, so no line is offered', async () => {
     const { result } = await withAnswer(1, { rule: 0 });
@@ -99,24 +108,62 @@ describe('when the last check does not agree', () => {
     assert.equal(result.unsure[0].fix, undefined);
   });
 
-  test('a line in the message may cover it', async () => {
-    const { result } = await withAnswer(2, { hint: 2 });
-    assert.match(result.unsure[0].why, /this line of the message covers it: “If you are 10 to 25/);
-    assert.ok(result.unsure[0].fix, 'the person can still add the line');
+  test('another sentence of the rules may allow it', async () => {
+    const { result } = await withAnswer(1, { allowed: 2 });
+    assert.match(result.unsure[0].why, /^The rules may allow it after all: “Students aged 10 to 25/);
+    assert.match(result.unsure[0].quote, /hostel/);
+    assert.equal(result.unsure[0].fix, undefined);
   });
 
-  test('the rules may say no too, so both texts are shown', async () => {
-    // The first reading saw a limit in the message, but no rule behind it.
-    const { result } = await reading(({ rules, people, check }) => {
-      rules.message.push({ s: 2, when: [{ fact: 'misuse', op: 'is', value: 'yes' }] });
-      people.misled = [];
-      check.people[2] = { ...check.people[2], rule: 5, hint: 2 };
-    });
+  test('a line of the message covers it, so there is no card, but the line is shown', async () => {
+    const { result } = await withAnswer(1, { hint: 2 });
+    assert.deepEqual([result.wrong.length, result.unsure.length], [2, 0]);
+    assert.deepEqual(result.clear, [
+      { who: 'Lives in a hostel', line: 'If you are 10 to 25 and live in the city, you can get one.' },
+    ]);
+    const { status, messageSays, rulesSay, card } = inQueue(result, 'Lives in a hostel: yes');
+    assert.deepEqual([status, messageSays, rulesSay, card], ['ok', 'no', 'no', undefined]);
+    const { state } = result.rules.find((rule) => rule.text === 'Not living in a hostel');
+    assert.equal(state, 'kept', 'the message has this rule after all');
+  });
+
+  test('someone only the second reading found can be cleared too', async () => {
+    const { result } = await withAnswer(2, { hint: 2 });
+    assert.equal(result.clear.length, 1);
+    assert.equal(inQueue(result, 'Had a pass cancelled for misuse').status, 'ok');
+    assert.equal(result.rules.length, 5, 'a cleared rule is not listed as missing');
+  });
+
+  test('both texts say no, or neither does: nobody is wrongly told no', async () => {
+    const bothNo = await toldNo({ rule: 5, hint: 2 });
+    const bothYes = await toldNo({ rule: 0, hint: 0 });
+    assert.equal(bothNo.result.cards.length, 2);
+    assert.equal(inQueue(bothNo.result, 'Pass cancelled for misuse: yes').rulesSay, 'no');
+    assert.equal(bothYes.result.cards.length, 2);
+    assert.equal(inQueue(bothYes.result, 'Pass cancelled for misuse: yes').messageSays, 'yes');
+  });
+
+  test('a line may be too strict, but a rule says no as well: both texts are shown', async () => {
+    const { result } = await toldNo({ rule: 5, hint: 2, wrong_line: 2 });
     const [card] = result.unsure;
     assert.deepEqual([card.messageSays, card.rulesSay], ['no', 'yes']);
     assert.match(card.why, /^The message says no: “If you are 10 to 25/);
     assert.match(card.quote, /misuse/, 'the sentence the last check found');
     assert.equal(card.fix, undefined);
+  });
+
+  test('the message says no, but no rule does: someone has to look', async () => {
+    const { result } = await toldNo({ rule: 0, hint: 2 });
+    assert.match(result.unsure[0].why, /not sure if the rules say no too/);
+  });
+
+  test('rules for someone else make nobody certain, and offer no line', async () => {
+    const { result } = await reading(({ check }) =>
+      Object.assign(check, { rules_for: 'bus companies', message_for: 'school students', same: 'No' }),
+    );
+    assert.deepEqual(result.elsewhere, { rules: 'bus companies', message: 'school students' });
+    assert.deepEqual([result.wrong.length, result.unsure.length], [0, 3]);
+    assert.ok(result.cards.every((card) => !card.fix));
   });
 
   test('nobody is silently cleared when the last answer is missing', async () => {
@@ -127,6 +174,59 @@ describe('when the last check does not agree', () => {
 });
 
 describe('suggested lines', () => {
+  const LINE = 'If you are 10 to 25 and live in the city, you can get one.';
+  const LOOSE = { rule: 2, hint: 2, wrong_line: 2 };
+  /** The last check says that line 2 of the message has the limit wrong for these people. */
+  const changing = (...texts) =>
+    reading(({ check }) => texts.forEach((fix, i) => fix && Object.assign(check.people[i], LOOSE, { fix })));
+
+  test('a limit that is wrong in the message is changed in its own line', async () => {
+    const { doc, result } = await changing('• If you are 12 to 25 and live in the city, you can get one.');
+    const { fix } = result.wrong[0];
+    assert.deepEqual([fix.from, fix.to], [LINE, LINE.replace('10', '12')]);
+    const text = putIn(message, fix);
+    assert.equal(text, message.replace('10', '12'));
+    assert.deepEqual(match([doc], official, text).added, [fix.id]);
+    assert.equal(takeOut(text, fix), message);
+    assert.equal(report(doc, [fix.id]).wrong.length, 2);
+    assert.equal(result.rules.find((rule) => rule.text === 'At least 3 km from school').state, 'different');
+  });
+
+  test('a number in front of the new line is not part of it', async () => {
+    const { result } = await changing(`2. ${LINE.replace('10', '12')}`);
+    assert.equal(result.wrong[0].fix.to, LINE.replace('10', '12'));
+  });
+
+  test('one line is changed for one person at a time, or for all who need the same', async () => {
+    const [twelve, twenty] = [LINE.replace('10', '12'), LINE.replace('25', '20')];
+    const { result } = await changing(twelve, twenty, twelve);
+    const [one, two, three] = result.wrong;
+    assert.deepEqual([one.fix.to, two.fix, two.look, three.fix.to], [twelve, undefined, LINE, twelve]);
+  });
+
+  test('someone the last check is not sure about does not take the line', async () => {
+    const { result } = await reading(({ check }) => {
+      Object.assign(check.people[0], LOOSE, { allowed: 2, fix: LINE.replace('10', '11') });
+      Object.assign(check.people[1], LOOSE, { fix: LINE.replace('10', '12') });
+    });
+    assert.equal(result.wrong[0].fix.to, LINE.replace('10', '12'));
+  });
+
+  test('a new text that drops much of the old line is not offered', async () => {
+    const { result } = await changing('You must be at least 12.');
+    assert.deepEqual([result.wrong[0].fix, result.wrong[0].look], [undefined, LINE]);
+  });
+
+  test('the new words of a changed line are found', () => {
+    const [from, to] = ['Up to 25 years old.', 'Up to 30 years old.'];
+    assert.deepEqual(difference(from, to), ['Up to ', '30', ' years old.']);
+    assert.deepEqual(difference('Only men.', 'Women and men.'), ['', 'Women and', ' men.']);
+    assert.equal(
+      difference('No one under 18.', 'No one under 18, or over 40.').join(''),
+      'No one under 18, or over 40.',
+    );
+  });
+
   test('the same line for two people is added once and helps both', async () => {
     const { doc } = await reading(({ check }) => (check.people[1].fix = check.people[0].fix));
     const [one, two] = fixesOf(doc);

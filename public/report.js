@@ -1,6 +1,6 @@
 /** Turns a checked document into what the page shows: people, cards and the list of rules. No AI, no page code. */
 import { check, judge, keyOf } from './engine.js';
-import { fixesOf, withFixes } from './fixes.js';
+import { fixesOf, plain, withFixes } from './fixes.js';
 import { describe, sentences } from './text.js';
 
 /** In the order of the four drawn figures: girl, man, older man, woman in a sari. */
@@ -21,40 +21,68 @@ const NAMES = [
 
 const capital = (text) => text[0].toUpperCase() + text.slice(1);
 
-/** An answer is called wrong only if the last check agrees: it had to find the rule, and no line that covers it. */
-function isSure(doc, kind, note) {
-  if (!doc.live) return true;
-  if (!note) return false;
-  return kind === 'wrong-yes' ? note.rule > 0 && !note.hint : !note.rule && note.hint > 0;
+/** Sentences are numbered from 1. There is no sentence 0. */
+const sentenceAt = (text, number) => sentences(text)[number - 1] || '';
+
+/**
+ * What the last check means for one person. It says which sentence of the rules
+ * stops them, which one allows them all the same, which line of the message tells
+ * them no (hint), and which line has the limit wrong (line).
+ *
+ *   sure     it agrees that the message gives this person the wrong answer
+ *   clear    it found that both texts say the same about this person after all
+ *   unsure   it can not settle it, so someone has to look
+ */
+function stateOf(doc, kind, note) {
+  if (!doc.live) return 'sure';
+  if (!note || doc.elsewhere) return 'unsure';
+  const { rule, allowed, hint, line } = note;
+  if (kind === 'wrong-yes') {
+    if (!rule || allowed) return 'unsure';
+    return hint && hint !== line ? 'clear' : 'sure';
+  }
+  if (line) return rule ? 'unsure' : 'sure';
+  return hint && !rule ? 'unsure' : 'clear';
 }
 
 function whyUnsure(doc, kind, note) {
   if (!note) return 'The AI did not double-check this person.';
-  const line = sentences(doc.message)[note.hint - 1]?.replace(/^[•*–-]\s*/, '');
-  if (kind === 'wrong-yes') {
-    if (!note.rule) return 'The last check was not sure that the rules say no here.';
-    if (line) return `The last check thinks this line of the message covers it: “${line}”`;
-  } else {
-    if (line) return `The message says no: “${line}” The AI was not sure if the rules say no too.`;
-    if (!note.rule) return 'The last check was not sure that the message says no here.';
+  if (doc.elsewhere) return 'These rules seem to be for someone else.';
+  if (kind === 'wrong-no') {
+    const line = plain(sentenceAt(doc.message, note.line || note.hint));
+    return `The message says no: “${line}” The AI was not sure if the rules say no too.`;
   }
-  return 'The AI read this in two different ways.';
+  const allowed = sentenceAt(doc.official, note.allowed);
+  if (note.rule && allowed) return `The rules may allow it after all: “${allowed}”`;
+  return 'The last check was not sure that the rules say no here.';
 }
 
-/** What every card has: who gets which answer, how sure that is, and the line that would help. */
+/** What every card has: who gets which answer, how sure that is, and what would help. */
 function cardBase(doc, { id, kind }, fixes) {
   const note = doc.notes?.[id];
-  const sure = isSure(doc, kind, note);
+  const state = stateOf(doc, kind, note);
   const wrongYes = kind === 'wrong-yes';
-  return {
+  const card = {
+    state,
+    sure: state === 'sure',
     messageSays: wrongYes ? 'yes' : 'no',
     rulesSay: wrongYes ? 'no' : 'yes',
-    sure,
-    why: sure ? '' : whyUnsure(doc, kind, note),
-    // Offer the line only if the last check found the rule behind it.
-    fix: sure || (wrongYes && note?.rule) ? fixes.find((fix) => fix.id === id) : undefined,
   };
+  if (state === 'clear') {
+    card.messageSays = card.rulesSay = note.rule ? 'no' : 'yes';
+    card.why = plain(sentenceAt(doc.message, note.hint));
+  }
+  if (state === 'unsure') card.why = whyUnsure(doc, kind, note);
+  if (state === 'sure') {
+    card.different = note?.line > 0; // the message has this limit, but not as the rules give it
+    card.fix = fixes.find((fix) => fix.id === id);
+    if (!card.fix) card.look = plain(sentenceAt(doc.message, note?.line));
+  }
+  return card;
 }
+
+/** For someone wrongly told no, the best proof is the sentence that says they can get it. */
+const proofOf = (doc, kind, note) => (kind === 'wrong-no' ? sentenceAt(doc.official, note?.allowed) : '');
 
 /** The card for one of the engine's people. */
 function testedCard(doc, x, i, fixes) {
@@ -67,18 +95,17 @@ function testedCard(doc, x, i, fixes) {
     : doc.rules.find((r) => r.id === cause.swap) ||
       doc.rules.find((r) => r.when.some((condition) => x.changed.includes(condition.fact)));
   const id = doc.live ? keyOf(x) : cause.id;
-  // No rule of the first reading is about this person: show the one that the last check found.
-  const checked = sentences(doc.official)[doc.notes?.[id]?.rule - 1];
+  const note = doc.notes?.[id];
   return {
     id,
     person: keyOf(x),
     name: cause.name || NAMES[i % NAMES.length],
     face: cause.face ?? i,
     who: doc.live
-      ? doc.notes[id]?.who || `(${describe(doc, x)})`
+      ? note?.who || `(${describe(doc, x)})`
       : cause.who.replace(/\{(\w+)\}/g, (_, fact) => x.person[fact]),
-    quote: rule?.quote || checked || '',
-    rules: x.rules,
+    quote: proofOf(doc, x.kind, note) || rule?.quote || sentenceAt(doc.official, note?.rule),
+    rules: wrongYes || !rule ? x.rules : [rule],
     ...cardBase(doc, { id, kind: x.kind }, fixes),
   };
 }
@@ -90,7 +117,7 @@ const foundCard = (doc, { id, s, who, kind }, i, fixes) => ({
   name: NAMES[i % NAMES.length],
   face: i,
   who: doc.notes[id]?.who || who,
-  quote: sentences(doc.official)[s - 1],
+  quote: proofOf(doc, kind, doc.notes[id]) || sentenceAt(doc.official, s),
   rules: [],
   ...cardBase(doc, { id, kind }, fixes),
 });
@@ -108,33 +135,49 @@ export function report(doc, added = []) {
   const tested = first.wrong.map((x, i) => testedCard(doc, x, i, fixes));
   const others = doc.found || [];
   const found = others.map((x, i) => foundCard(doc, x, tested.length + i, fixes));
-  const cards = [...tested, ...found].sort((a, b) => b.sure - a.sure);
-  for (const card of cards) card.fixed = added.includes(card.id);
+  const all = [...tested, ...found];
+  const cards = all.filter((card) => card.state !== 'clear').sort((a, b) => b.sure - a.sure);
+  const clear = all.filter((card) => card.state === 'clear');
+  for (const card of cards) {
+    // One line can be changed for one reason at a time. The next check finds the others again.
+    const { from, to } = card.fix || {};
+    if (from && cards.find((other) => other.fix?.from === from).fix.to !== to) {
+      Object.assign(card, { fix: undefined, look: from });
+    }
+    card.fixed = added.includes(card.id) && Boolean(card.fix);
+  }
 
-  const cardOf = Object.fromEntries(cards.map((card) => [card.person, card]));
   const statusOf = (card) => (!card || card.fixed ? 'ok' : card.sure ? 'wrong' : 'unsure');
   const people = now.people.map((x) => {
-    const card = cardOf[keyOf(x)];
-    return {
-      status: x.kind.startsWith('wrong') ? statusOf(card) : 'ok',
-      card,
-      what: describe(doc, x),
+    const isThis = (card) => card.person === keyOf(x);
+    const card = cards.find(isThis);
+    // About someone it cleared, the last check has the last word.
+    const { messageSays, rulesSay } = clear.find(isThis) || {
       messageSays: x.told.length ? 'no' : 'yes',
       rulesSay: x.rules.length ? 'no' : 'yes',
     };
+    const status = x.kind.startsWith('wrong') ? statusOf(card) : 'ok';
+    return { status, card, what: describe(doc, x), messageSays, rulesSay };
   });
-  for (const card of found) {
-    const { messageSays, rulesSay } = card;
-    people.push({ status: statusOf(card), card, what: capital(card.who), messageSays, rulesSay });
+  for (const x of found) {
+    const card = cards.find((other) => other === x);
+    const { messageSays, rulesSay } = x;
+    people.push({ status: statusOf(card), card, what: capital(x.who), messageSays, rulesSay });
   }
 
-  const doubted = new Set(cards.filter((card) => !card.sure).flatMap((card) => card.rules));
-  const rules = doc.rules.map((rule) => ({
-    text: rule.short,
-    state: now.kept.includes(rule) ? 'kept' : doubted.has(rule) ? 'unsure' : 'missing',
-  }));
-  for (const card of found.filter((c) => c.rulesSay === 'no')) {
-    rules.push({ text: card.fix?.line || card.quote, state: card.sure ? 'missing' : 'unsure' });
+  const rules = doc.rules.map((rule) => {
+    const about = cards.filter((card) => card.rules.includes(rule));
+    let state = 'kept';
+    if (about.some((card) => card.different)) state = 'different';
+    else if (about.length && !now.kept.includes(rule))
+      state = about.some((c) => c.sure) ? 'missing' : 'unsure';
+    return { text: rule.short, state };
+  });
+  for (const card of cards.filter((c) => !c.rules.length && c.rulesSay === 'no')) {
+    rules.push({
+      text: card.fix?.line || card.fix?.to || card.quote,
+      state: card.different ? 'different' : card.sure ? 'missing' : 'unsure',
+    });
   }
 
   const open = cards.filter((card) => !card.fixed);
@@ -145,6 +188,8 @@ export function report(doc, added = []) {
     rules,
     wrong: open.filter((card) => card.sure),
     unsure: open.filter((card) => !card.sure),
+    clear: clear.map(({ who, why }) => ({ who: capital(who), line: why })),
+    elsewhere: doc.elsewhere,
     unusedSentences: unused.map((s) => sentences(doc.official)[s - 1]),
   };
 }

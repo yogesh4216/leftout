@@ -1,16 +1,17 @@
 /** Lines LeftOut can add to a message, or words it can change in one, and how to take them out again. */
 
-const BULLET = /^\s*[•*-]\s+/;
+const BULLET = /^\s*(•\s*|[*–-]\s+)/;
 const squash = (text) => text.replace(/\s+/g, ' ').trim();
+
+/** A line without its bullet. */
+export const plain = (line) => line.replace(BULLET, '').trim();
 
 /**
  * Is this fix in the message? An added line counts only if it stands there
  * exactly as suggested: extra words on it could change what people are told.
  */
 const has = (message, fix) =>
-  fix.to
-    ? message.includes(fix.to)
-    : message.split('\n').some((line) => line.replace(BULLET, '').trim() === fix.line);
+  fix.to ? message.includes(fix.to) : message.split('\n').some((line) => plain(line) === fix.line);
 
 /** A fix either adds a line { id, line } or changes words { id, from, to }. */
 export function fixesOf(doc) {
@@ -33,11 +34,28 @@ export function putIn(message, fix) {
   return lines.join('\n');
 }
 
+/** A changed line in three parts, to show what is new in it: [same start, new words, same end]. */
+export function difference(from, to) {
+  const [a, b] = [from.split(' '), to.split(' ')];
+  const most = Math.min(a.length, b.length);
+  let start = 0;
+  while (start < most && a[start] === b[start]) start++;
+  let end = 0;
+  while (end < most - start && a.at(-1 - end) === b.at(-1 - end)) end++;
+  const stop = b.length - end;
+  const all = (words, change) => words.map(change).join('');
+  return [
+    all(b.slice(0, start), (word) => `${word} `),
+    b.slice(start, stop).join(' '),
+    all(b.slice(stop), (word) => ` ${word}`),
+  ];
+}
+
 export function takeOut(message, fix) {
   if (fix.to) return message.replace(fix.to, () => fix.from);
   return message
     .split('\n')
-    .filter((line) => line.replace(BULLET, '').trim() !== fix.line)
+    .filter((line) => plain(line) !== fix.line)
     .join('\n');
 }
 
@@ -48,7 +66,10 @@ export function takeOut(message, fix) {
 export function match(docs, official, message) {
   for (const doc of docs) {
     if (squash(official) !== squash(doc.official)) continue;
-    const added = fixesOf(doc).filter((fix) => has(message, fix));
+    // The longest text first, because a shorter one can be a part of it.
+    const added = fixesOf(doc)
+      .filter((fix) => has(message, fix))
+      .sort((a, b) => (b.to || '').length - (a.to || '').length);
     const rest = added.reduce((text, fix) => takeOut(text, fix), message);
     if (squash(rest) === squash(doc.message)) return { doc, added: added.map((fix) => fix.id) };
   }

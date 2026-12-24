@@ -29,20 +29,30 @@ export const BUS_PEOPLE = {
   ],
 };
 
+const NO_LINE = { allowed: 0, hint: 0, wrong_line: 0 };
 export const BUS_CHECK = {
+  rules_for: 'students',
+  message_for: 'students',
+  same: 'yes',
   people: [
     {
       person: 'P1',
       rule: 3,
-      hint: 0,
+      ...NO_LINE,
       who: 'This person lives 2 km from school.',
       fix: 'Your school must be at least 3 km away.',
     },
-    { person: 'P2', rule: 4, hint: 0, who: 'lives in a hostel', fix: 'Students in a hostel cannot get it.' },
+    {
+      person: 'P2',
+      rule: 4,
+      ...NO_LINE,
+      who: 'lives in a hostel',
+      fix: 'Students in a hostel cannot get it.',
+    },
     {
       person: 'P3',
       rule: 5,
-      hint: 0,
+      ...NO_LINE,
       who: 'had a pass cancelled for misuse',
       fix: 'If your pass was cancelled for misuse, wait 12 months.',
     },

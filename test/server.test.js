@@ -122,6 +122,19 @@ describe('reading', () => {
 });
 
 describe('the AI model', () => {
+  test('thinks before the last check, and only there', async () => {
+    await post(rules());
+    await post({ step: 'check', input: { ...rules().input, people: ['Age: 9 years'] } });
+    assert.deepEqual(
+      sent.map((request) => request.reasoning_effort),
+      [undefined, 'medium'],
+    );
+    process.env.AI_URL = 'https://googleapis.example/chat';
+    await askModel('hi', { models: ['one'], think: true });
+    assert.equal(sent[2].reasoning_effort, undefined, 'another service may not know this setting');
+    delete process.env.AI_URL;
+  });
+
   test('the next model takes over when one is busy', async () => {
     fakeModel(429, '```json\n{"ok":true}\n```');
     assert.deepEqual(await askModel('hi', { models: ['one', 'two'] }), { ok: true });
@@ -147,13 +160,15 @@ describe('the AI model', () => {
       asked.push({ url, headers, body: JSON.parse(body) });
       if (asked.length === 1)
         return Response.json({ error: { message: 'Invalid Auth key.' } }, { status: 400 });
-      return Response.json({ candidates: [{ content: { parts: [{ text: '{"ok":' }, { text: 'true}' }] } }] });
+      const parts = [{ text: 'Let me think. ', thought: true }, { text: '{"ok":' }, { text: 'true}' }];
+      return Response.json({ candidates: [{ content: { parts } }] });
     };
-    assert.deepEqual(await askModel('hi', { models: ['one'] }), { ok: true });
+    assert.deepEqual(await askModel('hi', { models: ['one'], think: true }), { ok: true });
     assert.match(asked[1].url, /\/v1beta\/models\/one:generateContent$/);
     assert.equal(asked[1].headers['x-goog-api-key'], 'test');
     assert.equal(asked[1].headers.Authorization, undefined);
     assert.equal(asked[1].body.contents[0].parts[0].text, 'hi');
+    assert.deepEqual(asked[1].body.generationConfig.thinkingConfig, { thinkingLevel: 'medium' });
   });
 
   test('says when the key does not work at all', async () => {

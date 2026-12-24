@@ -5,7 +5,7 @@
  * The prompts are built here from the two texts, so this address cannot be used
  * to ask the AI anything else. Texts are not stored or logged.
  */
-import { LIMITS, PROMPTS } from '../public/reader.js';
+import { LIMITS, PROMPTS, thinksAt } from '../public/reader.js';
 import { makeLimit } from '../server/limit.js';
 import { allowedFrom, askModel, onFreePlan, readerName } from '../server/model.js';
 
@@ -53,7 +53,7 @@ export async function POST(request) {
   if (!allow(visitor)) return fail(429, 'rate_limited');
 
   try {
-    return Response.json(await askModel(PROMPTS[body.step](input)));
+    return Response.json(await askModel(PROMPTS[body.step](input), { think: thinksAt(body.step) }));
   } catch (error) {
     console.error('reading failed:', error.message); // never the texts themselves
     return fail(error.code === 'rate_limited' ? 429 : 502, error.code || 'model_failed');

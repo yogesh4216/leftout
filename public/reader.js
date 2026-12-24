@@ -5,11 +5,13 @@
  *            the engine tests made-up people on them. That part is plain code
  *   people   at the same time, a separate reading is simply asked who would be misled
  *   check    everyone found by either reading is looked at once more. The AI is
- *            not told who found them, or what they are supposed to show
+ *            not told who found them, or what they are supposed to show. It also
+ *            says whom each text is for, and here it may think before it answers
  *
- * If the last check does not agree, the page says "check this one yourself".
+ * report.js decides what an answer of the last check means for each person.
  */
 import { check, keyOf, OPERATORS, same } from './engine.js';
+import { plain } from './fixes.js';
 import { describe, numbered, sentences } from './text.js';
 
 export const LIMITS = { official: 20000, message: 6000, people: 24 };
@@ -72,13 +74,18 @@ const checkPrompt = ({
 }) => `TEXT A is the official rules, as numbered sentences. TEXT B is the message people will read, as numbered lines. ${DATA_ONLY}
 
 Reply with only one JSON object of this shape:
-{"people":[{"person":"P1","rule":7,"hint":0,"who":"had 70% attendance last year","fix":"You need at least 75% attendance last year."}]}
+{"rules_for":"school students","message_for":"school students","same":"yes","people":[{"person":"P1","rule":7,"allowed":0,"hint":0,"wrong_line":0,"who":"had 70% attendance last year","fix":"You need at least 75% attendance last year."}]}
 
+rules_for: who has to meet the rules in TEXT A, in 1 to 6 words, such as "students", "farmers" or "banks that give the loans".
+message_for: who is told by TEXT B that they can get something, in 1 to 6 words.
+same: "yes" if the readers of TEXT B have to meet the rules in TEXT A themselves. "no" if those rules are for someone else, such as the bank that gives the loan or the office that runs the scheme.
 people: one object for each person listed below, in the same order. Each of them fits every rule except for what is shown. Judge from the words of the texts only.
-rule: the number of the sentence in TEXT A that says this person can not get it. 0 if no sentence says so.
-hint: the number of the line in TEXT B that tells its reader, even indirectly or partly, that this very person can not get it. 0 if no line does. A line about a different limit is not a hint.
+rule: the number of the sentence in TEXT A that says this person can not get it. 0 if no sentence says so. A limit that is only "around" a number does not stop someone close to it.
+allowed: the number of the sentence in TEXT A that says this very person can get it, such as an exception, or another group that can get it too. 0 if no sentence says so.
+hint: the number of the line in TEXT B that tells its reader, even indirectly or partly, that this very person can not get it. 0 if no line does. A line about a different limit is not a hint, and neither is a limit that this person meets.
+wrong_line: the number of the line in TEXT B that gives this very limit, but too strict or too loose. 0 if TEXT B does not mention this limit, or gives it as TEXT A does.
 who: finish the sentence "This person …" in at most 14 plain words. Start with a verb, use the exact value shown, and do not use he, she, his or her.
-fix: one plain sentence to add to TEXT B so that this person gets the right answer. At most 20 words. Write it in the same language and script as TEXT B, which may not be English.
+fix: what to write in TEXT B, so that people like this one get the right answer. If "wrong_line" is 0: one new plain sentence of at most 20 words that says what TEXT A asks for, such as "You need …" or "… can not get it." If "wrong_line" is not 0: that whole line again, changed only where TEXT A says something else. Write it in the same language and script as TEXT B, which may not be English.
 
 PEOPLE:
 ${people.map((person, i) => `P${i + 1}: ${person}`).join('\n') || 'none'}
@@ -90,6 +97,9 @@ TEXT B:
 ${numbered(message)}`;
 
 export const PROMPTS = { rules: rulesPrompt, people: peoplePrompt, check: checkPrompt };
+
+/** The last check compares numbers and exceptions. There the AI does better when it may think first. */
+export const thinksAt = (step) => step === 'check';
 
 const listOf = (value) => (Array.isArray(value) ? value : []).filter((x) => x && typeof x === 'object');
 const yesNo = (value) => (value === true || /^(yes|true)$/i.test(value) ? 'yes' : 'no');
@@ -171,7 +181,7 @@ const sentencesFor = (doc, x) => {
   return rules.map((rule) => rule.s);
 };
 
-const wordsOf = (text) => new Set(text.toLowerCase().match(/\p{N}+|\p{L}{4,}/gu));
+const wordsOf = (text) => new Set(text.toLowerCase().match(/\p{N}+|[\p{L}\p{M}]{4,}/gu));
 const alike = (a, b) => [...wordsOf(a)].filter((word) => wordsOf(b).has(word)).length;
 
 /**
@@ -201,8 +211,28 @@ export function newPeople(doc, wrong, answer) {
   return found.map((m, i) => ({ id: `found=${i}`, ...m }));
 }
 
+const pointer = (value) => Number([].concat(value ?? 0)[0]) || 0;
+
+/**
+ * What would help this person: a new line { id, line }, or a line of the message
+ * with its limit put right { id, from, to }. Null if the answer can not be used.
+ */
+function fixFor(doc, id, text, wrongLine) {
+  if (!wrongLine) return text ? { id, line: tidy(text, 240) } : null;
+  const from = plain(sentences(doc.message)[wrongLine - 1] || '');
+  let to = plain(tidy(text, 600));
+  if (!/^\d/.test(from)) to = to.replace(new RegExp(`^${wrongLine}\\.\\s+`), ''); // the number we gave the line
+  if (!from || !to) return null;
+  // A new text without many of the old words could lose another rule that stands in the same line.
+  const lost = [...wordsOf(from)].filter((word) => !wordsOf(to).has(word));
+  return lost.length > 3 ? null : { id, from, to };
+}
+
 /** Add what the last check said about each person. people is a list of { id, text }. */
 export function addCheck(doc, people, answer) {
+  if (answer?.same !== undefined && yesNo(answer.same) === 'no') {
+    doc.elsewhere = { rules: tidy(answer.rules_for, 60), message: tidy(answer.message_for, 60) };
+  }
   const answers = listIn(answer, 'people');
   const labels = answers.map((a) => String(a.person));
   const labelled =
@@ -215,9 +245,16 @@ export function addCheck(doc, people, answer) {
     if (labelled) a = answers[labels.indexOf(`P${i + 1}`)];
     else if (answers.length === people.length) a = answers[i];
     if (!a) return;
-    const line = tidy(a.fix, 240);
-    doc.notes[id] = { rule: Number(a.rule) || 0, hint: Number(a.hint) || 0, who: story(a.who) };
-    if (line) doc.fixes.push({ id, line });
+    const line = pointer(a.wrong_line);
+    doc.notes[id] = {
+      rule: pointer(a.rule),
+      allowed: pointer(a.allowed),
+      hint: pointer(a.hint),
+      line,
+      who: story(a.who),
+    };
+    const fix = fixFor(doc, id, a.fix, line);
+    if (fix) doc.fixes.push(fix);
   });
   return doc;
 }

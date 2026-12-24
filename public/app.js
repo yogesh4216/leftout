@@ -2,7 +2,7 @@
 import { el } from './dom.js';
 import { EXAMPLES, SAMPLE } from './examples.js';
 import { makeFinder } from './finder.js';
-import { match, putIn, takeOut } from './fixes.js';
+import { difference, match, putIn, takeOut } from './fixes.js';
 import { PROMPTS, read } from './reader.js';
 import { report } from './report.js';
 import { sentences } from './text.js';
@@ -113,7 +113,10 @@ function personButton(person, i, child) {
     for (const other of $('#queue').querySelectorAll('button'))
       other.setAttribute('aria-pressed', other === button);
     $('#who').textContent = describePerson(person);
-    if (person.status !== 'ok') scrollTo(document.getElementById(`person-${person.card.id}`), 'center');
+    if (person.status === 'ok') return;
+    const card = document.getElementById(`person-${person.card.id}`);
+    card.closest('details')?.setAttribute('open', '');
+    scrollTo(card, 'center');
   };
   return button;
 }
@@ -122,14 +125,23 @@ function personButton(person, i, child) {
 
 function headline(result, added) {
   const all = result.people.length;
+  if (result.elsewhere) return 'Are these the right rules?';
   if (result.wrong.length) return `${result.wrong.length} of ${all} people get the wrong answer`;
   if (result.unsure.length) return `No clear wrong answers, but check ${count(result.unsure.length)}`;
-  if (result.live && added.length) return 'Lines added. Press Check to be sure.';
+  if (result.live && added.length) return 'Message fixed. Press Check to be sure.';
   return `All ${all} people ${added.length ? 'now ' : ''}get the right answer`;
 }
 
 function hint(result, added) {
-  const { wrong, unsure } = result;
+  const { wrong, unsure, elsewhere } = result;
+  if (elsewhere) {
+    const { rules, message: readers } = elsewhere;
+    const who =
+      rules && readers
+        ? `These rules seem to be for ${rules}. The message is for ${readers}.`
+        : 'These rules do not seem to be for the people who read this message.';
+    return `${who} Look for the rules that its readers have to meet.`;
+  }
   if (result.live && added.length && !wrong.length && !unsure.length) {
     return 'The AI will read the new message from the start.';
   }
@@ -154,9 +166,9 @@ function showResult(doc, added, animate) {
     : 'The message and the rules agree about everyone here.';
 
   $('#actions').replaceChildren(...actions(result, added));
-  $('#cards').replaceChildren(
-    ...result.cards.map((card) => (card.fixed ? fixedCard(card, doc) : openCard(card, doc))),
-  );
+  const cards = result.cards.map((card) => (card.fixed ? fixedCard(card, doc) : openCard(card, doc)));
+  const ifRight = `With these rules, LeftOut found ${count(cards.length)}. Look here if the rules are right after all.`;
+  $('#cards').replaceChildren(...(result.elsewhere ? [folded(ifRight, cards)] : cards));
   $('#rules').replaceChildren(...ruleList(result));
 }
 
@@ -164,10 +176,12 @@ function showResult(doc, added, animate) {
 function actions(result, added) {
   const fixable = result.wrong.filter((card) => card.fix);
   if (fixable.length > 1) {
-    const fixAll = () => setMessage(fixable.reduce((text, card) => putIn(text, card.fix), message.value));
-    return [el('button', { type: 'button', textContent: `Fix all ${fixable.length}`, onclick: fixAll })];
+    const all = fixable.length === result.wrong.length;
+    const textContent = all ? `Fix all ${fixable.length}` : `Fix ${fixable.length} of ${result.wrong.length}`;
+    const onclick = () => setMessage(fixable.reduce((text, card) => putIn(text, card.fix), message.value));
+    return [el('button', { type: 'button', textContent, onclick })];
   }
-  if (result.wrong.length) return [];
+  if (result.wrong.length || result.elsewhere) return [];
 
   const copy = el('button', {
     type: 'button',
@@ -224,27 +238,44 @@ function openCard(card, doc) {
     );
   }
   if (card.fix) {
-    const { from, to, line } = card.fix;
     body.append(
       el(
         'div',
         { className: 'fix' },
-        el('p', { textContent: to ? `Change “${from}” to “${to}”.` : line }),
+        el('p', {}, ...fixText(card.fix, doc)),
         el('button', {
           type: 'button',
-          textContent: to ? 'Change this line' : 'Add this line',
+          textContent: card.fix.to ? 'Change this line' : 'Add this line',
           onclick: () => setMessage(putIn(message.value, card.fix)),
         }),
       ),
     );
+  } else if (card.look) {
+    const text = message.value.includes(card.look)
+      ? `This line needs a change for ${card.name}: “${card.look}” Change it in the message, then press Check.`
+      : `The line about this has changed. Press Check to see if it is right for ${card.name} now.`;
+    body.append(el('div', { className: 'fix' }, el('p', { textContent: text })));
   }
   const className = card.sure ? '' : 'unsure';
   return el('article', { id: `person-${card.id}`, className }, figure(card.face, doc.children), body);
 }
 
+/** The line to add. For a line to change: how it is now and how it would be, with the difference in bold. */
+function fixText({ from, to, line }, doc) {
+  if (!to) return [line];
+  if (!doc.live) return [`Change “${from}” to “${to}”.`];
+  const show = (name, [start, words, end]) => [
+    `${name}: “${start}`,
+    el('b', { textContent: words }),
+    `${end}”`,
+  ];
+  return [...show('Now', difference(to, from)), el('br'), ...show('New', difference(from, to))];
+}
+
 function fixedCard(card, doc) {
+  const { to, line } = card.fix;
   const text = doc.live
-    ? `Line added for ${card.name}: ${card.fix.line}`
+    ? `Line ${to ? 'changed' : 'added'} for ${card.name}: ${to || line}`
     : `${card.name} now gets the right answer.`;
   const undo = () => setMessage(takeOut(message.value, card.fix));
   return el(
@@ -260,30 +291,36 @@ function fixedCard(card, doc) {
   );
 }
 
-function ruleList({ rules, unusedSentences }) {
+/** Something that is not needed right away, closed until someone wants to see it. */
+const folded = (summary, children) => el('details', {}, el('summary', { textContent: summary }), ...children);
+const listOf = (texts) => [el('ul', {}, ...texts.map((textContent) => el('li', { textContent })))];
+
+function ruleList({ rules, clear, elsewhere, unusedSentences }) {
   const kept = rules.filter((rule) => rule.state === 'kept').length;
   let title = `The message has ${kept} of the ${rules.length} rules`;
   if (kept === rules.length) title = `The message has all ${kept} rules`;
   if (rules.length === 1) title = `The message ${kept ? 'has' : 'does not have'} the one rule found`;
+  if (elsewhere) title = 'What these rules ask for';
 
   const items = rules.map(({ text, state: is }) => {
-    const icon = { kept: tick, missing: cross, unsure: () => el('b', { textContent: '?' }) }[is]();
-    const note = { kept: '', missing: ' (missing)', unsure: ' (not sure)' }[is];
-    return el('li', { className: is }, icon, el('span', { textContent: text + note }));
+    const question = () => el('b', { textContent: '?' });
+    const icon = { kept: tick, missing: cross, different: cross, unsure: question }[is]();
+    const note = { missing: ' (missing)', different: ' (different in the message)', unsure: ' (not sure)' }[
+      is
+    ];
+    const className = is === 'different' ? 'missing' : is;
+    return el('li', { className }, icon, el('span', { textContent: text + (elsewhere ? '' : note || '') }));
   });
   const parts = [el('h3', { textContent: title }), el('ul', {}, ...items)];
 
+  if (clear.length) {
+    const summary = `About ${count(clear.length)} the AI had a doubt first. A second look found no mistake.`;
+    parts.push(folded(summary, listOf(clear.map(({ who, line }) => (line ? `${who}: “${line}”` : who)))));
+  }
   const n = unusedSentences.length;
   if (n) {
     const summary = `The AI did not use ${n} ${n > 1 ? 'sentences' : 'sentence'} as rules. Check that none of them stops anyone.`;
-    parts.push(
-      el(
-        'details',
-        {},
-        el('summary', { textContent: summary }),
-        el('ul', {}, ...unusedSentences.map((sentence) => el('li', { textContent: sentence }))),
-      ),
-    );
+    parts.push(folded(summary, listOf(unusedSentences)));
   }
   return parts;
 }

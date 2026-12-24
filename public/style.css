@@ -442,10 +442,10 @@ article.fixed p {
 #rules .missing svg {
   color: var(--wrong);
 }
-#rules details {
+details {
   margin-top: 18px;
 }
-#rules summary {
+summary {
   min-height: 44px;
   padding-top: 10px;
   cursor: pointer;

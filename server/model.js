@@ -54,8 +54,8 @@ function parse(text) {
   throw new ModelError('invalid_json');
 }
 
-/** How most AI services are asked. */
-const commonWay = ({ url, key }, model, prompt, options) => ({
+/** How most AI services are asked. Google's address also takes how long to think. */
+const commonWay = ({ url, key }, model, prompt, { think, options }) => ({
   url,
   headers: { Authorization: `Bearer ${key}` },
   body: {
@@ -63,20 +63,26 @@ const commonWay = ({ url, key }, model, prompt, options) => ({
     temperature: 0,
     response_format: { type: 'json_object' },
     messages: [{ role: 'user', content: prompt }],
+    ...(think && url.startsWith(GOOGLE) ? { reasoning_effort: 'medium' } : {}),
     ...options,
   },
   textOf: (answer) => answer.choices?.[0]?.message?.content,
 });
 
 /** Google's own way. Some of its keys work only here, so it is tried when Google refuses the key above. */
-const googleWay = ({ key }, model, prompt) => ({
+const googleWay = ({ key }, model, prompt, { think }) => ({
   url: `${GOOGLE}/models/${model}:generateContent`,
   headers: { 'x-goog-api-key': key },
   body: {
     contents: [{ role: 'user', parts: [{ text: prompt }] }],
-    generationConfig: { temperature: 0, responseMimeType: 'application/json' },
+    generationConfig: {
+      temperature: 0,
+      responseMimeType: 'application/json',
+      ...(think ? { thinkingConfig: { thinkingLevel: 'medium' } } : {}),
+    },
   },
-  textOf: (answer) => answer.candidates?.[0]?.content?.parts?.map((part) => part.text || '').join(''),
+  textOf: (answer) =>
+    answer.candidates?.[0]?.content?.parts?.map((part) => (part.thought ? '' : part.text || '')).join(''),
 });
 
 async function askOne({ url, headers, body, textOf }, model, signal) {
@@ -93,8 +99,8 @@ async function askOne({ url, headers, body, textOf }, model, signal) {
   throw new ModelError(aboutTheKey ? 'key_refused' : 'model_failed', `${model} answered ${reply.status}`);
 }
 
-/** Try each model in turn until one gives a usable answer. */
-export async function askModel(prompt, { models, timeout = 25000, options = {} } = {}) {
+/** Try each model in turn until one gives a usable answer. think lets it reason first, which takes a few seconds. */
+export async function askModel(prompt, { models, timeout = 25000, think = false, options } = {}) {
   const chosen = settings();
   let last = new ModelError('no_reader');
   if (!chosen.key) throw last;
@@ -102,7 +108,8 @@ export async function askModel(prompt, { models, timeout = 25000, options = {} }
   for (const model of models || chosen.models) {
     for (const way of ways) {
       try {
-        return await askOne(way(chosen, model, prompt, options), model, AbortSignal.timeout(timeout));
+        const question = way(chosen, model, prompt, { think, options });
+        return await askOne(question, model, AbortSignal.timeout(timeout));
       } catch (error) {
         last =
           error instanceof ModelError ? error : new ModelError('model_failed', `${model}: ${error.name}`);

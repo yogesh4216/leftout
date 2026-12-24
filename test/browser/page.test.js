@@ -128,21 +128,82 @@ describe('the saved examples', () => {
 });
 
 describe('your own message', () => {
-  test('is read, and shows what is certain and what is not', async () => {
-    answers.check.people[2].hint = 2;
-    const page = await open(site);
+  /** Open the bus pass sample and have it read. */
+  async function openAndCheck(options) {
+    const page = await open(site, options);
     await page.press('Your own message');
     assert.equal(await page.headline(), 'Press Check to test this message');
     await page.press('Check this message');
-    await page.waitForFunction(() => /people get/.test(document.querySelector('#headline').textContent));
+    await page.waitForFunction(() =>
+      /people get|right rules/.test(document.querySelector('#headline').textContent),
+    );
+    return page;
+  }
+
+  test('is read, and shows what is certain and what is not', async () => {
+    answers.check.people[2].rule = 0;
+    const page = await openAndCheck();
     assert.match(await page.headline(), /^2 of \d+ people get the wrong answer$/);
     assert.equal(await page.locator('article.unsure').count(), 1);
     assert.match(await page.textContent('#rules summary'), /did not use 2 sentences/);
     await page.press('Fix all 2');
     assert.match(await page.headline(), /^No clear wrong answers, but check/);
     assert.equal(await page.textContent('#actions button'), 'Copy the fixed message');
-    await page.card('cancelled for misuse').getByRole('button', { name: 'Add this line' }).click();
-    assert.equal(await page.headline(), 'Lines added. Press Check to be sure.');
+    assert.deepEqual(page.problems, []);
+  });
+
+  test('is read again after the fixes', async () => {
+    const page = await openAndCheck();
+    await page.press('Fix all 3');
+    assert.equal(await page.headline(), 'Message fixed. Press Check to be sure.');
+    answers.rules.official.length = 3;
+    answers.people.misled = [];
+    await page.press('Check this message');
+    await page.waitForFunction(() => /^All/.test(document.querySelector('#headline').textContent));
+    assert.deepEqual(page.problems, []);
+  });
+
+  test('someone the message gets right after all is only in a closed list', async () => {
+    answers.check.people[1].hint = 2;
+    const page = await openAndCheck();
+    assert.match(await page.headline(), /^2 of \d+ people/);
+    assert.equal(await page.locator('article').count(), 2);
+    const list = page.locator('#rules details').first();
+    assert.equal(await list.locator('li').isVisible(), false);
+    await list.locator('summary').click();
+    assert.equal(
+      await list.locator('li').textContent(),
+      'Lives in a hostel: “If you are 10 to 25 and live in the city, you can get one.”',
+    );
+  });
+
+  test('a wrong limit is changed in its own line, and Undo brings it back', async () => {
+    const line = 'If you are 12 to 25 and live in the city, you can get one.';
+    Object.assign(answers.check.people[0], { rule: 0, allowed: 2, hint: 2, wrong_line: 2, fix: line });
+    answers.rules.message[0].when[0].value = 12;
+    answers.rules.official[3].when[0].fact = 'misuse_before'; // the first reading does not see the distance
+    answers.people.misled.shift();
+    const page = await openAndCheck();
+    const fix = page.locator('.fix', { hasText: 'Now:' });
+    assert.equal(await fix.locator('p').innerText(), `Now: “${line.replace('12', '10')}”\nNew: “${line}”`);
+    assert.deepEqual(await fix.locator('b').allTextContents(), ['10', '12']);
+    const before = await page.inputValue('#message');
+    await page.press('Change this line');
+    assert.equal(await page.inputValue('#message'), before.replace('10', '12'));
+    assert.match(await page.textContent('article.fixed p'), /^Line changed for \w+: If you are 12/);
+    await page.press('Undo');
+    assert.equal(await page.inputValue('#message'), before);
+  });
+
+  test('asks if these are the right rules when they are for someone else', async () => {
+    Object.assign(answers.check, { rules_for: 'bus companies', message_for: 'school students', same: 'no' });
+    const page = await openAndCheck();
+    assert.equal(await page.headline(), 'Are these the right rules?');
+    assert.match(await page.textContent('#hint'), /for bus companies\. The message is for school students\./);
+    assert.equal(await page.locator('#actions button').count(), 0);
+    assert.equal(await page.locator('article').first().isVisible(), false);
+    await page.locator('#queue .unsure').first().click();
+    assert.equal(await page.locator('article').first().isVisible(), true);
     assert.deepEqual(page.problems, []);
   });
 

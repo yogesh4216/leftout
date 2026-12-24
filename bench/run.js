@@ -12,7 +12,7 @@
  * Finished messages are kept, so a stopped run can be started again.
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
-import { listIn, PROMPTS, read } from '../public/reader.js';
+import { listIn, PROMPTS, read, thinksAt } from '../public/reader.js';
 import { report } from '../public/report.js';
 import { sentences } from '../public/text.js';
 import { makeAsker } from './ask.js';
@@ -64,7 +64,8 @@ const flagsOn = (doc, official) => {
 /** The page's own reading includes the direct question, so "asked once" is that same answer. */
 async function test(official, message) {
   const raw = {};
-  const answers = async (step, input) => (raw[step] = await ask(PROMPTS[step](input)));
+  const answers = async (step, input) =>
+    (raw[step] = await ask(PROMPTS[step](input), { think: thinksAt(step) }));
   const texts = { official, message };
   let leftout;
   try {
