@@ -61,7 +61,8 @@ describe('two readings and a last check', () => {
   test('someone wrongly told no is found too, with the sentence that lets them in', async () => {
     const { result } = await reading(({ people, check }) => {
       people.misled = [{ s: 4, who: 'is exactly 25 years old', told: 'no', truth: 'yes' }];
-      Object.assign(check.people[2], { rule: 0, allowed: 2, hint: 2, wrong_line: 2 });
+      const fix = 'If you are 10 to 25 years old and live in the city, you can get one.';
+      Object.assign(check.people[2], { rule: 0, allowed: 2, hint: 2, wrong_line: 2, fix });
     });
     const card = result.wrong[2];
     assert.deepEqual([card.messageSays, card.rulesSay], ['no', 'yes']);
@@ -212,9 +213,13 @@ describe('suggested lines', () => {
     assert.equal(result.wrong[0].fix.to, LINE.replace('10', '12'));
   });
 
-  test('a new text that drops much of the old line is not offered', async () => {
-    const { result } = await changing('You must be at least 12.');
-    assert.deepEqual([result.wrong[0].fix, result.wrong[0].look], [undefined, LINE]);
+  test('a line that the last check can not put right is a doubt, not a mistake', async () => {
+    for (const fix of ['You must be at least 12.', LINE]) {
+      const { result } = await changing(fix); // it drops much of the old line, or changes nothing
+      assert.deepEqual([result.wrong.length, result.unsure.length], [2, 1]);
+      assert.equal(result.unsure[0].fix, undefined);
+      assert.match(result.unsure[0].why, /not sure if this line of the message is right: “If you are 10/);
+    }
   });
 
   test('the new words of a changed line are found', () => {

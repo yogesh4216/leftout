@@ -32,16 +32,19 @@ const sentenceAt = (text, number) => sentences(text)[number - 1] || '';
  *   sure     it agrees that the message gives this person the wrong answer
  *   clear    it found that both texts say the same about this person after all
  *   unsure   it can not settle it, so someone has to look
+ *
+ * It calls a line wrong but does not manage to put it right (no fix): not sure.
  */
-function stateOf(doc, kind, note) {
+function stateOf(doc, kind, note, fix) {
   if (!doc.live) return 'sure';
   if (!note || doc.elsewhere) return 'unsure';
   const { rule, allowed, hint, line } = note;
   if (kind === 'wrong-yes') {
     if (!rule || allowed) return 'unsure';
-    return hint && hint !== line ? 'clear' : 'sure';
+    if (hint && hint === line) return fix ? 'sure' : 'unsure';
+    return hint ? 'clear' : 'sure';
   }
-  if (line) return rule ? 'unsure' : 'sure';
+  if (line) return fix && !rule ? 'sure' : 'unsure';
   return hint && !rule ? 'unsure' : 'clear';
 }
 
@@ -53,14 +56,16 @@ function whyUnsure(doc, kind, note) {
     return `The message says no: “${line}” The AI was not sure if the rules say no too.`;
   }
   const allowed = sentenceAt(doc.official, note.allowed);
-  if (note.rule && allowed) return `The rules may allow it after all: “${allowed}”`;
-  return 'The last check was not sure that the rules say no here.';
+  if (!note.rule) return 'The last check was not sure that the rules say no here.';
+  if (allowed) return `The rules may allow it after all: “${allowed}”`;
+  return `The AI was not sure if this line of the message is right: “${plain(sentenceAt(doc.message, note.line))}”`;
 }
 
 /** What every card has: who gets which answer, how sure that is, and what would help. */
 function cardBase(doc, { id, kind }, fixes) {
   const note = doc.notes?.[id];
-  const state = stateOf(doc, kind, note);
+  const fix = fixes.find((x) => x.id === id);
+  const state = stateOf(doc, kind, note, fix);
   const wrongYes = kind === 'wrong-yes';
   const card = {
     state,
@@ -75,8 +80,8 @@ function cardBase(doc, { id, kind }, fixes) {
   if (state === 'unsure') card.why = whyUnsure(doc, kind, note);
   if (state === 'sure') {
     card.different = note?.line > 0; // the message has this limit, but not as the rules give it
-    card.fix = fixes.find((fix) => fix.id === id);
-    if (!card.fix) card.look = plain(sentenceAt(doc.message, note?.line));
+    card.fix = fix;
+    if (!fix) card.look = plain(sentenceAt(doc.message, note?.line));
   }
   return card;
 }
