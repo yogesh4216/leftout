@@ -14,9 +14,11 @@ Finds the people your message would wrongly tell “you can apply”, before you
 
 ### Inspiration
 
-> Put this part in your own words: why did you pick this problem? Judges like to read it from you. The lines below are only facts you can use.
+People in my WhatsApp groups share short messages about schemes and scholarships. Some of these messages leave out important rules. If you trust such a message, you can lose a day and some money on papers, only to be turned away.
 
-Rules for scholarships, loans and public schemes are long, so people share short messages about them. Today an AI often writes those messages. In a small test, Gemini Flash-Lite wrote 16 short messages about real Indian schemes that have exceptions. 12 of the 16 told someone “you can apply” when the rules say no. Those people can lose a day and some money on papers, only to be turned away.
+People use AI to write these messages too, and AI also leaves rules out. In a small test, Gemini Flash-Lite wrote 16 short messages about real Indian schemes that have exceptions. 12 of the 16 told someone “you can apply” when the rules say no.
+
+That is why I made LeftOut. It finds the people a message would mislead, before the message is sent.
 
 ### What it does
 
